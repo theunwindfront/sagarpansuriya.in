@@ -125,265 +125,191 @@
     </style>
 </head>
 
-<body class="h-full bg-slate-950 text-slate-100 font-sans flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+<body class="h-full bg-slate-50 text-slate-900 font-sans flex flex-col antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Top Navigation Bar -->
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md px-4 py-3 sticky top-0 z-30 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <a href="/showcase/" class="text-xs font-mono text-slate-400 hover:text-white transition flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                <span>Showcase</span>
+    <!-- Minimal Top Navigation Bar -->
+    <header class="border-b border-slate-200 bg-white/90 backdrop-blur-md px-4 py-2.5 sticky top-0 z-30 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <a href="/showcase/" class="text-xs text-slate-500 hover:text-slate-900 transition flex items-center gap-1 shrink-0" title="Back to Showcase">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                <span class="hidden sm:inline">Showcase</span>
             </a>
-            <span class="text-slate-600">/</span>
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-brand-500/20 text-brand-400 font-mono text-xs font-bold">5M</span>
-                <h1 class="text-sm font-semibold tracking-tight text-white flex items-center gap-2">
-                    Indus-5M <span class="hidden sm:inline text-xs font-normal text-slate-400">Industry Chatbot & Guide</span>
-                </h1>
-            </div>
-            <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                100% From-Scratch LLM
-            </span>
+            <span class="text-slate-300 hidden sm:inline">/</span>
+            <h1 class="text-sm font-semibold tracking-tight text-slate-900 truncate">Indus-5M</h1>
+            <span class="hidden md:inline-block text-[11px] font-mono text-slate-500">5.52M · GGUF</span>
         </div>
 
         <!-- View Switcher Tabs -->
-        <div class="flex items-center bg-slate-800/80 p-0.5 rounded-lg border border-slate-700 text-xs font-medium">
+        <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs font-medium shrink-0">
             <button onclick="switchTab('chat')" id="tabBtnChat"
-                class="px-3 py-1 rounded-md transition text-white bg-brand-600 shadow-sm flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-                <span>Live Chat</span>
+                class="px-3 py-1 rounded-md transition text-slate-900 bg-white shadow-sm">
+                Chat
             </button>
             <button onclick="switchTab('guide')" id="tabBtnGuide"
-                class="px-3 py-1 rounded-md transition text-slate-400 hover:text-white flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                <span>Engineering Guide</span>
+                class="px-3 py-1 rounded-md transition text-slate-500 hover:text-slate-900">
+                Guide
             </button>
         </div>
 
-        <!-- Quick Links -->
-        <div class="hidden sm:flex items-center gap-2">
-            <a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition">
-                <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.53 1.03 1.53 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                <span>Ollama Hub</span>
-            </a>
-            <button id="copyRunCmd" onclick="copyOllamaCommand()"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono bg-brand-500/10 hover:bg-brand-500/20 text-brand-300 rounded-lg border border-brand-500/30 transition">
-                <span class="text-brand-400">$</span>
-                <span>ollama run theunwindfront/indus-5m</span>
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+            <button id="clearChatBtn" onclick="clearChat()" class="hidden text-xs text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded-lg hover:bg-slate-100 transition">
+                New chat
             </button>
+            <a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 rounded-lg border border-slate-200 transition">
+                <span>Ollama</span>
+                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
         </div>
     </header>
 
-    <!-- TAB 1: LIVE CHATBOT -->
-    <div id="viewChat" class="flex-1 flex overflow-hidden relative">
+    <!-- TAB 1: CLEAN CONVERSATION VIEW -->
+    <div id="viewChat" class="flex-1 flex flex-col overflow-hidden bg-slate-50">
 
-        <!-- Sidebar / Industry Persona Picker -->
-        <aside class="w-64 sm:w-72 border-r border-slate-800 bg-slate-900/50 flex flex-col shrink-0 custom-scrollbar overflow-y-auto">
-            <div class="p-3 border-b border-slate-800">
-                <span class="text-[11px] font-mono tracking-wider uppercase text-slate-400 font-semibold">Select Industry Persona</span>
-                <p class="text-xs text-slate-400 mt-0.5">Trained domain weights & system instructions</p>
-            </div>
+        <!-- Centered Messages Stream -->
+        <div id="messagesContainer" class="flex-1 overflow-y-auto custom-scrollbar px-4">
+            <div id="chatThread" class="max-w-2xl mx-auto py-6 sm:py-10 space-y-6 min-h-full flex flex-col">
 
-            <div class="p-2 space-y-1.5" id="personaList">
-                <!-- Healthcare -->
-                <button onclick="selectPersona('healthcare')" data-persona="healthcare"
-                    class="persona-btn w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 transition flex items-start gap-3 bg-brand-500/10 border-brand-500/30">
-                    <div class="text-xl p-1.5 bg-rose-500/10 text-rose-400 rounded-lg shrink-0">🩺</div>
-                    <div class="min-w-0">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-semibold text-white">Healthcare</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.2 bg-slate-800 text-slate-300 rounded">5.52M</span>
+                <!-- Clean Empty / Welcome State -->
+                <div id="emptyState" class="my-auto text-center space-y-6 py-6">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs text-slate-700 shadow-sm">
+                            <span id="activePersonaIcon">🩺</span>
+                            <span id="activePersonaTitle" class="font-medium">Healthcare Assistant</span>
                         </div>
-                        <p class="text-xs text-slate-400 truncate mt-0.5">Appointments, intake, clinic support</p>
-                    </div>
-                </button>
-
-                <!-- E-Commerce -->
-                <button onclick="selectPersona('ecommerce')" data-persona="ecommerce"
-                    class="persona-btn w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 transition flex items-start gap-3">
-                    <div class="text-xl p-1.5 bg-amber-500/10 text-amber-400 rounded-lg shrink-0">🛍️</div>
-                    <div class="min-w-0">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-semibold text-slate-200">E-Commerce</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.2 bg-slate-800 text-slate-400 rounded">5.52M</span>
-                        </div>
-                        <p class="text-xs text-slate-400 truncate mt-0.5">Orders, size exchanges, delivery</p>
-                    </div>
-                </button>
-
-                <!-- Real Estate -->
-                <button onclick="selectPersona('realestate')" data-persona="realestate"
-                    class="persona-btn w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 transition flex items-start gap-3">
-                    <div class="text-xl p-1.5 bg-blue-500/10 text-blue-400 rounded-lg shrink-0">🏢</div>
-                    <div class="min-w-0">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-semibold text-slate-200">Real Estate</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.2 bg-slate-800 text-slate-400 rounded">5.52M</span>
-                        </div>
-                        <p class="text-xs text-slate-400 truncate mt-0.5">Listings, tours, HOA fees, leases</p>
-                    </div>
-                </button>
-
-                <!-- Fintech / Banking -->
-                <button onclick="selectPersona('fintech')" data-persona="fintech"
-                    class="persona-btn w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 transition flex items-start gap-3">
-                    <div class="text-xl p-1.5 bg-emerald-500/10 text-emerald-400 rounded-lg shrink-0">💳</div>
-                    <div class="min-w-0">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-semibold text-slate-200">Fintech & Banking</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.2 bg-slate-800 text-slate-400 rounded">5.52M</span>
-                        </div>
-                        <p class="text-xs text-slate-400 truncate mt-0.5">Card security, charge disputes</p>
-                    </div>
-                </button>
-
-                <!-- Hospitality -->
-                <button onclick="selectPersona('hospitality')" data-persona="hospitality"
-                    class="persona-btn w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 transition flex items-start gap-3">
-                    <div class="text-xl p-1.5 bg-purple-500/10 text-purple-400 rounded-lg shrink-0">🏨</div>
-                    <div class="min-w-0">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-semibold text-slate-200">Hospitality</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.2 bg-slate-800 text-slate-400 rounded">5.52M</span>
-                        </div>
-                        <p class="text-xs text-slate-400 truncate mt-0.5">Reservations, check-in, amenities</p>
-                    </div>
-                </button>
-            </div>
-
-            <!-- Model Architecture Quick Spec -->
-            <div class="mt-auto p-3 border-t border-slate-800 bg-slate-900/90 text-xs">
-                <div class="flex items-center justify-between text-slate-400 mb-2 font-mono text-[11px]">
-                    <span>ARCHITECTURE</span>
-                    <span class="text-brand-400">LLaMA-style</span>
-                </div>
-                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
-                    <div class="bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
-                        <span class="text-slate-400 block text-[9px]">PARAMS</span>
-                        <span class="text-slate-200 font-bold">5.52M</span>
-                    </div>
-                    <div class="bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
-                        <span class="text-slate-400 block text-[9px]">GGUF SIZE</span>
-                        <span class="text-emerald-400 font-bold">5.88 MB</span>
-                    </div>
-                    <div class="bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
-                        <span class="text-slate-400 block text-[9px]">LAYERS / HEADS</span>
-                        <span class="text-slate-200">6L / 4H</span>
-                    </div>
-                    <div class="bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
-                        <span class="text-slate-400 block text-[9px]">VOCAB BPE</span>
-                        <span class="text-slate-200">800 + byte</span>
-                    </div>
-                </div>
-
-                <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
-                    <span class="text-[11px] text-slate-400">Local Ollama Bridge</span>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="localOllamaToggle" class="sr-only peer" onchange="toggleOllamaMode()">
-                        <div class="w-8 h-4 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-600"></div>
-                    </label>
-                </div>
-                <p id="ollamaModeStatus" class="text-[10px] text-slate-400 mt-1">Client streaming simulation</p>
-            </div>
-        </aside>
-
-        <!-- Chat Area -->
-        <main class="flex-1 flex flex-col bg-slate-950 overflow-hidden">
-            
-            <!-- Persona Header & Context Info -->
-            <div class="px-4 py-2.5 border-b border-slate-800/80 bg-slate-900/30 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span id="activePersonaIcon" class="text-lg">🩺</span>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span id="activePersonaTitle" class="text-xs font-semibold text-white">Healthcare Assistant</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-300">Context: 512 tokens</span>
-                        </div>
-                        <p id="activePersonaPrompt" class="text-[11px] text-slate-400 font-mono truncate max-w-xs sm:max-w-md">
-                            &lt;|system|&gt; You are a helpful conversational assistant for the healthcare industry...
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                            What would you like to ask Indus-5M?
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                            A 5.52M-parameter LLM trained 100% from scratch. Choose an industry below or try a prompt.
                         </p>
                     </div>
-                </div>
-                <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-slate-200 px-2 py-1 rounded hover:bg-slate-800 transition flex items-center gap-1 font-mono">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    <span>Clear</span>
-                </button>
-            </div>
 
-            <!-- Messages Stream Container -->
-            <div id="messagesContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 custom-scrollbar">
-                <!-- Welcome greeting card -->
-                <div class="max-w-2xl mx-auto bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-sm">
-                    <div class="flex items-center gap-2 text-brand-400 font-semibold mb-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        <span>Welcome to Indus-5M Interactive Studio</span>
+                    <!-- Simple Persona Pills -->
+                    <div id="personaList" class="flex flex-wrap items-center justify-center gap-1.5 max-w-xl mx-auto">
+                        <button onclick="selectPersona('healthcare')" data-persona="healthcare"
+                            class="persona-btn px-3 py-1.5 rounded-full text-xs font-medium border transition bg-brand-50 border-brand-200 text-brand-700">
+                            🩺 Healthcare
+                        </button>
+                        <button onclick="selectPersona('ecommerce')" data-persona="ecommerce"
+                            class="persona-btn px-3 py-1.5 rounded-full text-xs font-medium border transition bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
+                            🛍️ E-Commerce
+                        </button>
+                        <button onclick="selectPersona('realestate')" data-persona="realestate"
+                            class="persona-btn px-3 py-1.5 rounded-full text-xs font-medium border transition bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
+                            🏢 Real Estate
+                        </button>
+                        <button onclick="selectPersona('fintech')" data-persona="fintech"
+                            class="persona-btn px-3 py-1.5 rounded-full text-xs font-medium border transition bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
+                            💳 Fintech
+                        </button>
+                        <button onclick="selectPersona('hospitality')" data-persona="hospitality"
+                            class="persona-btn px-3 py-1.5 rounded-full text-xs font-medium border transition bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300">
+                            🏨 Hospitality
+                        </button>
                     </div>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
-                        Indus-5M is a custom conversational LLM trained <b>100% from scratch</b> with zero third-party weights. Test out domain responses below or read the full engineering guide in the top tab.
-                    </p>
-                    <div class="text-xs text-slate-400 font-mono bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 mb-3 flex items-center justify-between">
-                        <span>$ ollama run theunwindfront/indus-5m</span>
-                        <a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">Ollama Hub &rarr;</a>
-                    </div>
-                    <span class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold block mb-2">Try a starter prompt below:</span>
-                    <div id="suggestionChips" class="flex flex-wrap gap-2">
+
+                    <!-- Starter Prompts -->
+                    <div id="suggestionChips" class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 max-w-xl mx-auto">
                         <!-- Filled by JS -->
                     </div>
-                </div>
-            </div>
 
-            <!-- Prompt Input Bar -->
-            <div class="p-3 sm:p-4 border-t border-slate-800 bg-slate-900/40">
-                <form id="chatForm" onsubmit="handleSend(event)" class="max-w-3xl mx-auto relative flex items-end gap-2">
-                    <div class="flex-1 bg-slate-900 border border-slate-700 focus-within:border-brand-500 rounded-xl px-3 py-2 transition shadow-inner">
-                        <textarea id="userInput" rows="1" placeholder="Type a message or pick a suggestion..."
-                            class="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none resize-none custom-scrollbar max-h-32"
-                            onkeydown="handleKeyDown(event)"></textarea>
+                    <!-- Subtle CLI Command -->
+                    <div class="pt-2">
+                        <button id="copyRunCmd" onclick="copyOllamaCommand()"
+                            class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 rounded-lg border border-slate-200 shadow-sm transition">
+                            <span class="text-slate-400">$</span>
+                            <span>ollama run theunwindfront/indus-5m</span>
+                        </button>
                     </div>
-                    <button type="submit" id="sendBtn"
-                        class="p-2.5 bg-brand-600 hover:bg-brand-500 disabled:opacity-50 text-white rounded-xl transition shadow-lg shrink-0 flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                    </button>
-                </form>
-                <div class="max-w-3xl mx-auto flex items-center justify-between text-[11px] text-slate-400 mt-2 px-1 font-mono">
-                    <span>Indus-5M • 5.52M Parameters • Q8_0 GGUF</span>
-                    <span id="tokenStats">Tokens: 0 / 512</span>
                 </div>
+
             </div>
-        </main>
+        </div>
+
+        <!-- Clean Composer Footer -->
+        <div class="px-4 pb-4 pt-2 bg-gradient-to-t from-slate-50 via-slate-50 to-transparent">
+            <div class="max-w-2xl mx-auto">
+                <!-- Optional CORS Hint Banner (only shown if Local Ollama returns 403) -->
+                <div id="ollamaCorsHint" class="hidden mb-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center justify-between gap-2">
+                    <span class="truncate">Ollama blocked browser CORS (403). Run with <code class="font-mono text-amber-950 font-semibold">OLLAMA_ORIGINS="*" ollama serve</code></span>
+                    <button type="button" onclick="copyOllamaCorsCmd()" class="shrink-0 font-mono text-[11px] px-2 py-0.5 rounded bg-amber-200/70 hover:bg-amber-200 text-amber-900 transition">
+                        Copy
+                    </button>
+                </div>
+
+                <form id="chatForm" onsubmit="handleSend(event)"
+                    class="bg-white border border-slate-200 focus-within:border-brand-400 rounded-2xl p-2 shadow-sm transition">
+                    <textarea id="userInput" rows="1" placeholder="Message Indus-5M..."
+                        class="w-full bg-transparent px-2.5 py-1.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none resize-none custom-scrollbar max-h-36"
+                        oninput="autoResize(this)" onkeydown="handleKeyDown(event)"></textarea>
+
+                    <div class="flex items-center justify-between pt-1.5 px-1.5 border-t border-slate-100 mt-1">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <!-- Compact Persona Dropdown for active chat -->
+                            <select id="personaSelect" onchange="selectPersona(this.value)" aria-label="Industry Persona"
+                                class="bg-transparent text-xs text-slate-600 hover:text-slate-900 focus:outline-none cursor-pointer">
+                                <option value="healthcare">🩺 Healthcare</option>
+                                <option value="ecommerce">🛍️ E-Commerce</option>
+                                <option value="realestate">🏢 Real Estate</option>
+                                <option value="fintech">💳 Fintech</option>
+                                <option value="hospitality">🏨 Hospitality</option>
+                            </select>
+
+                            <span class="text-slate-300">·</span>
+
+                            <!-- Subtle Local Ollama Switch -->
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none" title="Connect to local Ollama on localhost:11434">
+                                <input type="checkbox" id="localOllamaToggle" class="sr-only peer" onchange="toggleOllamaMode()">
+                                <span id="ollamaDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 transition-colors"></span>
+                                <span id="ollamaModeStatus" class="text-[11px] text-slate-500 hover:text-slate-800 truncate max-w-[170px] sm:max-w-none">Simulated</span>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <span id="tokenStats" class="text-[11px] font-mono text-slate-400 hidden sm:inline">0 / 512</span>
+                            <button type="submit" id="sendBtn"
+                                class="w-8 h-8 bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white rounded-xl transition flex items-center justify-center shadow-sm" aria-label="Send message">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 
     <!-- TAB 2: COMPLETE ENGINEERING GUIDE -->
-    <div id="viewGuide" class="hidden flex-1 overflow-y-auto custom-scrollbar bg-slate-950 p-4 sm:p-8">
+    <div id="viewGuide" class="hidden flex-1 overflow-y-auto custom-scrollbar bg-slate-50 p-4 sm:p-8">
         <div class="max-w-4xl mx-auto space-y-10">
 
             <!-- Hero Header -->
-            <div class="border-b border-slate-800 pb-8">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-brand-500/10 text-brand-300 border border-brand-500/30 mb-4">
+            <div class="border-b border-slate-200 pb-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-brand-50 text-brand-700 border border-brand-200 mb-4">
                     <span>Engineering Blueprint & Implementation Guide</span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-3">
                     Indus-5M: Training a Conversational LLM from Scratch to Ollama
                 </h2>
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
                     A comprehensive walk-through on designing, training, quantizing, and deploying a lightweight 5.52M-parameter language model with a custom SentencePiece BPE tokenizer, zero third-party pre-trained weights, and native Ollama distribution.
                 </p>
                 <div class="flex flex-wrap gap-4 mt-6 text-xs font-mono">
-                    <div class="flex items-center gap-2 text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <div class="flex items-center gap-2 text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         <span>Weights: 100% Random Init</span>
                     </div>
-                    <div class="flex items-center gap-2 text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                    <div class="flex items-center gap-2 text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-brand-500"></span>
                         <span>Tokenizer: SentencePiece BPE (800 vocab)</span>
                     </div>
-                    <div class="flex items-center gap-2 text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                    <div class="flex items-center gap-2 text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                         <span>Export: GGUF Q8_0 (5.88 MB)</span>
                     </div>
-                    <div class="flex items-center gap-2 text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                    <div class="flex items-center gap-2 text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-purple-500"></span>
                         <span>Hub: ollama.com/theunwindfront/indus-5m</span>
                     </div>
                 </div>
@@ -391,58 +317,58 @@
 
             <!-- Section 1: Architecture Specifications -->
             <section class="space-y-4">
-                <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span class="text-brand-400 font-mono">01.</span>
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-brand-600 font-mono">01.</span>
                     <span>Architecture Specifications</span>
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     Indus-5M implements a decoder-only autoregressive Transformer using a modern LLaMA-style topology with RoPE (Rotary Position Embeddings), RMSNorm, and SwiGLU activation functions.
                 </p>
 
-                <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60 font-mono text-xs">
+                <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white font-mono text-xs shadow-sm">
                     <table class="w-full text-left">
-                        <thead class="bg-slate-900 text-slate-400 border-b border-slate-800">
+                        <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
                             <tr>
                                 <th class="p-3">Hyperparameter</th>
                                 <th class="p-3">Config Value</th>
                                 <th class="p-3">Engineering Rationale</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
                             <tr>
-                                <td class="p-3 font-semibold text-white">num_hidden_layers</td>
-                                <td class="p-3 text-brand-300">6</td>
-                                <td class="p-3 text-slate-400">Sufficient compositional depth for grammatical and domain intent capture.</td>
+                                <td class="p-3 font-semibold text-slate-900">num_hidden_layers</td>
+                                <td class="p-3 text-brand-600">6</td>
+                                <td class="p-3 text-slate-600">Sufficient compositional depth for grammatical and domain intent capture.</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-white">num_attention_heads</td>
-                                <td class="p-3 text-brand-300">4</td>
-                                <td class="p-3 text-slate-400">Allows parallel self-attention computation with 64 dimensions per head.</td>
+                                <td class="p-3 font-semibold text-slate-900">num_attention_heads</td>
+                                <td class="p-3 text-brand-600">4</td>
+                                <td class="p-3 text-slate-600">Allows parallel self-attention computation with 64 dimensions per head.</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-white">hidden_size</td>
-                                <td class="p-3 text-brand-300">256</td>
-                                <td class="p-3 text-slate-400">Compact embedding projection suited for ultra-low memory footprints (&lt;10 MB).</td>
+                                <td class="p-3 font-semibold text-slate-900">hidden_size</td>
+                                <td class="p-3 text-brand-600">256</td>
+                                <td class="p-3 text-slate-600">Compact embedding projection suited for ultra-low memory footprints (&lt;10 MB).</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-white">intermediate_size (FFN)</td>
-                                <td class="p-3 text-brand-300">768</td>
-                                <td class="p-3 text-slate-400">Standard 3x hidden size ratio for SwiGLU feed-forward networks.</td>
+                                <td class="p-3 font-semibold text-slate-900">intermediate_size (FFN)</td>
+                                <td class="p-3 text-brand-600">768</td>
+                                <td class="p-3 text-slate-600">Standard 3x hidden size ratio for SwiGLU feed-forward networks.</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-white">max_position_embeddings</td>
-                                <td class="p-3 text-brand-300">512</td>
-                                <td class="p-3 text-slate-400">Context window optimized for multi-turn structured industry customer service.</td>
+                                <td class="p-3 font-semibold text-slate-900">max_position_embeddings</td>
+                                <td class="p-3 text-brand-600">512</td>
+                                <td class="p-3 text-slate-600">Context window optimized for multi-turn structured industry customer service.</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-white">vocab_size (BPE)</td>
-                                <td class="p-3 text-brand-300">800 + byte fallback</td>
-                                <td class="p-3 text-slate-400">Drastically reduces embedding weight matrix size without losing any character support.</td>
+                                <td class="p-3 font-semibold text-slate-900">vocab_size (BPE)</td>
+                                <td class="p-3 text-brand-600">800 + byte fallback</td>
+                                <td class="p-3 text-slate-600">Drastically reduces embedding weight matrix size without losing any character support.</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-white">Total Parameters</td>
-                                <td class="p-3 text-emerald-400 font-bold">5,524,480 (~5.52M)</td>
-                                <td class="p-3 text-slate-400">100% trained from random Gaussian initialization. Zero inherited weights.</td>
+                                <td class="p-3 font-semibold text-slate-900">Total Parameters</td>
+                                <td class="p-3 text-emerald-600 font-bold">5,524,480 (~5.52M)</td>
+                                <td class="p-3 text-slate-600">100% trained from random Gaussian initialization. Zero inherited weights.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -451,17 +377,17 @@
 
             <!-- Section 2: Custom Tokenizer & Special Tokens -->
             <section class="space-y-4">
-                <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span class="text-brand-400 font-mono">02.</span>
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-brand-600 font-mono">02.</span>
                     <span>Custom SentencePiece Tokenizer</span>
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     Most small models fail because they use huge tokenizers (like 32,000+ vocab) where the embedding layer consumes 90% of all parameters. Indus-5M uses a tailored <b>800-vocabulary SentencePiece BPE</b> with byte-fallback to guarantee that unknown characters never crash the tokenizer.
                 </p>
 
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <span class="text-xs font-mono uppercase text-slate-400 block font-semibold">Special Tokens & Prompt Format:</span>
-                    <pre class="bg-slate-950 p-3 rounded-lg text-xs font-mono text-brand-300 overflow-x-auto border border-slate-800 custom-scrollbar">&lt;|system|&gt;
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+                    <span class="text-xs font-mono uppercase text-slate-500 block font-semibold">Special Tokens & Prompt Format:</span>
+                    <pre class="bg-slate-900 p-3 rounded-lg text-xs font-mono text-indigo-300 overflow-x-auto custom-scrollbar">&lt;|system|&gt;
 You are a helpful conversational assistant for the healthcare industry.
 &lt;|user|&gt;
 I need to reschedule my dental cleaning for next Tuesday.
@@ -472,49 +398,49 @@ I'd be happy to help you reschedule your dental cleaning. Could you share your f
 
             <!-- Section 3: Training Pipeline -->
             <section class="space-y-4">
-                <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span class="text-brand-400 font-mono">03.</span>
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-brand-600 font-mono">03.</span>
                     <span>Training Pipeline from Scratch</span>
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    The model is trained entirely with PyTorch and Hugging Face Accelerate. The training dataset (<code class="text-brand-300 font-mono">data/train.jsonl</code>) contains multi-turn JSON objects for the target domains.
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    The model is trained entirely with PyTorch and Hugging Face Accelerate. The training dataset (<code class="text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded font-mono">data/train.jsonl</code>) contains multi-turn JSON objects for the target domains.
                 </p>
 
                 <div class="space-y-3">
-                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                        <span class="text-xs font-mono text-emerald-400 block mb-1">Step 1: Setup Environment & Dependencies</span>
-                        <pre class="bg-slate-950 p-3 rounded-lg text-xs font-mono text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar">uv venv --python python3.12 .venv
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                        <span class="text-xs font-mono text-emerald-700 font-semibold block mb-2">Step 1: Setup Environment & Dependencies</span>
+                        <pre class="bg-slate-900 p-3 rounded-lg text-xs font-mono text-slate-100 overflow-x-auto custom-scrollbar">uv venv --python python3.12 .venv
 uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
 uv pip install --python .venv/bin/python transformers datasets accelerate sentencepiece protobuf</pre>
                     </div>
 
-                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                        <span class="text-xs font-mono text-emerald-400 block mb-1">Step 2: Train Model & Export Hugging Face Checkpoint</span>
-                        <pre class="bg-slate-950 p-3 rounded-lg text-xs font-mono text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar">.venv/bin/python scripts/train_from_scratch.py --epochs 20 --output-dir outputs/scratch_model</pre>
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                        <span class="text-xs font-mono text-emerald-700 font-semibold block mb-2">Step 2: Train Model & Export Hugging Face Checkpoint</span>
+                        <pre class="bg-slate-900 p-3 rounded-lg text-xs font-mono text-slate-100 overflow-x-auto custom-scrollbar">.venv/bin/python scripts/train_from_scratch.py --epochs 20 --output-dir outputs/scratch_model</pre>
                     </div>
                 </div>
             </section>
 
             <!-- Section 4: GGUF Conversion & Ollama Deployment -->
             <section class="space-y-4">
-                <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span class="text-brand-400 font-mono">04.</span>
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-brand-600 font-mono">04.</span>
                     <span>Exporting to GGUF & Packaging with Ollama</span>
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Once the Hugging Face model checkpoint is saved, we convert the weights to GGUF using <code class="text-brand-300 font-mono">llama.cpp</code> and quantize to <code class="text-brand-300 font-mono">Q8_0</code> (8-bit quantization) to preserve full precision while keeping the file under 6 MB.
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Once the Hugging Face model checkpoint is saved, we convert the weights to GGUF using <code class="text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded font-mono">llama.cpp</code> and quantize to <code class="text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded font-mono">Q8_0</code> (8-bit quantization) to preserve full precision while keeping the file under 6 MB.
                 </p>
 
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <span class="text-xs font-mono text-emerald-400 block">Convert & Quantize to GGUF:</span>
-                    <pre class="bg-slate-950 p-3 rounded-lg text-xs font-mono text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar">git clone --depth 1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+                    <span class="text-xs font-mono text-emerald-700 font-semibold block">Convert & Quantize to GGUF:</span>
+                    <pre class="bg-slate-900 p-3 rounded-lg text-xs font-mono text-slate-100 overflow-x-auto custom-scrollbar">git clone --depth 1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp
 mkdir -p exports
 .venv/bin/python /tmp/llama.cpp/convert_hf_to_gguf.py outputs/scratch_model \
     --outfile exports/indus-5m.gguf \
     --outtype q8_0</pre>
 
-                    <span class="text-xs font-mono text-emerald-400 block pt-2">Ollama Modelfile Configuration:</span>
-                    <pre class="bg-slate-950 p-3 rounded-lg text-xs font-mono text-brand-300 overflow-x-auto border border-slate-800 custom-scrollbar">FROM ./exports/indus-5m.gguf
+                    <span class="text-xs font-mono text-emerald-700 font-semibold block pt-2">Ollama Modelfile Configuration:</span>
+                    <pre class="bg-slate-900 p-3 rounded-lg text-xs font-mono text-indigo-300 overflow-x-auto custom-scrollbar">FROM ./exports/indus-5m.gguf
 
 TEMPLATE """&lt;|system|&gt;
 {{ .System }}
@@ -529,24 +455,24 @@ PARAMETER stop "&lt;|assistant|&gt;"
 PARAMETER temperature 0.7
 PARAMETER top_p 0.9</pre>
 
-                    <span class="text-xs font-mono text-emerald-400 block pt-2">Register & Push to Ollama Hub:</span>
-                    <pre class="bg-slate-950 p-3 rounded-lg text-xs font-mono text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar">ollama create theunwindfront/indus-5m -f ollama/Modelfile
+                    <span class="text-xs font-mono text-emerald-700 font-semibold block pt-2">Register & Push to Ollama Hub:</span>
+                    <pre class="bg-slate-900 p-3 rounded-lg text-xs font-mono text-slate-100 overflow-x-auto custom-scrollbar">ollama create theunwindfront/indus-5m -f ollama/Modelfile
 ollama push theunwindfront/indus-5m</pre>
                 </div>
             </section>
 
             <!-- Section 5: API & Integration Code Snippets -->
             <section class="space-y-4">
-                <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span class="text-brand-400 font-mono">05.</span>
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-brand-600 font-mono">05.</span>
                     <span>Integration Code Snippets</span>
                 </h3>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                     <!-- cURL -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                        <span class="text-slate-400 block mb-2 font-semibold">cURL (REST API)</span>
-                        <pre class="bg-slate-950 p-3 rounded-lg text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar">curl http://localhost:11434/api/chat \
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                        <span class="text-slate-600 block mb-2 font-semibold">cURL (REST API)</span>
+                        <pre class="bg-slate-900 p-3 rounded-lg text-slate-100 overflow-x-auto custom-scrollbar">curl http://localhost:11434/api/chat \
   -d '{
     "model": "theunwindfront/indus-5m",
     "messages": [
@@ -556,9 +482,9 @@ ollama push theunwindfront/indus-5m</pre>
                     </div>
 
                     <!-- Python -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                        <span class="text-slate-400 block mb-2 font-semibold">Python (ollama-python)</span>
-                        <pre class="bg-slate-950 p-3 rounded-lg text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar">from ollama import chat
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                        <span class="text-slate-600 block mb-2 font-semibold">Python (ollama-python)</span>
+                        <pre class="bg-slate-900 p-3 rounded-lg text-slate-100 overflow-x-auto custom-scrollbar">from ollama import chat
 
 res = chat(
     model='theunwindfront/indus-5m',
@@ -568,9 +494,9 @@ print(res.message.content)</pre>
                     </div>
 
                     <!-- JavaScript -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                        <span class="text-slate-400 block mb-2 font-semibold">JavaScript / Node.js</span>
-                        <pre class="bg-slate-950 p-3 rounded-lg text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar">import ollama from 'ollama';
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                        <span class="text-slate-600 block mb-2 font-semibold">JavaScript / Node.js</span>
+                        <pre class="bg-slate-900 p-3 rounded-lg text-slate-100 overflow-x-auto custom-scrollbar">import ollama from 'ollama';
 
 const res = await ollama.chat({
   model: 'theunwindfront/indus-5m',
@@ -580,9 +506,9 @@ console.log(res.message.content);</pre>
                     </div>
 
                     <!-- Terminal CLI -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                        <span class="text-slate-400 block mb-2 font-semibold">Terminal CLI</span>
-                        <pre class="bg-slate-950 p-3 rounded-lg text-slate-200 overflow-x-auto border border-slate-800 custom-scrollbar"># Download and start interactive REPL
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                        <span class="text-slate-600 block mb-2 font-semibold">Terminal CLI</span>
+                        <pre class="bg-slate-900 p-3 rounded-lg text-slate-100 overflow-x-auto custom-scrollbar"># Download and start interactive REPL
 ollama run theunwindfront/indus-5m
 
 # Check local model list
@@ -593,13 +519,13 @@ ollama list</pre>
 
             <!-- Section 6: Scaling Roadmap -->
             <section class="space-y-4">
-                <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span class="text-brand-400 font-mono">06.</span>
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-brand-600 font-mono">06.</span>
                     <span>Model Scaling Roadmap</span>
                 </h3>
-                <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60 font-mono text-xs">
+                <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white font-mono text-xs shadow-sm">
                     <table class="w-full text-left">
-                        <thead class="bg-slate-900 text-slate-400 border-b border-slate-800">
+                        <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
                             <tr>
                                 <th class="p-3">Scale Tier</th>
                                 <th class="p-3">Parameters</th>
@@ -607,24 +533,24 @@ ollama list</pre>
                                 <th class="p-3">Target Capabilities</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
                             <tr>
-                                <td class="p-3 font-semibold text-emerald-400">Tiny (Current)</td>
+                                <td class="p-3 font-semibold text-emerald-600">Tiny (Current)</td>
                                 <td class="p-3">~5.52M</td>
-                                <td class="p-3 text-slate-400">Standard CPU (16 GB RAM)</td>
-                                <td class="p-3 text-slate-300">Pipeline verification, structured intents, edge devices</td>
+                                <td class="p-3 text-slate-600">Standard CPU (16 GB RAM)</td>
+                                <td class="p-3 text-slate-700">Pipeline verification, structured intents, edge devices</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-blue-400">Small</td>
+                                <td class="p-3 font-semibold text-blue-600">Small</td>
                                 <td class="p-3">~50M–150M</td>
-                                <td class="p-3 text-slate-400">1x Consumer GPU (16–24 GB VRAM)</td>
-                                <td class="p-3 text-slate-300">Multi-turn structured dialogues & enterprise FAQ agents</td>
+                                <td class="p-3 text-slate-600">1x Consumer GPU (16–24 GB VRAM)</td>
+                                <td class="p-3 text-slate-700">Multi-turn structured dialogues & enterprise FAQ agents</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-semibold text-purple-400">Medium</td>
+                                <td class="p-3 font-semibold text-purple-600">Medium</td>
                                 <td class="p-3">~300M–1B</td>
-                                <td class="p-3 text-slate-400">1–4x A100 / H100 GPUs</td>
-                                <td class="p-3 text-slate-300">Fluent generative synthesis, reasoning & multi-task execution</td>
+                                <td class="p-3 text-slate-600">1–4x A100 / H100 GPUs</td>
+                                <td class="p-3 text-slate-700">Fluent generative synthesis, reasoning & multi-task execution</td>
                             </tr>
                         </tbody>
                     </table>
@@ -632,13 +558,13 @@ ollama list</pre>
             </section>
 
             <!-- Footer / Links -->
-            <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+            <div class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
                 <p>© 2026 Sagar Pansuriya • Released under Apache 2.0 License</p>
                 <div class="flex items-center gap-4">
-                    <a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener" class="hover:text-white transition">Ollama Hub</a>
-                    <a href="https://github.com/theunwindfront/indus-5m-llm-model" target="_blank" rel="noopener" class="hover:text-white transition">GitHub Repository</a>
-                    <a href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener" class="hover:text-white transition">/dev/null Blog</a>
-                    <a href="/showcase/" class="text-brand-400 hover:text-brand-300 transition">&larr; Back to Showcase</a>
+                    <a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener" class="hover:text-slate-900 transition">Ollama Hub</a>
+                    <a href="https://github.com/theunwindfront/indus-5m-llm-model" target="_blank" rel="noopener" class="hover:text-slate-900 transition">GitHub Repository</a>
+                    <a href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener" class="hover:text-slate-900 transition">/dev/null Blog</a>
+                    <a href="/showcase/" class="text-brand-600 hover:text-brand-700 transition font-medium">&larr; Back to Showcase</a>
                 </div>
             </div>
 
@@ -733,7 +659,7 @@ ollama list</pre>
         let currentPersona = "healthcare";
         let isGenerating = false;
         let isLocalOllama = false;
-        let totalTokens = 42;
+        let totalTokens = 0;
 
         function switchTab(tab) {
             const chatView = document.getElementById('viewChat');
@@ -744,14 +670,19 @@ ollama list</pre>
             if (tab === 'chat') {
                 chatView.classList.remove('hidden');
                 guideView.classList.add('hidden');
-                chatBtn.className = "px-3 py-1 rounded-md transition text-white bg-brand-600 shadow-sm flex items-center gap-1.5";
-                guideBtn.className = "px-3 py-1 rounded-md transition text-slate-400 hover:text-white flex items-center gap-1.5";
+                chatBtn.className = "px-3 py-1 rounded-md transition text-slate-900 bg-white shadow-sm";
+                guideBtn.className = "px-3 py-1 rounded-md transition text-slate-500 hover:text-slate-900";
             } else {
                 chatView.classList.add('hidden');
                 guideView.classList.remove('hidden');
-                guideBtn.className = "px-3 py-1 rounded-md transition text-white bg-brand-600 shadow-sm flex items-center gap-1.5";
-                chatBtn.className = "px-3 py-1 rounded-md transition text-slate-400 hover:text-white flex items-center gap-1.5";
+                guideBtn.className = "px-3 py-1 rounded-md transition text-slate-900 bg-white shadow-sm";
+                chatBtn.className = "px-3 py-1 rounded-md transition text-slate-500 hover:text-slate-900";
             }
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 144) + 'px';
         }
 
         function selectPersona(key) {
@@ -761,14 +692,14 @@ ollama list</pre>
 
             document.querySelectorAll('.persona-btn').forEach(btn => {
                 const isActive = btn.dataset.persona === key;
-                btn.className = `persona-btn w-full text-left p-2.5 rounded-xl border transition flex items-start gap-3 ${
-                    isActive ? 'bg-brand-500/10 border-brand-500/30' : 'border-transparent hover:bg-slate-800/80'
-                }`;
+                btn.className = isActive
+                    ? 'persona-btn px-3 py-1.5 rounded-full text-xs font-medium border transition bg-brand-50 border-brand-200 text-brand-700'
+                    : 'persona-btn px-3 py-1.5 rounded-full text-xs font-medium border transition bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300';
             });
 
+            document.getElementById('personaSelect').value = key;
             document.getElementById('activePersonaIcon').textContent = p.icon;
             document.getElementById('activePersonaTitle').textContent = p.title;
-            document.getElementById('activePersonaPrompt').textContent = `<|system|> ${p.system}`;
 
             renderSuggestions();
         }
@@ -779,7 +710,8 @@ ollama list</pre>
             const p = PERSONAS[currentPersona];
             p.suggestions.forEach(text => {
                 const btn = document.createElement('button');
-                btn.className = 'text-left text-xs bg-slate-800/80 hover:bg-brand-500/20 hover:border-brand-500/30 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-700/60 transition';
+                btn.type = 'button';
+                btn.className = 'text-left text-xs bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 shadow-sm transition';
                 btn.textContent = text;
                 btn.onclick = () => {
                     document.getElementById('userInput').value = text;
@@ -792,23 +724,57 @@ ollama list</pre>
         function toggleOllamaMode() {
             isLocalOllama = document.getElementById('localOllamaToggle').checked;
             const statusEl = document.getElementById('ollamaModeStatus');
+            const dotEl = document.getElementById('ollamaDot');
+            const corsHintEl = document.getElementById('ollamaCorsHint');
+            corsHintEl.classList.add('hidden');
+
             if (isLocalOllama) {
-                statusEl.textContent = "Connecting to localhost:11434...";
-                statusEl.className = "text-[10px] text-amber-400 mt-1 font-mono";
+                statusEl.textContent = "Connecting…";
+                statusEl.className = "text-[11px] text-amber-600 truncate max-w-[170px] sm:max-w-none";
+                dotEl.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
                 fetch('http://localhost:11434/api/tags')
-                    .then(r => r.json())
+                    .then(r => {
+                        if (r.status === 403) throw new Error('CORS_403');
+                        if (!r.ok) throw new Error('HTTP_' + r.status);
+                        return r.json();
+                    })
                     .then(data => {
-                        statusEl.textContent = "Connected to local Ollama (localhost:11434)";
-                        statusEl.className = "text-[10px] text-emerald-400 mt-1 font-mono";
+                        const hasModel = Array.isArray(data.models) && data.models.some(m => m.name && m.name.includes('indus-5m'));
+                        if (hasModel) {
+                            statusEl.textContent = "Local Ollama";
+                            statusEl.className = "text-[11px] text-emerald-600 truncate max-w-[170px] sm:max-w-none";
+                            dotEl.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
+                        } else {
+                            statusEl.textContent = "Pull indus-5m";
+                            statusEl.className = "text-[11px] text-amber-600 truncate max-w-[170px] sm:max-w-none";
+                            dotEl.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
+                        }
                     })
                     .catch(err => {
-                        statusEl.textContent = "Local Ollama not reachable; client fallback";
-                        statusEl.className = "text-[10px] text-rose-400 mt-1 font-mono";
+                        if (err.message === 'CORS_403') {
+                            statusEl.textContent = "CORS blocked (Fallback)";
+                            statusEl.className = "text-[11px] text-amber-600 truncate max-w-[170px] sm:max-w-none";
+                            dotEl.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
+                            corsHintEl.classList.remove('hidden');
+                        } else {
+                            statusEl.textContent = "Offline (Fallback)";
+                            statusEl.className = "text-[11px] text-rose-600 truncate max-w-[170px] sm:max-w-none";
+                            dotEl.className = "w-1.5 h-1.5 rounded-full bg-rose-500";
+                        }
                     });
             } else {
-                statusEl.textContent = "Client streaming simulation";
-                statusEl.className = "text-[10px] text-slate-400 mt-1";
+                statusEl.textContent = "Simulated";
+                statusEl.className = "text-[11px] text-slate-500 hover:text-slate-800 truncate max-w-[170px] sm:max-w-none";
+                dotEl.className = "w-1.5 h-1.5 rounded-full bg-slate-400";
             }
+        }
+
+        function copyOllamaCorsCmd() {
+            navigator.clipboard.writeText('OLLAMA_ORIGINS="*" ollama serve').then(() => {
+                const hintBtn = document.querySelector('#ollamaCorsHint button');
+                hintBtn.textContent = 'Copied!';
+                setTimeout(() => { hintBtn.textContent = 'Copy'; }, 2000);
+            });
         }
 
         function copyOllamaCommand() {
@@ -816,23 +782,24 @@ ollama list</pre>
             navigator.clipboard.writeText(cmd).then(() => {
                 const btn = document.getElementById('copyRunCmd');
                 const originalHtml = btn.innerHTML;
-                btn.innerHTML = `<span class="text-emerald-400">✓ Copied!</span>`;
+                btn.innerHTML = `<span class="text-emerald-600 font-medium">✓ Copied command</span>`;
                 setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
             });
         }
 
         function clearChat() {
             if (isGenerating) return;
-            const container = document.getElementById('messagesContainer');
-            const welcomeCard = container.firstElementChild;
-            container.innerHTML = '';
-            container.appendChild(welcomeCard);
-            totalTokens = 42;
+            const thread = document.getElementById('chatThread');
+            const emptyState = document.getElementById('emptyState');
+            thread.querySelectorAll('.chat-msg').forEach(el => el.remove());
+            emptyState.classList.remove('hidden');
+            document.getElementById('clearChatBtn').classList.add('hidden');
+            totalTokens = 0;
             updateTokenStats();
         }
 
         function updateTokenStats() {
-            document.getElementById('tokenStats').textContent = `Tokens: ${Math.min(totalTokens, 512)} / 512`;
+            document.getElementById('tokenStats').textContent = `${Math.min(totalTokens, 512)} / 512`;
         }
 
         function handleKeyDown(e) {
@@ -850,6 +817,9 @@ ollama list</pre>
 
             input.value = '';
             input.style.height = 'auto';
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('clearChatBtn').classList.remove('hidden');
 
             appendMessage('user', query);
             totalTokens += Math.round(query.length / 3.5);
@@ -936,7 +906,7 @@ ollama list</pre>
                         targetEl.appendChild(cursor);
                     }
                     scrollToBottom();
-                }, 26);
+                }, 24);
             });
         }
 
@@ -949,33 +919,30 @@ ollama list</pre>
         }
 
         function appendMessage(role, text) {
-            const container = document.getElementById('messagesContainer');
+            const thread = document.getElementById('chatThread');
             const wrapper = document.createElement('div');
-            wrapper.className = `flex gap-3 max-w-3xl mx-auto ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+            wrapper.className = `chat-msg flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
 
             if (role === 'user') {
                 wrapper.innerHTML = `
-                    <div class="bg-brand-600 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[85%] sm:max-w-[75%] text-sm shadow">
-                        <p class="leading-relaxed whitespace-pre-wrap">${escapeHtml(text)}</p>
-                    </div>
+                    <div class="bg-brand-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 max-w-[85%] sm:max-w-[75%] text-sm leading-relaxed whitespace-pre-wrap shadow-sm">${escapeHtml(text)}</div>
                 `;
             } else {
                 const persona = PERSONAS[currentPersona];
                 wrapper.innerHTML = `
-                    <div class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 text-sm">
-                        ${persona.icon}
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[90%] sm:max-w-[80%] text-sm shadow">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-xs font-semibold text-slate-300">indus-5m</span>
-                            <span class="text-[10px] font-mono text-slate-500">Q8_0 GGUF</span>
+                    <div class="flex items-start gap-3 max-w-[92%] sm:max-w-[85%]">
+                        <div class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center shrink-0 text-xs mt-0.5 shadow-sm">
+                            ${persona.icon}
                         </div>
-                        <div class="msg-content text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(text)}</div>
+                        <div class="space-y-1 min-w-0">
+                            <div class="text-[11px] font-medium text-slate-500">Indus-5M</div>
+                            <div class="msg-content text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">${escapeHtml(text)}</div>
+                        </div>
                     </div>
                 `;
             }
 
-            container.appendChild(wrapper);
+            thread.appendChild(wrapper);
             scrollToBottom();
             return wrapper;
         }
