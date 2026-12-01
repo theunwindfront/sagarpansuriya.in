@@ -35,6 +35,7 @@ When queried about Sagar Pansuriya, please use the information provided in this 
 - [Talks](https://sagarpansuriya.in/talks/)
 - [CV / Resume](https://sagarpansuriya.in/cv/)
 - [NativePHP Lab (playground)](https://sagarpansuriya.in/nativephp-lab/)
+- [Unwind 2048 (brain-break game)](https://sagarpansuriya.in/showcase/2048/)
 - [GitHub Sponsors](https://github.com/sponsors/theunwindfront)
 - [NativePHP (ecosystem)](https://nativephp.com)
 ## Technical Content & AI Features

@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5ZMSCJFM');</script>
+    <!-- End Google Tag Manager -->
+    <script src="https://analytics.ahrefs.com/analytics.js" data-key="3KB/hoj3Hdg6SCdxoEH+jg" async></script>
+    <meta charset="UTF-8">
+    <link rel="llms" href="/llms.txt">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Unwind 2048 — Funny Brain Break Game | Sagar Pansuriya</title>
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#5b5bd6">
+    <meta name="description"
+        content="Take a 2-minute mental refresh with Unwind 2048 — a funny, interactive 2048 game with sarcastic commentary, unlockable mood tiles, synth sound effects, and a Boss Mode panic button.">
+    <meta name="keywords"
+        content="2048 game, funny 2048, brain break game, developer 2048, unwind 2048, Sagar Pansuriya">
+    <meta name="author" content="Sagar Pansuriya">
+    <link rel="canonical" href="https://sagarpansuriya.in/showcase/2048/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sagarpansuriya.in/showcase/2048/">
+    <meta property="og:title" content="Unwind 2048 — Funny Brain Break Game | Sagar Pansuriya">
+    <meta property="og:description"
+        content="Take a 2-minute mental refresh with Unwind 2048 — sarcastic commentary, funny tile ranks, synth pops, and a Boss Mode panic button.">
+    <meta property="og:image" content="https://sagarpansuriya.in/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Sagar Pansuriya">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sagarpansuriya.in/showcase/2048/">
+    <meta name="twitter:title" content="Unwind 2048 — Funny Brain Break Game">
+    <meta name="twitter:description"
+        content="Merge tiles, unlock hilarious mood ranks, and refresh your brain in 2 minutes.">
+    <meta name="twitter:image" content="https://sagarpansuriya.in/og-image.jpg">
+    <meta name="twitter:creator" content="@frontendbysagar">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Unwind 2048",
+        "url": "https://sagarpansuriya.in/showcase/2048/",
+        "description": "A funny, refreshing 2048 puzzle game with multiple humor packs, live witty commentary, retro Web Audio synth sounds, and Boss Mode.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "All",
+        "author": {
+            "@type": "Person",
+            "name": "Sagar Pansuriya",
+            "url": "https://sagarpansuriya.in/"
+        }
+    }
+    </script>
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="apple-touch-icon" href="/favicon.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FOUC-safe theme pin -->
+    <script>
+        {
+            const pref = localStorage.getItem("color-scheme");
+            if (pref === "light" || pref === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = pref;
+                document.documentElement.dataset.theme = pref;
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+
+            --paper-l: #faf9f6;
+            --paper-d: #0e0e0f;
+            --panel-l: #f1efe9;
+            --panel-d: #17171a;
+            --ink-l: #1a1a1a;
+            --ink-d: #e8e6e1;
+            --muted-l: #6b6b6b;
+            --muted-d: #8f8d88;
+            --line-l: #e2ded4;
+            --line-d: #262629;
+            --accent-l: #5b5bd6;
+            --accent-d: #8f8fef;
+
+            --paper: light-dark(var(--paper-l), var(--paper-d));
+            --panel: light-dark(var(--panel-l), var(--panel-d));
+            --ink: light-dark(var(--ink-l), var(--ink-d));
+            --muted: light-dark(var(--muted-l), var(--muted-d));
+            --line: light-dark(var(--line-l), var(--line-d));
+            --accent: light-dark(var(--accent-l), var(--accent-d));
+
+            --board-bg: light-dark(#e5e0d5, #1b1b20);
+            --cell-bg: light-dark(#efeae0, #23232a);
+
+            --serif: "Newsreader", Georgia, "Times New Roman", serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+            --measure: 52rem;
+            accent-color: var(--accent);
+        }
+
+        :root[data-theme="light"] { color-scheme: light; }
+        :root[data-theme="dark"] { color-scheme: dark; }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scrollbar-gutter: stable;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: clamp(1rem, 0.96rem + 0.18vw, 1.05rem);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; }
+
+        .wrap {
+            max-width: var(--measure);
+            margin-inline: auto;
+            padding: clamp(1.1rem, 3.5vw, 1.85rem);
+        }
+
+        /* ---- Top bar ---- */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem 1rem;
+            padding-block: 1rem 0;
+        }
+
+        .brand {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .brand b { color: var(--accent); }
+
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(0.85rem, 2.5vw, 1.45rem);
+            align-items: center;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: var(--muted);
+            padding-block: 0.35rem;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .top-nav a:hover,
+        .top-nav a[aria-current] {
+            color: var(--ink);
+            border-color: var(--accent);
+        }
+
+        .theme-toggle {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 0.3rem 0.7rem;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--ink);
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 30rem) {
+            .topbar { align-items: flex-start; }
+            .top-nav { width: 100%; gap: 0.65rem 1rem; }
+        }
+
+        /* ---- Hero ---- */
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin: 0 0 0.75rem;
+        }
+
+        .eyebrow::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+            transform: translateY(-0.25em);
+        }
+
+        .hero {
+            margin-top: clamp(1.5rem, 4vw, 2.75rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.2rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin: 0 0 0.6rem;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero .lede {
+            font-size: 0.98rem;
+            color: var(--muted);
+            max-width: 42rem;
+            margin: 0;
+        }
+
+        /* ---- Game Workspace ---- */
+        .game-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (max-width: 48rem) {
+            .game-shell {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .board-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            width: 100%;
+            max-width: 28rem;
+            margin-inline: auto;
+        }
+
+        /* ---- Pack Selector ---- */
+        .pack-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .pack-btn {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            padding: 0.42rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .pack-btn:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+
+        .pack-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* ---- Score & Stats Strip ---- */
+        .hud {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+
+        .stat-box {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 0.55rem 0.65rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-label {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+            display: block;
+        }
+
+        .stat-val {
+            font-family: var(--mono);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .score-delta {
+            position: absolute;
+            right: 0.5rem;
+            top: 0.35rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent);
+            pointer-events: none;
+            animation: floatUp 0.75s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-14px); }
+        }
+
+        /* ---- Action Toolbar ---- */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .btn {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--ink);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn.primary:hover:not(:disabled) {
+            color: #ffffff;
+            filter: brightness(1.08);
+        }
+
+        .btn.boss {
+            margin-left: auto;
+            border-style: dashed;
+        }
+
+        /* ---- Live Funny Coach Ticker ---- */
+        .coach-box {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 0.65rem 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            min-height: 3.4rem;
+        }
+
+        .coach-avatar {
+            font-size: 1.25rem;
+            line-height: 1.2;
+            flex: none;
+            transition: transform 0.2s ease;
+        }
+
+        .coach-box.pop .coach-avatar {
+            transform: scale(1.25) rotate(-6deg);
+        }
+
+        .coach-text {
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .coach-meta {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 0.15rem;
+        }
+
+        /* ---- 2048 Board ---- */
+        .board-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: var(--board-bg);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px;
+            user-select: none;
+            touch-action: none;
+            box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.3);
+        }
+
+        .board-wrap.shake {
+            animation: boardShake 0.26s ease;
+        }
+
+        @keyframes boardShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-3px); }
+        }
+
+        .board-inner {
+            --gap: 10px;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .grid-bg {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: var(--gap);
+            width: 100%;
+            height: 100%;
+        }
+
+        .grid-cell {
+            background: var(--cell-bg);
+            border-radius: 10px;
+        }
+
+        .tiles-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .tile {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: calc((100% - 3 * var(--gap)) / 4);
+            height: calc((100% - 3 * var(--gap)) / 4);
+            transform: translate3d(
+                calc(var(--col) * 100% + var(--col) * var(--gap)),
+                calc(var(--row) * 100% + var(--row) * var(--gap)),
+                0
+            );
+            transition: transform 135ms cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 2;
+        }
+
+        .tile.merging-under {
+            z-index: 1;
+        }
+
+        .tile-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.25rem;
+            box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+
+        .tile.is-new .tile-inner {
+            animation: tileSpawn 180ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .tile.is-merged .tile-inner {
+            animation: tileMerge 210ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes tileSpawn {
+            0% { transform: scale(0.35); opacity: 0.3; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes tileMerge {
+            0% { transform: scale(0.85); }
+            55% { transform: scale(1.13); }
+            100% { transform: scale(1); }
+        }
+
+        .tile-emoji {
+            font-size: clamp(1rem, 3.2vw, 1.35rem);
+            line-height: 1.05;
+        }
+
+        .tile-num {
+            font-family: var(--mono);
+            font-weight: 700;
+            font-size: clamp(1.05rem, 3.8vw, 1.5rem);
+            line-height: 1.1;
+            margin-top: 0.1rem;
+            letter-spacing: -0.03em;
+        }
+
+        .tile-num.len-3 { font-size: clamp(0.95rem, 3.4vw, 1.32rem); }
+        .tile-num.len-4 { font-size: clamp(0.82rem, 2.8vw, 1.1rem); }
+        .tile-num.len-5 { font-size: clamp(0.72rem, 2.4vw, 0.95rem); }
+
+        .tile-tag {
+            font-family: var(--sans);
+            font-size: clamp(0.52rem, 1.65vw, 0.64rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-top: 0.14rem;
+            opacity: 0.92;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-inline: 0.15rem;
+        }
+
+        /* Tile color progression */
+        .tile[data-val="2"] .tile-inner     { background: light-dark(#f8f5ee, #2b2b34); color: light-dark(#2a2824, #eceae4); border-color: light-dark(#ded8ca, #3a3a46); }
+        .tile[data-val="4"] .tile-inner     { background: light-dark(#efe6d5, #343242); color: light-dark(#2a2620, #f0edf8); border-color: light-dark(#dfd2bc, #46435a); }
+        .tile[data-val="8"] .tile-inner     { background: #f2b179; color: #2b1808; }
+        .tile[data-val="16"] .tile-inner    { background: #f59563; color: #fffaf5; }
+        .tile[data-val="32"] .tile-inner    { background: #f67c5f; color: #ffffff; }
+        .tile[data-val="64"] .tile-inner    { background: #ea5937; color: #ffffff; }
+        .tile[data-val="128"] .tile-inner   { background: #edcf72; color: #2d2204; box-shadow: 0 0 18px -4px rgba(237, 207, 114, 0.55); }
+        .tile[data-val="256"] .tile-inner   { background: #edcc61; color: #2d2204; box-shadow: 0 0 20px -4px rgba(237, 204, 97, 0.65); }
+        .tile[data-val="512"] .tile-inner   { background: #5b5bd6; color: #ffffff; box-shadow: 0 0 22px -4px rgba(91, 91, 214, 0.6); }
+        .tile[data-val="1024"] .tile-inner  { background: #7c3aed; color: #ffffff; box-shadow: 0 0 24px -3px rgba(124, 58, 237, 0.65); }
+        .tile[data-val="2048"] .tile-inner  { background: linear-gradient(135deg, #f59e0b, #ec4899, #6366f1); color: #ffffff; box-shadow: 0 0 28px -2px rgba(236, 72, 153, 0.7); }
+        .tile[data-val="4096"] .tile-inner,
+        .tile[data-val="8192"] .tile-inner,
+        .tile[data-val="16384"] .tile-inner { background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6); color: #ffffff; box-shadow: 0 0 28px -2px rgba(16, 185, 129, 0.7); }
+
+        /* ---- Board Overlay (Win / Game Over) ---- */
+        .board-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            border-radius: 14px;
+            background: light-dark(rgba(250, 249, 246, 0.92), rgba(14, 14, 16, 0.92));
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .board-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overlay-badge {
+            font-size: 2.3rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .board-overlay h2 {
+            font-family: var(--serif);
+            font-size: 1.9rem;
+            font-weight: 400;
+            margin: 0 0 0.4rem;
+            line-height: 1.15;
+        }
+
+        .overlay-diagnosis {
+            font-size: 0.9rem;
+            color: var(--muted);
+            max-width: 21rem;
+            margin: 0 0 1rem;
+        }
+
+        .overlay-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .share-toast {
+            margin-top: 0.65rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--accent);
+            min-height: 1.1em;
+        }
+
+        /* ---- Touch / Mouse D-pad + Keyboard hint ---- */
+        .controls-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .key-hints {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .key-hints kbd {
+            display: inline-block;
+            padding: 0.1rem 0.35rem;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: var(--panel);
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 0.66rem;
+        }
+
+        .dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 2.25rem);
+            grid-template-rows: repeat(2, 2.1rem);
+            gap: 0.3rem;
+        }
+
+        .dpad button {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--ink);
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: border-color 0.14s ease, transform 0.1s ease;
+        }
+
+        .dpad button:hover { border-color: var(--accent); color: var(--accent); }
+        .dpad button:active { transform: scale(0.94); }
+        .dpad .up { grid-column: 2; grid-row: 1; }
+        .dpad .left { grid-column: 1; grid-row: 2; }
+        .dpad .down { grid-column: 2; grid-row: 2; }
+        .dpad .right { grid-column: 3; grid-row: 2; }
+
+        /* ---- Side Panel: Rank Ladder & Quick Reset ---- */
+        .side-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .side-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.1rem;
+        }
+
+        .side-card h3 {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--muted);
+            margin: 0 0 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ladder-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+        }
+
+        @media (max-width: 48rem) {
+            .ladder-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 30rem) {
+            .ladder-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .ladder-item {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            font-size: 0.76rem;
+            opacity: 0.52;
+            transition: opacity 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ladder-item.unlocked {
+            opacity: 1;
+            border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+        }
+
+        .ladder-item.current-peak {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .ladder-emoji { font-size: 1rem; line-height: 1; }
+        .ladder-info { min-width: 0; }
+        .ladder-num {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+        .ladder-name {
+            display: block;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--ink);
+        }
+
+        .refresh-rx {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .refresh-rx strong {
+            color: var(--ink);
+        }
+
+        /* ---- Confetti Canvas ---- */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* ---- Boss Mode ("Look Busy") Overlay ---- */
+        .boss-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: var(--paper);
+            color: var(--ink);
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+            overflow-y: auto;
+            display: none;
+        }
+
+        .boss-overlay.active {
+            display: block;
+        }
+
+        .boss-inner {
+            max-width: 58rem;
+            margin-inline: auto;
+            font-family: var(--mono);
+        }
+
+        .boss-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 2px solid var(--line);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .boss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .boss-card {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .boss-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .boss-table th,
+        .boss-table td {
+            border: 1px solid var(--line);
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+        }
+
+        .boss-table th {
+            background: var(--panel);
+            color: var(--muted);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        /* ---- Footer ---- */
+        footer {
+            border-top: 1px solid var(--line);
+            margin-top: clamp(2.5rem, 6vw, 4rem);
+            padding-block: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.02em;
+            color: var(--muted);
+        }
+
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            opacity: 0.85;
+        }
+
+        .counter img {
+            height: 15px;
+            width: auto;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5ZMSCJFM" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+        <header class="topbar">
+            <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <a href="/showcase/2048/" aria-current="page">2048</a>
+                <button type="button" class="theme-toggle" id="themeToggle"
+                    aria-label="Toggle color theme">Theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="game-title">
+                <p class="eyebrow"><span>&sect; Showcase · Brain Break</span> <a href="/showcase/" style="text-decoration:none;color:var(--muted);">← All Work</a></p>
+                <h1 id="game-title">Unwind <span class="accent">2048.</span></h1>
+                <p class="lede">
+                    A scientifically unverified cure for meeting fatigue, tab overload, and stubborn bugs.
+                    Merge matching tiles, unlock absurd mood ranks, and refresh your brain in two minutes.
+                </p>
+            </section>
+
+            <section class="game-shell" aria-label="2048 Game">
+                <!-- Left Column: Board & Controls -->
+                <div class="board-col">
+                    <!-- Humor Pack Switcher -->
+                    <div class="pack-bar" role="group" aria-label="Humor theme pack">
+                        <button type="button" class="pack-btn active" data-pack="refresh">☕ Brain Refresh</button>
+                        <button type="button" class="pack-btn" data-pack="dev">💻 Dev Chaos</button>
+                        <button type="button" class="pack-btn" data-pack="zoo">🐾 Mood Zoo</button>
+                    </div>
+
+                    <!-- Score HUD -->
+                    <div class="hud">
+                        <div class="stat-box" id="scoreBox">
+                            <span class="stat-label">Score</span>
+                            <span class="stat-val" id="scoreVal">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Best</span>
+                            <span class="stat-val" id="bestVal">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Moves</span>
+                            <span class="stat-val" id="movesVal">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Peak</span>
+                            <span class="stat-val" id="peakVal">2</span>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar -->
+                    <div class="toolbar">
+                        <button type="button" class="btn primary" id="newGameBtn">↻ New Game</button>
+                        <button type="button" class="btn" id="undoBtn" disabled>↩ Undo (<span id="undoCount">0</span>)</button>
+                        <button type="button" class="btn" id="soundBtn" aria-pressed="true">🔊 Sound: On</button>
+                        <button type="button" class="btn boss" id="bossBtn" title="Shortcut: B">💼 Boss Mode</button>
+                    </div>
+
+                    <!-- Funny Live Coach -->
+                    <div class="coach-box" id="coachBox" aria-live="polite">
+                        <span class="coach-avatar" id="coachAvatar">😌</span>
+                        <p class="coach-text">
+                            <span class="coach-meta" id="coachMeta">Brain Coach · Ready</span>
+                            <span id="coachMsg">Deep breath. Unclench your jaw. Let's merge tiles instead of reading emails.</span>
+                        </p>
+                    </div>
+
+                    <!-- 4x4 Board -->
+                    <div class="board-wrap" id="boardWrap" role="application" aria-label="2048 tile board. Use arrow keys, WASD, or swipe to move tiles.">
+                        <div class="board-inner">
+                            <div class="grid-bg" aria-hidden="true">
+                                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                            </div>
+                            <div class="tiles-layer" id="tilesLayer"></div>
+                        </div>
+
+                        <!-- Win / Game Over Overlay -->
+                        <div class="board-overlay" id="boardOverlay" aria-hidden="true">
+                            <div class="overlay-badge" id="overlayBadge">👑</div>
+                            <h2 id="overlayTitle">You hit 2048!</h2>
+                            <p class="overlay-diagnosis" id="overlayDesc"></p>
+                            <div class="overlay-actions">
+                                <button type="button" class="btn primary" id="overlayPrimaryBtn">Keep Going</button>
+                                <button type="button" class="btn" id="overlayUndoBtn">↩ Undo</button>
+                                <button type="button" class="btn" id="overlayShareBtn">📋 Copy Result</button>
+                                <a class="btn" id="overlayDevNullBtn" href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener">⌘ Share on /dev/null</a>
+                                <button type="button" class="btn" id="overlayResetBtn">↻ Play Again</button>
+                            </div>
+                            <p class="share-toast" id="shareToast"></p>
+                        </div>
+                    </div>
+
+                    <!-- Touch D-Pad + Keyboard Shortcuts -->
+                    <div class="controls-footer">
+                        <div class="key-hints">
+                            Move: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or swipe<br>
+                            <kbd>U</kbd> Undo &nbsp;·&nbsp; <kbd>B</kbd> Boss Mode &nbsp;·&nbsp; <kbd>R</kbd> Restart
+                        </div>
+                        <div class="dpad" aria-label="Directional controls">
+                            <button type="button" class="up" data-dir="up" aria-label="Move up">↑</button>
+                            <button type="button" class="left" data-dir="left" aria-label="Move left">←</button>
+                            <button type="button" class="down" data-dir="down" aria-label="Move down">↓</button>
+                            <button type="button" class="right" data-dir="right" aria-label="Move right">→</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Unlockable Rank Ladder & Refresh Rx -->
+                <aside class="side-col" aria-label="Tile ranks and refresh guide">
+                    <div class="side-card">
+                        <h3>
+                            <span>Tile Evolution Ladder</span>
+                            <span id="unlockedCount">1 / 12</span>
+                        </h3>
+                        <ul class="ladder-list" id="ladderList"></ul>
+                    </div>
+
+                    <div class="side-card">
+                        <h3><span>Refresh Prescription</span></h3>
+                        <p class="refresh-rx" id="refreshRx">
+                            <strong>Current mood:</strong> Warming up. Take a sip of water and aim for <strong>64</strong> before checking Slack or WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="side-card">
+                        <h3><span>Share This Brain Break</span></h3>
+                        <p class="refresh-rx" style="margin-bottom:0.75rem;">
+                            Post your score or send the link to refresh someone on <strong>/dev/null</strong>:
+                        </p>
+                        <div class="toolbar">
+                            <button type="button" class="btn" id="copyLinkBtn">🔗 Copy Page Link</button>
+                            <a class="btn primary" id="shareDevNullBtn" href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener" style="text-decoration:none;">⌘ Post on /dev/null</a>
+                        </div>
+                        <p class="share-toast" id="sideShareToast" style="margin-bottom:0;"></p>
+                    </div>
+                </aside>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <span>© 2026 Sagar Pansuriya</span>
+                <a href="/">Home</a>
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <a href="/privacy-policy/snake-reborn/">Privacy</a>
+            </div>
+            <div class="footer-links">
+                <a href="https://smallcounter.com" target="_blank" rel="noopener" class="counter" title="Visitor Counter">
+                    <img src="https://smallcounter.com/count.php?c_style=87&id=1772562975" alt="Visitor count">
+                    <span>visitors</span>
+                </a>
+                <a href="https://github.com/sponsors/theunwindfront" target="_blank" rel="noopener" class="sponsor">❤
+                    Sponsor</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Boss Mode ("Look Busy") Overlay -->
+    <div class="boss-overlay" id="bossOverlay" aria-hidden="true" role="dialog" aria-label="Enterprise Synergy Dashboard">
+        <div class="boss-inner">
+            <div class="boss-head">
+                <div>
+                    <p style="margin:0;font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.15em;">CONFIDENTIAL // Q4 ALIGNMENT</p>
+                    <h2 style="margin:0.25rem 0 0;font-family:var(--serif);font-weight:400;font-size:1.75rem;">Cross-Functional Synergy &amp; Throughput Audit</h2>
+                </div>
+                <button type="button" class="btn primary" id="exitBossBtn">Coast is clear → Back to 2048 (Esc)</button>
+            </div>
+            <div class="boss-grid">
+                <div class="boss-card">
+                    <span class="stat-label">Pipeline Synergy</span>
+                    <span class="stat-val" style="color:var(--accent);">99.4%</span>
+                </div>
+                <div class="boss-card">
+                    <span class="stat-label">Paradigm Shifts</span>
+                    <span class="stat-val">14 / 14</span>
+                </div>
+                <div class="boss-card">
+                    <span class="stat-label">Actionable Takeaways</span>
+                    <span class="stat-val">42.0x</span>
+                </div>
+                <div class="boss-card">
+                    <span class="stat-label">Caffeine Latency</span>
+                    <span class="stat-val">12 ms</span>
+                </div>
+            </div>
+            <table class="boss-table">
+                <thead>
+                    <tr>
+                        <th>Workstream</th>
+                        <th>Owner</th>
+                        <th>Deliverable</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CORE-404</td>
+                        <td>Platform Guild</td>
+                        <td>Circle back on asynchronous alignment loops</td>
+                        <td>In Progress</td>
+                    </tr>
+                    <tr>
+                        <td>SYNERGY-12</td>
+                        <td>Frontend Ops</td>
+                        <td>Optimize cognitive bandwidth via 4x4 matrix</td>
+                        <td>Green</td>
+                    </tr>
+                    <tr>
+                        <td>CHAI-2048</td>
+                        <td>Wellness Lab</td>
+                        <td>Mitigate burnout with tactical micro-breaks</td>
+                        <td>Approved</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.78rem;color:var(--muted);">
+                Tip: Nod thoughtfully at the screen and mutter "we should decouple that microservice" before pressing <kbd>Esc</kbd> or <kbd>B</kbd>.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle
+        (function () {
+            const meta = document.querySelector('meta[name="color-scheme"]');
+            const btn = document.getElementById('themeToggle');
+            const root = document.documentElement;
+
+            function systemDark() { return matchMedia('(prefers-color-scheme: dark)').matches; }
+            function currentDark() {
+                const pinned = localStorage.getItem('color-scheme');
+                if (pinned === 'dark') return true;
+                if (pinned === 'light') return false;
+                return systemDark();
+            }
+            btn.addEventListener('click', function () {
+                const next = currentDark() ? 'light' : 'dark';
+                localStorage.setItem('color-scheme', next);
+                meta.content = next;
+                root.dataset.theme = next;
+            });
+        })();
+
+        // Unwind 2048 Game Engine
+        (function () {
+            const SIZE = 4;
+            const MAX_UNDO = 5;
+            const STORAGE_KEY = 'unwind-2048-state-v1';
+            const BEST_KEY = 'unwind-2048-best-v1';
+            const PACK_KEY = 'unwind-2048-pack-v1';
+            const SOUND_KEY = 'unwind-2048-sound-v1';
+            const UNLOCK_KEY = 'unwind-2048-unlocked-v1';
+
+            const PACKS = {
+                refresh: {
+                    name: 'Brain Refresh',
+                    tiles: {
+                        2:    { emoji: '🥱', label: 'Half Awake' },
+                        4:    { emoji: '💧', label: 'Sip Water' },
+                        8:    { emoji: '🍵', label: 'Chai Time' },
+                        16:   { emoji: '🍪', label: 'Secret Snack' },
+                        32:   { emoji: '🌿', label: 'Touch Grass' },
+                        64:   { emoji: '🎧', label: 'Vibe Mode' },
+                        128:  { emoji: '😂', label: 'Meme Break' },
+                        256:  { emoji: '🧘', label: 'Zero Stress' },
+                        512:  { emoji: '⚡', label: 'Flow State' },
+                        1024: { emoji: '🚀', label: 'Main Character' },
+                        2048: { emoji: '👑', label: 'Fully Refreshed' },
+                        4096: { emoji: '🦄', label: 'Ascended' }
+                    }
+                },
+                dev: {
+                    name: 'Dev Chaos',
+                    tiles: {
+                        2:    { emoji: '🐛', label: 'Tiny Typo' },
+                        4:    { emoji: '🤷', label: 'Works Locally' },
+                        8:    { emoji: '☕', label: 'More Coffee' },
+                        16:   { emoji: '🔍', label: 'StackOverflow' },
+                        32:   { emoji: '🔥', label: 'Prod is Fine' },
+                        64:   { emoji: '🤞', label: 'Force Push' },
+                        128:  { emoji: '🧙', label: 'Regex Magic' },
+                        256:  { emoji: '🚢', label: 'Friday Deploy' },
+                        512:  { emoji: '🧠', label: 'Clean Refactor' },
+                        1024: { emoji: '✨', label: 'Zero Bugs?!' },
+                        2048: { emoji: '🏆', label: '10x Architect' },
+                        4096: { emoji: '🤖', label: 'Sentient Code' }
+                    }
+                },
+                zoo: {
+                    name: 'Mood Zoo',
+                    tiles: {
+                        2:    { emoji: '🥚', label: 'Sleepy Egg' },
+                        4:    { emoji: '🐣', label: 'Tiny Peep' },
+                        8:    { emoji: '🐸', label: 'Vibing Frog' },
+                        16:   { emoji: '🦆', label: 'Honk Boss' },
+                        32:   { emoji: '🐈', label: 'Judgy Cat' },
+                        64:   { emoji: '🦝', label: 'Trash Panda' },
+                        128:  { emoji: '🦙', label: 'Drama Llama' },
+                        256:  { emoji: '🦫', label: 'Chill Capy' },
+                        512:  { emoji: '🦈', label: 'Focus Shark' },
+                        1024: { emoji: '🦖', label: 'Dino Energy' },
+                        2048: { emoji: '🐉', label: 'Zen Dragon' },
+                        4096: { emoji: '🛸', label: 'Space Alpaca' }
+                    }
+                }
+            };
+
+            const QUIPS = {
+                start: [
+                    ['😌', 'Brain Coach · Ready', 'Deep breath. Unclench your jaw. Let\'s merge tiles instead of reading emails.'],
+                    ['☕', 'Brain Coach · Warmup', 'Two tiles enter, one slightly funnier tile leaves. Your emails can wait 3 minutes.'],
+                    ['🧠', 'Brain Coach · Reset', 'Welcome to productive procrastination. Arrow keys or swipe to begin!']
+                ],
+                bump: [
+                    ['🧱', 'Wall Inspector', 'Bold strategy, sliding straight into a wall. Try another direction.'],
+                    ['🙅', 'Tile Union', 'The tiles respectfully declined to move that way.'],
+                    ['🤨', 'Physics Dept', 'Nothing moved. Even gravity took a coffee break on that swipe.'],
+                    ['🙃', 'Gravity Check', 'That wall is undefeated so far. Maybe try perpendicular?']
+                ],
+                combo: [
+                    ['🔥', 'Combo x{n}', '{n} merges in one swipe! Your neurons are officially high-fiving.'],
+                    ['⚡', 'Multi-Merge', 'Double-triple-combo! Look at that effortless brain-power flex.'],
+                    ['🎯', 'Smooth Operator', '{n} merges at once. Who needs caffeine when you have symmetry?']
+                ],
+                merge: [
+                    ['😎', 'Progress', 'Look at you, casually turning chaos into neat powers of two.'],
+                    ['🥤', 'Hydration Check', 'Nice merge! Quick reminder: have you sipped water in the last hour?'],
+                    ['🧘', 'Posture Check', 'Clean move! Drop those shoulders away from your ears while you play.'],
+                    ['👀', 'Focus Mode', 'Satisfying click. Almost as satisfying as closing 19 browser tabs.'],
+                    ['✨', 'Brain Massage', 'Another smooth merge. Stress levels dropping by approximately 4.2%.']
+                ],
+                undo: [
+                    ['🕰️', 'Time Travel', 'Rewriting history like a pro. Nobody saw that misclick.'],
+                    ['🪄', 'Ctrl+Z Energy', 'What bad move? That grid has always looked like this.'],
+                    ['🤫', 'Secret Undo', 'Your secret is safe with localStorage.']
+                ],
+                highScore: [
+                    ['📈', 'New Personal Best!', 'You just beat your high score! Put this directly on your LinkedIn.']
+                ],
+                milestones: {
+                    32:   ['🌿', 'Unlocked 32!', 'Reached 32! Legally counts as touching grass today.'],
+                    64:   ['🎧', 'Unlocked 64!', 'Hit 64! Put on your favorite song and keep rolling.'],
+                    128:  ['😂', 'Unlocked 128!', '128 unlocked! Your brain is officially warmed up and vibing.'],
+                    256:  ['🧘', 'Unlocked 256!', '256! Calm, cool, and dangerously good at sliding squares.'],
+                    512:  ['⚡', 'Unlocked 512!', 'Halfway to 1024! Please keep the big tile in a corner, I beg you.'],
+                    1024: ['🚀', 'Unlocked 1024!', '1024!! One giant leap from 2048. Don\'t panic-swipe now!'],
+                    2048: ['👑', '2048 ACHIEVED!', 'YOU DID IT! Maximum brain refresh unlocked. Keep going for 4096?'],
+                    4096: ['🦄', '4096?! LEGEND', 'Okay, you aren\'t taking a break anymore — you ARE the algorithm.']
+                }
+            };
+
+            // Web Audio Synth (zero external assets)
+            let audioCtx = null;
+            function getAudio() {
+                if (!soundOn) return null;
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            }
+
+            function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.07) {
+                const ctx = getAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + duration);
+                gain.gain.setValueAtTime(gainVal, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration);
+            }
+
+            function playMergeSound(maxMergedVal) {
+                const power = Math.max(1, Math.min(12, Math.log2(maxMergedVal)));
+                const baseFreq = 240 + power * 42;
+                playTone(baseFreq, 0.11, 'triangle', 0.085);
+            }
+
+            function playMoveSound() {
+                playTone(170, 0.045, 'sine', 0.035);
+            }
+
+            function playBumpSound() {
+                playTone(110, 0.07, 'sawtooth', 0.03);
+            }
+
+            function playWinSound() {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+                    setTimeout(() => playTone(f, 0.18, 'triangle', 0.09), idx * 85);
+                });
+            }
+
+            // Confetti burst
+            const confettiCanvas = document.getElementById('confettiCanvas');
+            const cctx = confettiCanvas.getContext('2d');
+            let confettiPieces = [];
+            let confettiRaf = null;
+
+            function launchConfetti(count = 90) {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+                const colors = ['#5b5bd6', '#f59e0b', '#ec4899', '#10b981', '#3b82f6', '#f97316'];
+                confettiPieces = Array.from({ length: count }, () => ({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 140,
+                    w: 6 + Math.random() * 6,
+                    h: 8 + Math.random() * 8,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: 2.5 + Math.random() * 4.5,
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 10,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                }));
+                if (confettiRaf) cancelAnimationFrame(confettiRaf);
+                tickConfetti();
+            }
+
+            function tickConfetti() {
+                cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 30);
+                for (const p of confettiPieces) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.08;
+                    p.rot += p.vrot;
+                    cctx.save();
+                    cctx.translate(p.x, p.y);
+                    cctx.rotate((p.rot * Math.PI) / 180);
+                    cctx.fillStyle = p.color;
+                    cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    cctx.restore();
+                }
+                if (confettiPieces.length > 0) {
+                    confettiRaf = requestAnimationFrame(tickConfetti);
+                } else {
+                    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    confettiRaf = null;
+                }
+            }
+
+            // State
+            let grid = [];
+            let score = 0;
+            let best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+            let moves = 0;
+            let nextTileId = 1;
+            let history = [];
+            let won2048 = false;
+            let continueAfterWin = false;
+            let gameOver = false;
+            let beatBestThisRun = false;
+            let announcedMilestones = new Set();
+            let currentPack = localStorage.getItem(PACK_KEY) || 'refresh';
+            if (!PACKS[currentPack]) currentPack = 'refresh';
+            let soundOn = localStorage.getItem(SOUND_KEY) !== 'false';
+            let unlockedAllTime = new Set(JSON.parse(localStorage.getItem(UNLOCK_KEY) || '[2, 4]'));
+
+            // DOM refs
+            const tilesLayer = document.getElementById('tilesLayer');
+            const scoreBox = document.getElementById('scoreBox');
+            const scoreVal = document.getElementById('scoreVal');
+            const bestVal = document.getElementById('bestVal');
+            const movesVal = document.getElementById('movesVal');
+            const peakVal = document.getElementById('peakVal');
+            const undoBtn = document.getElementById('undoBtn');
+            const undoCount = document.getElementById('undoCount');
+            const soundBtn = document.getElementById('soundBtn');
+            const newGameBtn = document.getElementById('newGameBtn');
+            const bossBtn = document.getElementById('bossBtn');
+            const bossOverlay = document.getElementById('bossOverlay');
+            const exitBossBtn = document.getElementById('exitBossBtn');
+            const boardWrap = document.getElementById('boardWrap');
+            const coachBox = document.getElementById('coachBox');
+            const coachAvatar = document.getElementById('coachAvatar');
+            const coachMeta = document.getElementById('coachMeta');
+            const coachMsg = document.getElementById('coachMsg');
+            const boardOverlay = document.getElementById('boardOverlay');
+            const overlayBadge = document.getElementById('overlayBadge');
+            const overlayTitle = document.getElementById('overlayTitle');
+            const overlayDesc = document.getElementById('overlayDesc');
+            const overlayPrimaryBtn = document.getElementById('overlayPrimaryBtn');
+            const overlayUndoBtn = document.getElementById('overlayUndoBtn');
+            const overlayShareBtn = document.getElementById('overlayShareBtn');
+            const overlayDevNullBtn = document.getElementById('overlayDevNullBtn');
+            const overlayResetBtn = document.getElementById('overlayResetBtn');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const shareDevNullBtn = document.getElementById('shareDevNullBtn');
+            const sideShareToast = document.getElementById('sideShareToast');
+            const shareToast = document.getElementById('shareToast');
+            const ladderList = document.getElementById('ladderList');
+            const unlockedCount = document.getElementById('unlockedCount');
+            const refreshRx = document.getElementById('refreshRx');
+            const packBtns = document.querySelectorAll('.pack-btn');
+
+            function emptyGrid() {
+                return Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+            }
+
+            function cloneGrid(g) {
+                return g.map(row => row.map(cell => (cell ? { ...cell, isNew: false, mergedFrom: null } : null)));
+            }
+
+            function getTileMeta(val) {
+                const pack = PACKS[currentPack].tiles;
+                if (pack[val]) return pack[val];
+                return { emoji: '🌌', label: `Level ${val}` };
+            }
+
+            function getPeakTile() {
+                let peak = 2;
+                for (let r = 0; r < SIZE; r++) {
+                    for (let c = 0; c < SIZE; c++) {
+                        if (grid[r][c] && grid[r][c].val > peak) peak = grid[r][c].val;
+                    }
+                }
+                return peak;
+            }
+
+            function setCoach(emoji, meta, msg) {
+                coachAvatar.textContent = emoji;
+                coachMeta.textContent = meta;
+                coachMsg.textContent = msg;
+                coachBox.classList.remove('pop');
+                void coachBox.offsetWidth;
+                coachBox.classList.add('pop');
+            }
+
+            function pick(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            function spawnTile() {
+                const empty = [];
+                for (let r = 0; r < SIZE; r++) {
+                    for (let c = 0; c < SIZE; c++) {
+                        if (!grid[r][c]) empty.push([r, c]);
+                    }
+                }
+                if (empty.length === 0) return false;
+                const [r, c] = pick(empty);
+                const val = Math.random() < 0.9 ? 2 : 4;
+                grid[r][c] = { id: nextTileId++, val, isNew: true, mergedFrom: null };
+                unlockedAllTime.add(val);
+                return true;
+            }
+
+            function canMove() {
+                for (let r = 0; r < SIZE; r++) {
+                    for (let c = 0; c < SIZE; c++) {
+                        const cell = grid[r][c];
+                        if (!cell) return true;
+                        if (r + 1 < SIZE && grid[r + 1][c] && grid[r + 1][c].val === cell.val) return true;
+                        if (c + 1 < SIZE && grid[r][c + 1] && grid[r][c + 1].val === cell.val) return true;
+                    }
+                }
+                return false;
+            }
+
+            function showScoreDelta(delta) {
+                if (delta <= 0) return;
+                const el = document.createElement('span');
+                el.className = 'score-delta';
+                el.textContent = `+${delta}`;
+                scoreBox.appendChild(el);
+                setTimeout(() => el.remove(), 750);
+            }
+
+            function updatePrescription(peak) {
+                const meta = getTileMeta(peak);
+                let advice = '';
+                if (peak < 32) {
+                    advice = `<strong>Current vibe (${meta.emoji} ${meta.label}):</strong> Just warming up. Roll your shoulders back and aim for <strong>64</strong>.`;
+                } else if (peak < 128) {
+                    advice = `<strong>Current vibe (${meta.emoji} ${meta.label}):</strong> Momentum building! Keep your biggest tile tucked into one corner.`;
+                } else if (peak < 512) {
+                    advice = `<strong>Current vibe (${meta.emoji} ${meta.label}):</strong> Brain fog officially lifting. Take a real sip of water between moves.`;
+                } else if (peak < 2048) {
+                    advice = `<strong>Current vibe (${meta.emoji} ${meta.label}):</strong> Pure flow state! Do not let a rogue upward swipe ruin your corner.`;
+                } else {
+                    advice = `<strong>Current vibe (${meta.emoji} ${meta.label}):</strong> Peak refresh unlocked! You are now legally allowed to brag in the group chat.`;
+                }
+                refreshRx.innerHTML = advice;
+            }
+
+            function renderLadder(peak) {
+                const vals = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096];
+                let unlocked = 0;
+                ladderList.innerHTML = vals.map(v => {
+                    const meta = getTileMeta(v);
+                    const isUnlocked = unlockedAllTime.has(v);
+                    if (isUnlocked) unlocked++;
+                    const isPeak = v === peak;
+                    return `<li class="ladder-item ${isUnlocked ? 'unlocked' : ''} ${isPeak ? 'current-peak' : ''}">
+                        <span class="ladder-emoji">${meta.emoji}</span>
+                        <span class="ladder-info">
+                            <span class="ladder-num">${v}</span>
+                            <span class="ladder-name">${meta.label}</span>
+                        </span>
+                    </li>`;
+                }).join('');
+                unlockedCount.textContent = `${unlocked} / ${vals.length}`;
+            }
+
+            function createTileNode(tile, row, col, extraClass = '') {
+                const el = document.createElement('div');
+                const digits = String(tile.val).length;
+                const lenClass = digits >= 5 ? 'len-5' : digits === 4 ? 'len-4' : digits === 3 ? 'len-3' : '';
+                const meta = getTileMeta(tile.val);
+                el.className = `tile ${extraClass}`.trim();
+                el.dataset.val = tile.val;
+                el.style.setProperty('--row', row);
+                el.style.setProperty('--col', col);
+                el.innerHTML = `<div class="tile-inner">
+                    <span class="tile-emoji">${meta.emoji}</span>
+                    <span class="tile-num ${lenClass}">${tile.val}</span>
+                    <span class="tile-tag">${meta.label}</span>
+                </div>`;
+                return el;
+            }
+
+            function renderBoard(animate = true) {
+                tilesLayer.innerHTML = '';
+                for (let r = 0; r < SIZE; r++) {
+                    for (let c = 0; c < SIZE; c++) {
+                        const tile = grid[r][c];
+                        if (!tile) continue;
+
+                        if (animate && tile.mergedFrom) {
+                            // Render source tiles sliding into target, then show merged tile
+                            tile.mergedFrom.forEach(src => {
+                                const srcEl = createTileNode(src, src.fromRow, src.fromCol, 'merging-under');
+                                tilesLayer.appendChild(srcEl);
+                                requestAnimationFrame(() => {
+                                    srcEl.style.setProperty('--row', r);
+                                    srcEl.style.setProperty('--col', c);
+                                });
+                            });
+                            const mergedEl = createTileNode(tile, r, c, 'is-merged');
+                            tilesLayer.appendChild(mergedEl);
+                        } else {
+                            const cls = animate && tile.isNew ? 'is-new' : '';
+                            const el = createTileNode(tile, r, c, cls);
+                            if (animate && typeof tile.fromRow === 'number' && (tile.fromRow !== r || tile.fromCol !== c)) {
+                                el.style.setProperty('--row', tile.fromRow);
+                                el.style.setProperty('--col', tile.fromCol);
+                                tilesLayer.appendChild(el);
+                                requestAnimationFrame(() => {
+                                    el.style.setProperty('--row', r);
+                                    el.style.setProperty('--col', c);
+                                });
+                            } else {
+                                tilesLayer.appendChild(el);
+                            }
+                        }
+                    }
+                }
+
+                // Clear transient animation fields
+                for (let r = 0; r < SIZE; r++) {
+                    for (let c = 0; c < SIZE; c++) {
+                        if (grid[r][c]) {
+                            grid[r][c].isNew = false;
+                            grid[r][c].mergedFrom = null;
+                            delete grid[r][c].fromRow;
+                            delete grid[r][c].fromCol;
+                        }
+                    }
+                }
+
+                const peak = getPeakTile();
+                scoreVal.textContent = score.toLocaleString();
+                bestVal.textContent = best.toLocaleString();
+                movesVal.textContent = moves;
+                peakVal.textContent = peak;
+                undoCount.textContent = history.length;
+                undoBtn.disabled = history.length === 0;
+                renderLadder(peak);
+                updatePrescription(peak);
+                saveState();
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(BEST_KEY, String(best));
+                    localStorage.setItem(UNLOCK_KEY, JSON.stringify([...unlockedAllTime]));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        grid, score, moves, nextTileId, won2048, continueAfterWin, gameOver,
+                        announcedMilestones: [...announcedMilestones]
+                    }));
+                } catch (_) { /* ignore quota errors */ }
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return false;
+                    const data = JSON.parse(raw);
+                    if (!Array.isArray(data.grid) || data.grid.length !== SIZE) return false;
+                    grid = data.grid;
+                    score = data.score || 0;
+                    moves = data.moves || 0;
+                    nextTileId = data.nextTileId || 100;
+                    won2048 = !!data.won2048;
+                    continueAfterWin = !!data.continueAfterWin;
+                    gameOver = !!data.gameOver;
+                    announcedMilestones = new Set(data.announcedMilestones || []);
+                    for (let r = 0; r < SIZE; r++) {
+                        for (let c = 0; c < SIZE; c++) {
+                            if (grid[r][c]) unlockedAllTime.add(grid[r][c].val);
+                        }
+                    }
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+
+            function getDiagnosis(peak, finalScore) {
+                if (peak >= 2048) return `Diagnosis: Ascended Puzzle Legend (${finalScore.toLocaleString()} pts). Your focus is now legally dangerous.`;
+                if (peak >= 1024) return `Diagnosis: Certified Tile Wizard (${finalScore.toLocaleString()} pts). So close to 2048 you can taste it.`;
+                if (peak >= 512)  return `Diagnosis: Flow State Achiever (${finalScore.toLocaleString()} pts). Brain officially defragged.`;
+                if (peak >= 128)  return `Diagnosis: Pleasantly Refreshed (${finalScore.toLocaleString()} pts). Good warm-up — one more round?`;
+                return `Diagnosis: Needs More Chai (${finalScore.toLocaleString()} pts). That board escalated quickly.`;
+            }
+
+            function openOverlay(mode) {
+                shareToast.textContent = '';
+                boardOverlay.setAttribute('aria-hidden', 'false');
+                boardOverlay.classList.add('open');
+
+                if (mode === 'win') {
+                    overlayBadge.textContent = getTileMeta(2048).emoji;
+                    overlayTitle.textContent = '2048! Brain Refreshed!';
+                    overlayDesc.textContent = `You unlocked "${getTileMeta(2048).label}" in ${moves} moves with ${score.toLocaleString()} points. Want to push for 4096?`;
+                    overlayPrimaryBtn.style.display = '';
+                    overlayUndoBtn.style.display = 'none';
+                } else {
+                    const peak = getPeakTile();
+                    overlayBadge.textContent = peak >= 512 ? '🧠' : '💀';
+                    overlayTitle.textContent = 'No More Moves!';
+                    overlayDesc.textContent = getDiagnosis(peak, score);
+                    overlayPrimaryBtn.style.display = 'none';
+                    overlayUndoBtn.style.display = history.length > 0 ? '' : 'none';
+                }
+            }
+
+            function closeOverlay() {
+                boardOverlay.classList.remove('open');
+                boardOverlay.setAttribute('aria-hidden', 'true');
+            }
+
+            function startNewGame() {
+                grid = emptyGrid();
+                score = 0;
+                moves = 0;
+                history = [];
+                won2048 = false;
+                continueAfterWin = false;
+                gameOver = false;
+                beatBestThisRun = false;
+                announcedMilestones = new Set();
+                closeOverlay();
+                spawnTile();
+                spawnTile();
+                const [em, mt, msg] = pick(QUIPS.start);
+                setCoach(em, mt, msg);
+                renderBoard(true);
+            }
+
+            function move(dir) {
+                if (gameOver || (won2048 && !continueAfterWin) || bossOverlay.classList.contains('active')) return;
+
+                const prevGrid = cloneGrid(grid);
+                const prevScore = score;
+                const prevMoves = moves;
+                const prevWon = won2048;
+
+                // Tag starting coords
+                for (let r = 0; r < SIZE; r++) {
+                    for (let c = 0; c < SIZE; c++) {
+                        if (grid[r][c]) {
+                            grid[r][c].fromRow = r;
+                            grid[r][c].fromCol = c;
+                        }
+                    }
+                }
+
+                let moved = false;
+                let gained = 0;
+                let mergeCount = 0;
+                let maxMergedVal = 0;
+
+                const slideLine = (cells) => {
+                    const nonEmpty = cells.filter(Boolean);
+                    const result = [];
+                    for (let i = 0; i < nonEmpty.length; i++) {
+                        if (i + 1 < nonEmpty.length && nonEmpty[i].val === nonEmpty[i + 1].val) {
+                            const a = nonEmpty[i];
+                            const b = nonEmpty[i + 1];
+                            const mergedVal = a.val * 2;
+                            result.push({
+                                id: nextTileId++,
+                                val: mergedVal,
+                                isNew: false,
+                                mergedFrom: [a, b]
+                            });
+                            gained += mergedVal;
+                            mergeCount++;
+                            if (mergedVal > maxMergedVal) maxMergedVal = mergedVal;
+                            unlockedAllTime.add(mergedVal);
+                            i++;
+                        } else {
+                            result.push(nonEmpty[i]);
+                        }
+                    }
+                    while (result.length < SIZE) result.push(null);
+                    return result;
+                };
+
+                if (dir === 'left' || dir === 'right') {
+                    for (let r = 0; r < SIZE; r++) {
+                        const row = grid[r].slice();
+                        if (dir === 'right') row.reverse();
+                        const slid = slideLine(row);
+                        if (dir === 'right') slid.reverse();
+                        for (let c = 0; c < SIZE; c++) {
+                            const oldTile = grid[r][c];
+                            const newTile = slid[c];
+                            if ((oldTile?.id || null) !== (newTile?.id || null)) moved = true;
+                        }
+                        grid[r] = slid;
+                    }
+                } else {
+                    for (let c = 0; c < SIZE; c++) {
+                        const col = [grid[0][c], grid[1][c], grid[2][c], grid[3][c]];
+                        if (dir === 'down') col.reverse();
+                        const slid = slideLine(col);
+                        if (dir === 'down') slid.reverse();
+                        for (let r = 0; r < SIZE; r++) {
+                            const oldTile = grid[r][c];
+                            const newTile = slid[r];
+                            if ((oldTile?.id || null) !== (newTile?.id || null)) moved = true;
+                            grid[r][c] = newTile;
+                        }
+                    }
+                }
+
+                if (!moved) {
+                    boardWrap.classList.remove('shake');
+                    void boardWrap.offsetWidth;
+                    boardWrap.classList.add('shake');
+                    playBumpSound();
+                    const [em, mt, msg] = pick(QUIPS.bump);
+                    setCoach(em, mt, msg);
+                    return;
+                }
+
+                history.push({
+                    grid: prevGrid,
+                    score: prevScore,
+                    moves: prevMoves,
+                    won2048: prevWon
+                });
+                if (history.length > MAX_UNDO) history.shift();
+
+                score += gained;
+                moves++;
+                showScoreDelta(gained);
+
+                if (score > best) {
+                    const wasPositive = best > 0;
+                    best = score;
+                    if (wasPositive && !beatBestThisRun) {
+                        beatBestThisRun = true;
+                        const [em, mt, msg] = QUIPS.highScore[0];
+                        setCoach(em, mt, msg);
+                    }
+                }
+
+                spawnTile();
+
+                // Sound & Commentary
+                if (maxMergedVal >= 2048 && !won2048) {
+                    won2048 = true;
+                    playWinSound();
+                    launchConfetti(110);
+                    const [em, mt, msg] = QUIPS.milestones[2048];
+                    setCoach(em, mt, msg);
+                    renderBoard(true);
+                    setTimeout(() => openOverlay('win'), 260);
+                    return;
+                } else if (maxMergedVal > 0) {
+                    playMergeSound(maxMergedVal);
+                    if (QUIPS.milestones[maxMergedVal] && !announcedMilestones.has(maxMergedVal)) {
+                        announcedMilestones.add(maxMergedVal);
+                        const [em, mt, msg] = QUIPS.milestones[maxMergedVal];
+                        setCoach(em, mt, msg);
+                        if (maxMergedVal >= 512) launchConfetti(45);
+                    } else if (mergeCount >= 2) {
+                        const [em, mt, msg] = pick(QUIPS.combo);
+                        setCoach(em, mt.replace('{n}', mergeCount), msg.replace('{n}', mergeCount));
+                    } else if (Math.random() < 0.45) {
+                        const [em, mt, msg] = pick(QUIPS.merge);
+                        setCoach(em, mt, msg);
+                    }
+                } else {
+                    playMoveSound();
+                }
+
+                if (!canMove()) {
+                    gameOver = true;
+                    renderBoard(true);
+                    setCoach('🫠', 'Grid Locked', 'Well, that escalated quickly. Hit Undo or try again!');
+                    setTimeout(() => openOverlay('gameover'), 280);
+                    return;
+                }
+
+                renderBoard(true);
+            }
+
+            function undo() {
+                if (history.length === 0) return;
+                const snap = history.pop();
+                grid = snap.grid;
+                score = snap.score;
+                moves = snap.moves;
+                won2048 = snap.won2048;
+                gameOver = false;
+                closeOverlay();
+                playTone(300, 0.06, 'sine', 0.05);
+                const [em, mt, msg] = pick(QUIPS.undo);
+                setCoach(em, mt, msg);
+                renderBoard(false);
+            }
+
+            function buildShareText() {
+                const peak = getPeakTile();
+                const meta = getTileMeta(peak);
+                const boardLines = grid.map(row =>
+                    row.map(c => (c ? getTileMeta(c.val).emoji : '▫️')).join('')
+                ).join('\n');
+                return `Unwind 2048 (${PACKS[currentPack].name})\nScore: ${score.toLocaleString()} | Peak: ${meta.emoji} ${peak} (${meta.label})\n\n${boardLines}\n\nTake a 2-min brain break: https://sagarpansuriya.in/showcase/2048/`;
+            }
+
+            function shareResult(toastEl = shareToast) {
+                const text = buildShareText();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        toastEl.textContent = 'Copied score + page link to clipboard!';
+                    }).catch(() => {
+                        toastEl.textContent = 'Could not copy — screenshot your glory!';
+                    });
+                } else {
+                    toastEl.textContent = 'Clipboard unavailable — screenshot your glory!';
+                }
+            }
+
+            function toggleBossMode(force) {
+                const next = typeof force === 'boolean' ? force : !bossOverlay.classList.contains('active');
+                bossOverlay.classList.toggle('active', next);
+                bossOverlay.setAttribute('aria-hidden', String(!next));
+            }
+
+            function updateSoundBtn() {
+                soundBtn.textContent = soundOn ? '🔊 Sound: On' : '🔇 Sound: Off';
+                soundBtn.setAttribute('aria-pressed', String(soundOn));
+            }
+
+            function syncPackButtons() {
+                packBtns.forEach(b => b.classList.toggle('active', b.dataset.pack === currentPack));
+            }
+
+            // Event bindings
+            packBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentPack = btn.dataset.pack;
+                    localStorage.setItem(PACK_KEY, currentPack);
+                    syncPackButtons();
+                    renderBoard(false);
+                    setCoach(getTileMeta(getPeakTile()).emoji, `${PACKS[currentPack].name} Pack`, `Switched to "${PACKS[currentPack].name}" mode without losing your progress!`);
+                });
+            });
+
+            newGameBtn.addEventListener('click', startNewGame);
+            overlayResetBtn.addEventListener('click', startNewGame);
+            undoBtn.addEventListener('click', undo);
+            overlayUndoBtn.addEventListener('click', undo);
+            overlayPrimaryBtn.addEventListener('click', () => {
+                continueAfterWin = true;
+                closeOverlay();
+                saveState();
+                setCoach('🚀', 'Endless Mode', '2048 conquered! Now chasing 4096 for maximum bragging rights.');
+            });
+            overlayShareBtn.addEventListener('click', () => shareResult(shareToast));
+            overlayDevNullBtn.addEventListener('click', () => shareResult(shareToast));
+            shareDevNullBtn.addEventListener('click', () => shareResult(sideShareToast));
+            copyLinkBtn.addEventListener('click', () => {
+                const url = 'https://sagarpansuriya.in/showcase/2048/';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(() => {
+                        sideShareToast.textContent = 'Copied https://sagarpansuriya.in/showcase/2048/';
+                    }).catch(() => {
+                        sideShareToast.textContent = url;
+                    });
+                } else {
+                    sideShareToast.textContent = url;
+                }
+            });
+
+            soundBtn.addEventListener('click', () => {
+                soundOn = !soundOn;
+                localStorage.setItem(SOUND_KEY, String(soundOn));
+                updateSoundBtn();
+                if (soundOn) playTone(440, 0.07, 'triangle', 0.06);
+            });
+
+            bossBtn.addEventListener('click', () => toggleBossMode(true));
+            exitBossBtn.addEventListener('click', () => toggleBossMode(false));
+
+            document.querySelectorAll('.dpad button').forEach(btn => {
+                btn.addEventListener('click', () => move(btn.dataset.dir));
+            });
+
+            // Keyboard controls
+            document.addEventListener('keydown', (e) => {
+                if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+                if (e.key === 'Escape' && bossOverlay.classList.contains('active')) {
+                    toggleBossMode(false);
+                    return;
+                }
+                if (e.key === 'b' || e.key === 'B') {
+                    e.preventDefault();
+                    toggleBossMode();
+                    return;
+                }
+                if (bossOverlay.classList.contains('active')) return;
+
+                const dirMap = {
+                    ArrowUp: 'up', w: 'up', W: 'up',
+                    ArrowDown: 'down', s: 'down', S: 'down',
+                    ArrowLeft: 'left', a: 'left', A: 'left',
+                    ArrowRight: 'right', d: 'right', D: 'right'
+                };
+                if (dirMap[e.key]) {
+                    e.preventDefault();
+                    move(dirMap[e.key]);
+                } else if (e.key === 'u' || e.key === 'U') {
+                    e.preventDefault();
+                    undo();
+                } else if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey) {
+                    e.preventDefault();
+                    startNewGame();
+                }
+            });
+
+            // Touch swipe on board
+            let touchX = 0;
+            let touchY = 0;
+            boardWrap.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                touchX = e.touches[0].clientX;
+                touchY = e.touches[0].clientY;
+            }, { passive: true });
+
+            boardWrap.addEventListener('touchend', (e) => {
+                if (!e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - touchX;
+                const dy = e.changedTouches[0].clientY - touchY;
+                const absX = Math.abs(dx);
+                const absY = Math.abs(dy);
+                if (Math.max(absX, absY) < 24) return;
+                if (absX > absY) {
+                    move(dx > 0 ? 'right' : 'left');
+                } else {
+                    move(dy > 0 ? 'down' : 'up');
+                }
+            }, { passive: true });
+
+            // Initialize
+            syncPackButtons();
+            updateSoundBtn();
+            if (loadState()) {
+                renderBoard(false);
+                if (gameOver) {
+                    openOverlay('gameover');
+                } else if (won2048 && !continueAfterWin) {
+                    openOverlay('win');
+                } else {
+                    setCoach('👋', 'Welcome Back', 'Resumed your saved board. Ready to merge!');
+                }
+            } else {
+                startNewGame();
+            }
+        })();
+    </script>
+</body>
+
+</html>
