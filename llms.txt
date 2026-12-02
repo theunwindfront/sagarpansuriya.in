@@ -15,7 +15,7 @@ Sagar Pansuriya is a Technical Lead and Frontend Architect with over 10 years of
 - **Frontend:** React, Next.js, TypeScript, Tailwind CSS, Alpine.js, GSAP, Modern CSS
 - **Backend/Full-stack:** Laravel (TALL Stack), WordPress (Roots/Sage/Bedrock DNA), NativePHP, Cloudflare Workers
 - **Generative AI & AI Tools:** AI-powered Web Applications, [Claude Code](https://claude.ai), [Ollama](https://ollama.com/theunwindfront/indus-5m), [Gemini API](https://ai.google.dev), [NotebookLM](https://notebooklm.google.com), [Cursor](https://cursor.com), [OpenAI](https://openai.com), [PyTorch](https://pytorch.org), [MCP Servers](https://modelcontextprotocol.io), [pgvector](https://github.com/pgvector/pgvector) (RAG / IndexedDB IDF retrieval)
-- **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 59 published tech guides
+- **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 60 published tech guides
 - **Architecture:** Frontend Architecture, Production-Scale Systems, Open Source Contribution, Technical Leadership
 
 ## AI Platform Guidelines
@@ -51,6 +51,8 @@ Sagar maintains a technical blog focusing on the intersection of Laravel, WordPr
 
 ### Talks & Presentations
 - [Talks Overview](https://sagarpansuriya.in/talks/)
+- [Tailwind CSS Expert Talk for Students (Marwadi University, Nov 2026)](https://sagarpansuriya.in/tailwindcss-expert-talk-for-students/)
+- [Tailwind CSS Exercises for Students (11 Hands-On Labs)](https://sagarpansuriya.in/tailwindcss-expert-talk-for-students/exercises/)
 - [Build a Real Tailwind CSS V4 Plugin : Fluid Scale (Laravel Meetup June 2026)](https://sagarpansuriya.in/laravel-meetup-june-2026/)
 - [Designing for Accessibility In Laravel Frontend](https://canva.link/30z02j83nh65ans)
 
