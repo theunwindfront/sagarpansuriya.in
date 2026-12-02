@@ -137,10 +137,11 @@ Add your post as the first link inside it:
 <a href="/blog/<post-slug>/">Your Blog Post Title</a>
 ```
 
-### 5b. `sitemap.xml` (and optionally `llms.txt`)
+### 5b. `sitemap.xml` (and optionally `llms.txt`) + Homepage sync
 Append a `<url>` entry: `<loc>https://sagarpansuriya.in/blog/<post-slug>/</loc>`, `<lastmod>`
 (publish date), `<changefreq>monthly</changefreq>`, `<priority>0.8</priority>`.
 Optionally add the post URL under the relevant list in `llms.txt`.
+Then run `node scripts/publish-scheduled.mjs --sync-home` to refresh the latest 4 articles and published count on `index.html` (GitHub Actions also auto-syncs this on push to `blog/index.html`).
 
 ## 6. Shared footer (must match every page)
 The footer block below is identical site-wide. The reference post already contains it — leave
@@ -216,7 +217,7 @@ the post goes live — adding them early would expose the post before its date.
 ### What happens next
 `.github/workflows/publish-scheduled.yml` runs hourly. Once `publishDate` passes it clears the
 `scheduled` flag, adds the crawler link and sitemap entry, lists the post under "Key Guides"
-in `llms.txt`, swaps the noindex meta for `index, follow`, and commits. GitHub Pages redeploys on that commit. The listing also filters scheduled posts
+in `llms.txt`, updates the latest 4 articles and guide count on `index.html`, swaps the noindex meta for `index, follow`, and commits. GitHub Pages redeploys on that commit. The listing also filters scheduled posts
 client-side, so a pending post never renders even between cron runs.
 
 ### Notes

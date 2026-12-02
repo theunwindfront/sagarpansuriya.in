@@ -22,9 +22,9 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#5b5bd6">
     <meta name="description"
-        content="Curriculum vitae of Sagar Pansuriya — Technical Lead & Frontend Architect with 10+ years scaling Laravel, WordPress, and NativePHP systems. Experience, skills, open source, and contact.">
+        content="Curriculum vitae of Sagar Pansuriya — Technical Lead & Frontend Architect with 10+ years scaling Laravel, WordPress, NativePHP, Generative AI, and AI-powered web applications.">
     <meta name="keywords"
-        content="Sagar Pansuriya CV, Resume, Technical Architect, Laravel, WordPress, NativePHP, Frontend Architect">
+        content="Sagar Pansuriya CV, Resume, Technical Architect, Laravel, WordPress, NativePHP, Generative AI, AI-powered Web Applications, AI Tools, Ollama, Gemini API, PyTorch, RAG, MCP, Frontend Architect">
     <meta name="author" content="Sagar Pansuriya">
     <link rel="canonical" href="https://sagarpansuriya.in/cv/">
 
@@ -378,6 +378,16 @@
             font-weight: 500;
         }
 
+        .tags li.ai-highlight {
+            border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+            background: color-mix(in oklab, var(--accent) 7%, var(--paper));
+        }
+
+        .tags li.ai-highlight::before {
+            content: "✦ ";
+            color: var(--accent);
+        }
+
         .kv {
             border: 1px solid var(--line);
             border-radius: 8px;
@@ -570,6 +580,7 @@
                 <a href="/showcase/">Work</a>
                 <a href="/talks/">Talks</a>
                 <a href="/cv/" aria-current="page">CV</a>
+                <a href="/showcase/2048/">2048</a>
                 <button type="button" class="theme-toggle" id="themeToggle"
                     aria-label="Toggle color theme">Theme</button>
             </nav>
@@ -584,8 +595,9 @@
                     performance-obsessed, and active in the open-source
                     <a href="https://nativephp.com" target="_blank" rel="noopener"
                         style="color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;">NativePHP</a>
-                    ecosystem. I turn legacy systems into fast, maintainable architectures — and I mentor the teams that
-                    keep them running.
+                    and local AI (<a href="https://ollama.com" target="_blank" rel="noopener"
+                        class="techlink">Ollama</a> / RAG / Vision OCR) ecosystems. I turn legacy systems into fast,
+                    maintainable architectures — and I mentor the teams that keep them running.
                 </p>
                 <div class="cv-actions">
                     <a class="btn primary" href="mailto:pansuriya.sagar94@gmail.com">Email me</a>
@@ -613,6 +625,7 @@
                                     href="https://laravel.com" target="_blank" rel="noopener"
                                     class="techlink">Laravel</a>, <a href="https://wordpress.org" target="_blank"
                                     rel="noopener" class="techlink">WordPress</a>, and NativePHP.</li>
+                            <li>Shipped applied AI tools including custom SLMs (<a href="/showcase/industry-chatbot/">Indus-5M</a> in PyTorch/Ollama), privacy-first PII masking (<a href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank" rel="noopener">SafePaste (Coming Soon)</a>), and offline Vision OCR + local RAG (<a href="/showcase/aushadhi/">Aushadhi</a>).</li>
                             <li>Communication, team management, and 17+ engineering &amp; delivery skills.</li>
                         </ul>
                     </div>
@@ -738,6 +751,16 @@
                     <li><b><a href="https://alpinejs.dev" target="_blank" rel="noopener"
                                 class="techlink">Alpine.js</a></b></li>
                     <li><b><a href="https://gsap.com" target="_blank" rel="noopener" class="techlink">GSAP</a></b></li>
+                    <li class="ai-highlight"><b><a href="/showcase/" class="techlink">Generative AI</a></b></li>
+                    <li class="ai-highlight"><b><a href="/showcase/industry-chatbot/" class="techlink">AI-powered Web Applications</a></b></li>
+                    <li class="ai-highlight"><b><a href="https://claude.ai" target="_blank" rel="noopener" class="techlink">Claude Code</a></b> &amp; <a href="https://cursor.com" target="_blank" rel="noopener" class="techlink">Cursor</a></li>
+                    <li class="ai-highlight"><b><a href="https://notebooklm.google.com" target="_blank" rel="noopener" class="techlink">NotebookLM</a></b> &amp; <a href="https://openai.com" target="_blank" rel="noopener" class="techlink">OpenAI</a></li>
+                    <li class="ai-highlight"><b><a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener" class="techlink">Ollama</a></b> (Local LLMs / GGUF)</li>
+                    <li class="ai-highlight"><b><a href="https://ai.google.dev" target="_blank" rel="noopener" class="techlink">Gemini API</a></b> (Vision OCR)</li>
+                    <li class="ai-highlight"><b><a href="https://pytorch.org" target="_blank" rel="noopener" class="techlink">PyTorch</a></b> &amp; SentencePiece</li>
+                    <li class="ai-highlight"><b><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener" class="techlink">MCP Servers</a></b></li>
+                    <li class="ai-highlight"><b><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener" class="techlink">pgvector</a></b> (RAG)</li>
+                    <li class="ai-highlight"><b><a href="https://workers.cloudflare.com" target="_blank" rel="noopener" class="techlink">Cloudflare Workers</a></b></li>
                     <li><b>Performance engineering</b></li>
                     <li><b>Technical leadership</b></li>
                 </ul>
@@ -747,6 +770,10 @@
                 <p class="eyebrow"><span>&sect; 03</span> Open Source &amp; Projects</p>
                 <h2 style="position:absolute;left:-9999px;" id="oss-h">Open Source and Projects</h2>
                 <ul class="tags" style="gap:0.6rem;">
+                    <li><a href="/showcase/industry-chatbot/" style="text-decoration:none;color:inherit;"><b>Indus-5M (5.52M LLM)</b> ↗</a></li>
+                    <li><a href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
+                            rel="noopener" style="text-decoration:none;color:inherit;"><b>SafePaste AI (PDF)</b> ↗</a></li>
+                    <li><a href="/showcase/aushadhi/" style="text-decoration:none;color:inherit;"><b>Aushadhi (Vision OCR PWA)</b> ↗</a></li>
                     <li><a href="/nativephp-lab/" style="text-decoration:none;color:inherit;"><b>NativePHP Lab</b> ↗</a>
                     </li>
                     <li><a href="https://github.com/theunwindfront/laravel-blade-variants" target="_blank"
@@ -759,6 +786,8 @@
                             rel="noopener" style="text-decoration:none;color:inherit;"><b>nativephp-audio</b> ↗</a></li>
                     <li><a href="/showcase/tailwindcss-contrast-checker/"
                             style="text-decoration:none;color:inherit;"><b>Contrast Checker</b> ↗</a></li>
+                    <li><a href="/showcase/2048/"
+                            style="text-decoration:none;color:inherit;"><b>Unwind 2048</b> ↗</a></li>
                     <li><a href="/showcase/" style="text-decoration:none;color:inherit;"><b>Full showcase</b> ↗</a></li>
                 </ul>
             </section>

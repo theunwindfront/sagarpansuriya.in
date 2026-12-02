@@ -22,9 +22,9 @@
     <!-- Primary Meta Tags -->
     <meta name="title" content="Engineered Reliability | Sagar Pansuriya Showcase">
     <meta name="description"
-        content="Explore a curated showcase of high-performance mobile apps, NativePHP plugins, and production-scale web architectures built for maximum reliability.">
+        content="Explore a curated showcase of high-performance mobile apps, NativePHP plugins, Generative AI & AI-powered web applications, and production-scale web architectures.">
     <meta name="keywords"
-        content="Sagar Pansuriya, Portfolio, Showcase, Mobile Apps, NativePHP, Web Development, Laravel, React">
+        content="Sagar Pansuriya, Portfolio, Showcase, Mobile Apps, NativePHP, Generative AI, AI-powered Web Applications, AI Tools, Local LLMs, Ollama, Gemini Vision, Web Development, Laravel, React">
     <meta name="author" content="Sagar Pansuriya">
     <meta name="theme-color" content="#5b5bd6">
 
@@ -681,9 +681,10 @@
                 <h1 id="hero-title">Engineered <span class="accent">reliability.</span></h1>
                 <p class="lede">
                     A curated showcase of <strong>high-performance mobile apps</strong>,
-                    <a href="https://nativephp.com" target="_blank" rel="noopener">NativePHP</a> plugins, and
-                    production-scale web architectures. Deep dives into the architectural challenges — and the
-                    business results — behind each build.
+                    <a href="https://nativephp.com" target="_blank" rel="noopener">NativePHP</a> plugins,
+                    <strong>Generative AI &amp; AI-powered web applications</strong>, AI tools, and production-scale
+                    web architectures. Deep dives into the architectural challenges — and the real results — behind
+                    each build.
                 </p>
             </section>
 
@@ -927,7 +928,7 @@
 
                     <!-- SafePaste AI Extension -->
                     <li>
-                        <a class="card" href="https://github.com/theunwindfront/safepaste-ai-extension" target="_blank"
+                        <a class="card" href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
                             rel="noopener">
                             <div class="card-head">
                                 <span class="card-num">09</span>
@@ -951,7 +952,7 @@
                                         show them again. Nothing leaves your machine except the masked prompt.</dd>
                                 </div>
                             </dl>
-                            <span class="card-cta">View repository <span class="arr">&rarr;</span></span>
+                            <span class="card-cta">View presentation (PDF) <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
 
@@ -981,11 +982,37 @@
                         </a>
                     </li>
 
+                    <!-- Aushadhi -->
+                    <li>
+                        <a class="card" href="/showcase/aushadhi/">
+                            <div class="card-head">
+                                <span class="card-num">11</span>
+                                <h3 class="card-title">Aushadhi (ઔષધિ)</h3>
+                                <span class="card-tag">Offline AI PWA · Gemini Vision &amp; Local RAG</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Dealers needed to identify competitor agrochemical/medicine packs from photos and quote matching catalogue equivalents in Gujarati without uploading private PDFs.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Offline-first PWA indexing catalogue PDFs locally in IndexedDB via pdf.js with OCR-folded IDF retrieval, Gemini Flash-Lite Vision OCR, and an optional Cloudflare Worker proxy.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Retrieves 1 matching page out of 120 locally (skipping 119 pages); zero PDF uploads and 25x higher free-tier scan quota.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Open Aushadhi scanner <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
                     <!-- Unwind 2048 -->
                     <li>
                         <a class="card" href="/showcase/2048/">
                             <div class="card-head">
-                                <span class="card-num">11</span>
+                                <span class="card-num">12</span>
                                 <h3 class="card-title">Unwind 2048</h3>
                                 <span class="card-tag">Mini-Game · Brain Refresh</span>
                             </div>
@@ -1015,11 +1042,16 @@
                 <h2 class="section-title" id="os-h">Built in the open</h2>
                 <p class="os-note">
                     Most of the work above ships as open source across the
-                    <a href="https://nativephp.com" target="_blank" rel="noopener">NativePHP</a> and <a
-                        href="https://laravel.com" target="_blank" rel="noopener" class="techlink">Laravel</a>
-                    ecosystems.
+                    <a href="https://nativephp.com" target="_blank" rel="noopener">NativePHP</a>,
+                    <a href="https://laravel.com" target="_blank" rel="noopener" class="techlink">Laravel</a>,
+                    <a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener" class="techlink">Ollama</a>,
+                    <a href="https://ai.google.dev" target="_blank" rel="noopener" class="techlink">Gemini API</a>, and
+                    <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener" class="techlink">MCP</a>
+                    Generative AI ecosystems.
                     Browse the repositories on <a href="https://github.com/theunwindfront" target="_blank"
                         rel="noopener">github.com/theunwindfront</a>,
+                    explore <a href="https://ollama.com/theunwindfront/indus-5m" target="_blank"
+                        rel="noopener" class="techlink">Indus-5M on Ollama Hub</a>,
                     or support ongoing maintenance via
                     <a href="https://github.com/sponsors/theunwindfront" target="_blank" rel="noopener">GitHub
                         Sponsors</a>.

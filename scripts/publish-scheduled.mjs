@@ -19,9 +19,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = join(ROOT, 'blog', 'index.html');
+const HOME = join(ROOT, 'index.html');
 const SITEMAP = join(ROOT, 'sitemap.xml');
 const LLMS = join(ROOT, 'llms.txt');
 const SITE = 'https://sagarpansuriya.in';
+const SYNC_HOME_ONLY = process.argv.includes('--sync-home');
 
 const now = new Date();
 
@@ -174,9 +176,62 @@ function unblockPostFile(post) {
     return true;
 }
 
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+/** Sync homepage latest 4 published posts and published guide count. */
+function syncHomeAndCounts(posts) {
+    const live = posts
+        .filter(p => !p.scheduled)
+        .sort((a, b) => {
+            const ta = new Date(a.publishDate || a.date || 0).getTime() || 0;
+            const tb = new Date(b.publishDate || b.date || 0).getTime() || 0;
+            if (tb !== ta) return tb - ta;
+            return (b.id || 0) - (a.id || 0);
+        });
+
+    if (existsSync(HOME)) {
+        let home = readFileSync(HOME, 'utf8');
+        const startMarker = '<!-- home-writing:start -->';
+        const endMarker = '<!-- home-writing:end -->';
+        const sIdx = home.indexOf(startMarker);
+        const eIdx = home.indexOf(endMarker);
+        if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
+            const items = live.slice(0, 4).map(p =>
+                `                    <li><a href="${p.url}"><span class="num">→</span><span\n` +
+                `                                class="title">${escapeHtml(p.title)}</span><span class="meta">${escapeHtml(p.category || 'Article')}</span></a>\n` +
+                `                    </li>`
+            ).join('\n');
+            home = home.slice(0, sIdx + startMarker.length) + '\n' + items + '\n                    ' + home.slice(eIdx);
+        }
+        home = home.replace(
+            /<!-- home-blog-count:start -->\d+<!-- home-blog-count:end -->/,
+            `<!-- home-blog-count:start -->${live.length}<!-- home-blog-count:end -->`
+        );
+        writeFileSync(HOME, home);
+    }
+
+    if (existsSync(LLMS)) {
+        let txt = readFileSync(LLMS, 'utf8');
+        txt = txt.replace(/\b\d+\s+published tech guides\b/, `${live.length} published tech guides`);
+        writeFileSync(LLMS, txt);
+    }
+}
+
 // ---- Run ----
 let html = readFileSync(INDEX, 'utf8');
 const { posts, open, end, literal } = readPostsArray(html);
+
+if (SYNC_HOME_ONLY) {
+    syncHomeAndCounts(posts);
+    console.log('Synced homepage writing section and published guide count.');
+    process.exit(0);
+}
+
 const due = findDue(posts);
 
 if (due.length === 0) {
@@ -210,6 +265,10 @@ if (existsSync(LLMS)) {
     for (const post of due) txt = addLlmsEntry(txt, post);
     writeFileSync(LLMS, txt);
 }
+
+// Refresh homepage latest articles & guide count with newly published posts.
+const updated = readPostsArray(html).posts;
+syncHomeAndCounts(updated);
 
 // Hand the published posts to the workflow so it can send a notification.
 if (process.env.GITHUB_OUTPUT) {

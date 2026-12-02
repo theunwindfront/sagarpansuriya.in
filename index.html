@@ -31,7 +31,7 @@
     <meta name="description"
         content="Technical Architect scaling Enterprise SaaS & Content Platforms in Laravel, WordPress & NativePHP ecosystems for 1M+ users.">
     <meta name="keywords"
-        content="Sagar Pansuriya, NativePHP, NativePHP Lab, NativePHP Expert, Frontend Architect, Laravel Developer, PHP Desktop Apps, React Developer, Open Source Contributor, theunwindfront, Ahmedabad Developer">
+        content="Sagar Pansuriya, NativePHP, NativePHP Lab, Generative AI, AI-powered Web Applications, AI Tools, Frontend Architect, Laravel Developer, PHP Desktop Apps, React Developer, Open Source Contributor, theunwindfront, Ahmedabad Developer">
     <meta name="author" content="Sagar Pansuriya">
     <meta name="creator" content="Sagar Pansuriya">
     <meta name="publisher" content="Sagar Pansuriya">
@@ -139,7 +139,8 @@
                 "https://www.facebook.com/coder07ad",
                 "https://www.instagram.com/frontendbysagar/",
                 "https://t.me/sukun_007",
-                "https://discord.com/users/1421469350535106570"
+                "https://discord.com/users/1421469350535106570",
+                "https://ollama.com/theunwindfront"
             ],
             "knowsAbout": [
                 "NativePHP",
@@ -155,9 +156,22 @@
                 "Frontend Development",
                 "Web Development",
                 "Open Source Software",
-                "Technical Leadership"
+                "Technical Leadership",
+                "Generative AI",
+                "AI-powered Web Applications",
+                "AI Tools",
+                "Local LLMs",
+                "Ollama",
+                "Gemini API",
+                "Claude Code",
+                "NotebookLM",
+                "Cursor",
+                "OpenAI",
+                "PyTorch",
+                "RAG",
+                "MCP Servers"
             ],
-            "skills": ["NativePHP", "React", "Vue.js", "Laravel", "WordPress", "JavaScript", "TypeScript", "Tailwind CSS", "Alpine.js", "GSAP"],
+            "skills": ["NativePHP", "React", "Vue.js", "Laravel", "WordPress", "JavaScript", "TypeScript", "Tailwind CSS", "Alpine.js", "GSAP", "Generative AI", "AI-powered Web Applications", "AI Tools", "Claude Code", "Ollama", "Gemini API", "NotebookLM", "Cursor", "OpenAI", "PyTorch", "MCP", "pgvector", "Cloudflare Workers"],
             "contactPoint": {
                 "@type": "ContactPoint",
                 "email": "pansuriya.sagar94@gmail.com",
@@ -665,6 +679,16 @@
             font-weight: 500;
         }
 
+        .tags li.ai-highlight {
+            border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+            background: color-mix(in oklab, var(--accent) 7%, var(--paper));
+        }
+
+        .tags li.ai-highlight::before {
+            content: "✦ ";
+            color: var(--accent);
+        }
+
         /* ---- Quotes ---- */
         .quotes {
             display: grid;
@@ -1134,12 +1158,10 @@
                                 target="_blank" rel="noopener">Acquaint Softtech</a></p>
                     </div>
                     <div class="row"><span class="k">Focus</span>
-                        <p class="v">Software architecture, performance engineering, and scaling SaaS &amp; content
-                            platforms.</p>
+                        <p class="v">Software architecture, performance engineering, Generative AI &amp; AI-powered web applications, and scaling SaaS &amp; content platforms.</p>
                     </div>
                     <div class="row"><span class="k">Building</span>
-                        <p class="v"><a href="/nativephp-lab/">NativePHP Lab</a> — an online playground for the <a
-                                href="https://nativephp.com" target="_blank" rel="noopener">NativePHP</a> ecosystem.</p>
+                        <p class="v"><a href="/nativephp-lab/">NativePHP Lab</a>, <a href="/showcase/industry-chatbot/">Indus-5M</a> (5.52M LLM), <a href="/showcase/aushadhi/">Aushadhi</a> (AI Vision PWA), and <a href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank" rel="noopener">SafePaste</a>.</p>
                     </div>
                     <div class="row"><span class="k">Writing</span>
                         <p class="v">The <a href="/blog/">Architecture Journal</a> — deep dives on <a
@@ -1160,10 +1182,10 @@
                 <p class="eyebrow"><span>&sect; 02</span> Impact</p>
                 <h2 class="section-title" id="impact-h">By the numbers</h2>
                 <div class="metrics">
-                    <div><span class="n">1M+</span><span class="l">Monthly requests handled</span></div>
-                    <div><span class="n">40%</span><span class="l">Avg. performance boost</span></div>
-                    <div><span class="n">100+</span><span class="l">Production environments</span></div>
-                    <div><span class="n">70%</span><span class="l">Efficiency gains (DX)</span></div>
+                    <div><span class="n">10+</span><span class="l">Years in production</span></div>
+                    <div><span class="n">100+</span><span class="l">Web apps shipped</span></div>
+                    <div><span class="n">12</span><span class="l">Showcase &amp; OSS builds</span></div>
+                    <div><span class="n"><!-- home-blog-count:start -->59<!-- home-blog-count:end --></span><span class="l">Published tech guides</span></div>
                 </div>
             </section>
 
@@ -1185,6 +1207,9 @@
                     <li><a href="/showcase/"><span class="num">04</span><span class="title">System
                                 optimization</span><span class="meta">Performance</span><span class="desc">Quantifiable
                                 performance engineering for enterprise-grade digital experiences.</span></a></li>
+                    <li><a href="/showcase/"><span class="num">05</span><span class="title">Generative AI &amp;
+                                AI-powered web apps</span><span class="meta">AI / LLMs</span><span class="desc">AI-powered
+                                web applications, custom SLMs (PyTorch/Ollama), Gemini Vision OCR PWAs, AI tools, and MCP servers.</span></a></li>
                 </ul>
             </section>
 
@@ -1209,6 +1234,26 @@
                                 CSS</a></b> · design systems</li>
                     <li><b><a href="https://alpinejs.dev" target="_blank" rel="noopener"
                                 class="techlink">Alpine.js</a></b> · UI logic</li>
+                    <li class="ai-highlight"><b><a href="/showcase/" class="techlink">Generative AI</a></b> · <a href="/showcase/industry-chatbot/" class="techlink">AI-powered web apps</a></li>
+                    <li class="ai-highlight"><b><a href="https://claude.ai" target="_blank" rel="noopener"
+                                class="techlink">Claude Code</a></b> · AI coding agents</li>
+                    <li class="ai-highlight"><b><a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener"
+                                class="techlink">Ollama</a></b> · local LLM inference</li>
+                    <li class="ai-highlight"><b><a href="https://ai.google.dev" target="_blank" rel="noopener"
+                                class="techlink">Gemini API</a></b> · vision OCR &amp; multimodal</li>
+                    <li class="ai-highlight"><b><a href="https://notebooklm.google.com" target="_blank" rel="noopener"
+                                class="techlink">NotebookLM</a></b> · AI research workflows</li>
+                    <li class="ai-highlight"><b><a href="https://cursor.com" target="_blank" rel="noopener"
+                                class="techlink">Cursor</a></b> &amp; <a href="https://openai.com" target="_blank" rel="noopener"
+                                class="techlink">OpenAI</a> · AI dev tools</li>
+                    <li class="ai-highlight"><b><a href="https://pytorch.org" target="_blank" rel="noopener"
+                                class="techlink">PyTorch</a></b> · custom SLMs &amp; GGUF</li>
+                    <li class="ai-highlight"><b><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener"
+                                class="techlink">MCP</a></b> · AI agent context</li>
+                    <li class="ai-highlight"><b><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener"
+                                class="techlink">pgvector</a></b> · RAG &amp; embeddings</li>
+                    <li class="ai-highlight"><b><a href="https://workers.cloudflare.com" target="_blank" rel="noopener"
+                                class="techlink">Cloudflare Workers</a></b> · edge AI proxy</li>
                 </ul>
             </section>
 
@@ -1217,17 +1262,20 @@
                 <p class="eyebrow"><span>&sect; 05</span> Writing</p>
                 <h2 class="section-title" id="writing-h">From the Architecture Journal</h2>
                 <ul class="index">
-                    <li><a href="/blog/laravel-dna-wordpress-sage-bedrock/"><span class="num">→</span><span
-                                class="title">The Laravel DNA in WordPress</span><span class="meta">Laravel</span></a>
+                    <!-- home-writing:start -->
+                    <li><a href="/blog/laravel-octane-when-it-helps/"><span class="num">→</span><span
+                                class="title">Laravel Octane: When It Helps and When It Doesn't</span><span class="meta">Laravel</span></a>
                     </li>
-                    <li><a href="/blog/nativephp-vs-nativeblade/"><span class="num">→</span><span
-                                class="title">NativePHP vs NativeBlade</span><span class="meta">NativePHP</span></a>
+                    <li><a href="/blog/alpinejs-and-web-components/"><span class="num">→</span><span
+                                class="title">Alpine.js and Web Components: When to Reach for Custom Elements</span><span class="meta">AlpineJS</span></a>
                     </li>
-                    <li><a href="/blog/modern-css-replacing-javascript/"><span class="num">→</span><span
-                                class="title">Modern CSS is replacing JavaScript</span><span class="meta">CSS</span></a>
+                    <li><a href="/blog/bedrock-production-deploys/"><span class="num">→</span><span
+                                class="title">Bedrock in Production: Composer Plugins, Env Config and Zero-Downtime Deploys</span><span class="meta">WordPress</span></a>
                     </li>
-                    <li><a href="/blog/http-query-method/"><span class="num">→</span><span class="title">The HTTP QUERY
-                                method (RFC 10008)</span><span class="meta">Web</span></a></li>
+                    <li><a href="/blog/structured-outputs-llm-json-laravel/"><span class="num">→</span><span
+                                class="title">Reliable Structured JSON from LLMs in Laravel</span><span class="meta">Artificial Intelligence</span></a>
+                    </li>
+                    <!-- home-writing:end -->
                 </ul>
                 <p style="margin-top:1.25rem;font-family:var(--mono);font-size:0.78rem;">
                     <a href="/blog/"

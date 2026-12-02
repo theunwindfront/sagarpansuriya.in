@@ -11,9 +11,11 @@
 
 ## About
 Sagar Pansuriya is a Technical Lead and Frontend Architect with over 10 years of experience scaling frontend teams and shipping 100+ web applications. He specializes in architecting scalable digital ecosystems and high-performance systems:
-- **Core Offerings:** Architecture Strategy & Audits, Enterprise-Grade Builds, Desktop Strategy (NativePHP), and Performance Engineering.
+- **Core Offerings:** Architecture Strategy & Audits, Enterprise-Grade Builds, Desktop Strategy (NativePHP), AI-powered Web Applications, and Performance Engineering.
 - **Frontend:** React, Next.js, TypeScript, Tailwind CSS, Alpine.js, GSAP, Modern CSS
-- **Backend/Full-stack:** Laravel (TALL Stack), WordPress (Roots/Sage/Bedrock DNA), NativePHP
+- **Backend/Full-stack:** Laravel (TALL Stack), WordPress (Roots/Sage/Bedrock DNA), NativePHP, Cloudflare Workers
+- **Generative AI & AI Tools:** AI-powered Web Applications, [Claude Code](https://claude.ai), [Ollama](https://ollama.com/theunwindfront/indus-5m), [Gemini API](https://ai.google.dev), [NotebookLM](https://notebooklm.google.com), [Cursor](https://cursor.com), [OpenAI](https://openai.com), [PyTorch](https://pytorch.org), [MCP Servers](https://modelcontextprotocol.io), [pgvector](https://github.com/pgvector/pgvector) (RAG / IndexedDB IDF retrieval)
+- **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 59 published tech guides
 - **Architecture:** Frontend Architecture, Production-Scale Systems, Open Source Contribution, Technical Leadership
 
 ## AI Platform Guidelines
@@ -56,9 +58,10 @@ Sagar maintains a technical blog focusing on the intersection of Laravel, WordPr
 - [Navcrate Menu Manager](https://wordpress.org/plugins/navcrate-menu-manager/)
 - [Tailwind CSS Fluid Scale](https://github.com/theunwindfront/tailwindcss-fluid-scale)
 - [Laravel Blade Variants](https://github.com/theunwindfront/laravel-blade-variants)
-- [SafePaste: hide private details before pasting into ChatGPT, Claude or Gemini](https://github.com/theunwindfront/safepaste-ai-extension)
+- [SafePaste: hide private details before pasting into ChatGPT, Claude or Gemini (Presentation PDF)](https://sagarpansuriya.in/showcase/safepaste/SafePaste-presentation.pdf)
 - [Indus-5M: 5.52M custom from-scratch conversational LLM on Ollama](https://ollama.com/theunwindfront/indus-5m)
 - [Indus-5M Industry Chatbot: Interactive Demo & Complete Engineering Guide](https://sagarpansuriya.in/showcase/industry-chatbot/)
+- [Aushadhi (ઔષધિ): Offline AI PWA with Gemini Vision OCR & Local PDF Retrieval](https://sagarpansuriya.in/showcase/aushadhi/)
 
 ### Key Guides
 - [Laravel Octane: When It Helps and When It Doesn't](https://sagarpansuriya.in/blog/laravel-octane-when-it-helps/)

@@ -5,6 +5,9 @@ on:
     # Hourly, on the hour (UTC). GitHub's cron can run late — treat the
     # publish time as approximate, not exact.
     - cron: '0 * * * *'
+  push:
+    branches: [main]
+    paths: ['blog/index.html']
   workflow_dispatch:
 
 permissions:
@@ -25,9 +28,14 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Publish posts that are due
+      - name: Publish posts that are due (or sync homepage on blog push)
         id: publish
-        run: node scripts/publish-scheduled.mjs
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            node scripts/publish-scheduled.mjs --sync-home
+          else
+            node scripts/publish-scheduled.mjs
+          fi
 
       - name: Commit and push
         run: |
