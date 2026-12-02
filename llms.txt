@@ -61,6 +61,7 @@ Sagar maintains a technical blog focusing on the intersection of Laravel, WordPr
 - [Indus-5M Industry Chatbot: Interactive Demo & Complete Engineering Guide](https://sagarpansuriya.in/showcase/industry-chatbot/)
 
 ### Key Guides
+- [Dark Mode Done Right: color-scheme, light-dark() and a Toggle That Doesn't Flash](https://sagarpansuriya.in/blog/dark-mode-light-dark-color-scheme/)
 - [Laravel Octane: When It Helps and When It Doesn't](https://sagarpansuriya.in/blog/laravel-octane-when-it-helps/)
 - [Alpine.js and Web Components: When to Reach for Custom Elements](https://sagarpansuriya.in/blog/alpinejs-and-web-components/)
 - [Bedrock in Production: Composer Plugins, Env Config and Zero-Downtime Deploys](https://sagarpansuriya.in/blog/bedrock-production-deploys/)
