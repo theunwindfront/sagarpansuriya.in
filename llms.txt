@@ -15,7 +15,7 @@ Sagar Pansuriya is a Technical Lead and Frontend Architect with over 10 years of
 - **Frontend:** React, Next.js, TypeScript, Tailwind CSS, Alpine.js, GSAP, Modern CSS
 - **Backend/Full-stack:** Laravel (TALL Stack), WordPress (Roots/Sage/Bedrock DNA), NativePHP, Cloudflare Workers
 - **Generative AI & AI Tools:** AI-powered Web Applications, [Claude Code](https://claude.ai), [Ollama](https://ollama.com/theunwindfront/indus-5m), [Gemini API](https://ai.google.dev), [NotebookLM](https://notebooklm.google.com), [Cursor](https://cursor.com), [OpenAI](https://openai.com), [PyTorch](https://pytorch.org), [MCP Servers](https://modelcontextprotocol.io), [pgvector](https://github.com/pgvector/pgvector) (RAG / IndexedDB IDF retrieval)
-- **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 62 published tech guides
+- **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 63 published tech guides
 - **Architecture:** Frontend Architecture, Production-Scale Systems, Open Source Contribution, Technical Leadership
 
 ## AI Platform Guidelines
@@ -68,6 +68,7 @@ Sagar maintains a technical blog focusing on the intersection of Laravel, WordPr
 ### Key Guides
 - [Laravel for Rust and Laravel for Go: Features, Benefits, and Setup Guide](https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/)
 - [WordPress Studio: The Local WordPress Platform Built for AI Workflows](https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/)
+- [Testing LLM Features Like Code: A Small Eval Suite for Your App](https://sagarpansuriya.in/blog/llm-eval-suite-for-your-app/)
 - [Dark Mode Done Right: color-scheme, light-dark() and a Toggle That Doesn't Flash](https://sagarpansuriya.in/blog/dark-mode-light-dark-color-scheme/)
 - [Laravel Octane: When It Helps and When It Doesn't](https://sagarpansuriya.in/blog/laravel-octane-when-it-helps/)
 - [Alpine.js and Web Components: When to Reach for Custom Elements](https://sagarpansuriya.in/blog/alpinejs-and-web-components/)
