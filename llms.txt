@@ -15,7 +15,7 @@ Sagar Pansuriya is a Technical Lead and Frontend Architect with over 10 years of
 - **Frontend:** React, Next.js, TypeScript, Tailwind CSS, Alpine.js, GSAP, Modern CSS
 - **Backend/Full-stack:** Laravel (TALL Stack), WordPress (Roots/Sage/Bedrock DNA), NativePHP, Cloudflare Workers
 - **Generative AI & AI Tools:** AI-powered Web Applications, [Claude Code](https://claude.ai), [Ollama](https://ollama.com/theunwindfront/indus-5m), [Gemini API](https://ai.google.dev), [NotebookLM](https://notebooklm.google.com), [Cursor](https://cursor.com), [OpenAI](https://openai.com), [PyTorch](https://pytorch.org), [MCP Servers](https://modelcontextprotocol.io), [pgvector](https://github.com/pgvector/pgvector) (RAG / IndexedDB IDF retrieval)
-- **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 64 published tech guides
+- **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 65 published tech guides
 - **Architecture:** Frontend Architecture, Production-Scale Systems, Open Source Contribution, Technical Leadership
 
 ## AI Platform Guidelines
@@ -66,6 +66,7 @@ Sagar maintains a technical blog focusing on the intersection of Laravel, WordPr
 - [Aushadhi (ઔષધિ): Offline AI PWA with Gemini Vision OCR & Local PDF Retrieval](https://sagarpansuriya.in/showcase/aushadhi/)
 
 ### Key Guides
+- [Git Workflows for Small Frontend Teams: A Sensible Default](https://sagarpansuriya.in/blog/git-workflows-small-frontend-teams/)
 - [Talking About Technical Debt With Non-Technical Stakeholders](https://sagarpansuriya.in/blog/technical-debt-conversations-stakeholders/)
 - [Laravel for Rust and Laravel for Go: Features, Benefits, and Setup Guide](https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/)
 - [WordPress Studio: The Local WordPress Platform Built for AI Workflows](https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/)
