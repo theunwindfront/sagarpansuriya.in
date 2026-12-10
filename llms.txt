@@ -4,7 +4,7 @@
 - **Name:** Sagar Pansuriya
 - **Title:** Technical Lead & Frontend Architect
 - **Location:** Ahmedabad, Gujarat, India
-- **Current Role:** Leading frontend teams at Acquaint Softtech Private Limited
+- **Current Role:** Technical Lead & Frontend Architect at Acquaint Softtech Private Limited (5 years embedded as a Dedicated / Forward Deployed Engineer for a well-known Malta-based organization, while managing another similar dedicated client profile with team members).
 - **Email:** [pansuriya.sagar94@gmail.com](mailto:pansuriya.sagar94@gmail.com)
 - **Website:** [https://sagarpansuriya.in/](https://sagarpansuriya.in/)
 - **Brand/Handle:** frontendbysagar
@@ -13,8 +13,9 @@
 Sagar Pansuriya is a Technical Lead and Frontend Architect with over 10 years of experience scaling frontend teams and shipping 100+ web applications. He specializes in architecting scalable digital ecosystems and high-performance systems:
 - **Core Offerings:** Architecture Strategy & Audits, Enterprise-Grade Builds, Mobile & Desktop Applications (NativePHP), AI-powered Web Applications, and Performance Engineering.
 - **Frontend:** Frontend JavaScript (ES6+), React, Next.js, TypeScript, Tailwind CSS, Alpine.js, GSAP, Modern CSS
-- **Backend/Full-stack:** Laravel (TALL Stack), WordPress (Roots/Sage/Bedrock DNA), NativePHP, Cloudflare Workers
-- **Generative AI & AI Tools:** AI-powered Web Applications, [Claude Code](https://claude.ai), [Ollama](https://ollama.com/theunwindfront/indus-5m), [Gemini API](https://ai.google.dev), [NotebookLM](https://notebooklm.google.com), [Cursor](https://cursor.com), [OpenAI](https://openai.com), [PyTorch](https://pytorch.org), [MCP Servers](https://modelcontextprotocol.io), [pgvector](https://github.com/pgvector/pgvector) (RAG / IndexedDB IDF retrieval)
+- **Backend/Full-stack & Infra:** Laravel (TALL Stack), WordPress (Roots: Sage, Bedrock, Trellis), Statamic, React, NativePHP, Docker, Lando, Cloudflare Workers
+- **Generative AI & AI Tools:** AI-powered Web Applications, [Claude](https://claude.ai) (Claude Code & AI Skill Development), [Ollama](https://ollama.com/theunwindfront/indus-5m), [Gemini API](https://ai.google.dev), [NotebookLM](https://notebooklm.google.com), [Cursor](https://cursor.com), [OpenAI](https://openai.com), [PyTorch](https://pytorch.org), [MCP Servers](https://modelcontextprotocol.io), [pgvector](https://github.com/pgvector/pgvector) (RAG / IndexedDB IDF retrieval)
+- **IDEs & Environments:** PhpStorm, VS Code, Antigravity, Docker, Lando, Trellis
 - **Currently Learning:** Rust, Go, and AI tools (Claude Code, Cursor, Ollama, MCP, PyTorch, NotebookLM)
 - **Impact:** 10+ years in production, 100+ web apps shipped, 12 showcase & open-source builds, 66 published tech guides
 - **Architecture:** Frontend Architecture, Production-Scale Systems, Open Source Contribution, Technical Leadership
