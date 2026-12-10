@@ -668,7 +668,6 @@
                 <a href="/showcase/" aria-current="page">Work</a>
                 <a href="/talks/">Talks</a>
                 <a href="/cv/">CV</a>
-                <a href="/showcase/2048/">2048</a>
                 <button type="button" class="theme-toggle" id="themeToggle"
                     aria-label="Toggle color theme">Theme</button>
             </nav>
@@ -694,32 +693,115 @@
                 <h2 class="section-title" id="projects-h">Architectural impact</h2>
 
                 <ul class="work">
-                    <!-- Snake Reborn -->
+                    <!-- Indus-5M Industry Chatbot -->
                     <li>
-                        <a class="card" href="https://play.google.com/store/apps/details?id=com.snakereborn.app"
-                            target="_blank" rel="noopener">
+                        <a class="card" href="/showcase/industry-chatbot/">
                             <div class="card-head">
                                 <span class="card-num">01</span>
-                                <h3 class="card-title">Snake Reborn</h3>
-                                <span class="card-tag">Mobile Game · Performance Engineering</span>
+                                <h3 class="card-title">Indus-5M Industry Chatbot</h3>
+                                <span class="card-tag">Custom LLM · Ollama Model · Interactive Demo</span>
                             </div>
                             <dl class="card-grid">
                                 <div>
                                     <dt>Challenge</dt>
-                                    <dd>Enable fluid 60FPS performance for a high-intensity mobile game port.</dd>
+                                    <dd>Training sovereign domain models usually demands massive clusters and opaque foundation weights.</dd>
                                 </div>
                                 <div>
                                     <dt>Architecture</dt>
-                                    <dd>Engineered a frame-independent game-loop rendering logic using optimized canvas
-                                        layers.</dd>
+                                    <dd>5.52M parameter decoder-only Transformer built 100% from scratch with custom SentencePiece BPE tokenizer, exported to GGUF (Q8_0) for Ollama.</dd>
                                 </div>
                                 <div>
                                     <dt>Impact</dt>
-                                    <dd class="impact">Consistent 60FPS achieved; successful production launch on Google
-                                        Play.</dd>
+                                    <dd class="impact">5.88 MB edge-ready model running across Healthcare, E-Commerce, Real Estate, Fintech, and Hospitality with zero cloud dependence.</dd>
                                 </div>
                             </dl>
-                            <span class="card-cta">View case study <span class="arr">&rarr;</span></span>
+                            <span class="card-cta">Try interactive demo & guide <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- Aushadhi -->
+                    <li>
+                        <a class="card" href="/showcase/aushadhi/">
+                            <div class="card-head">
+                                <span class="card-num">02</span>
+                                <h3 class="card-title">Aushadhi (ઔષધિ)</h3>
+                                <span class="card-tag">Offline AI PWA · Gemini Vision &amp; Local RAG</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Dealers needed to identify competitor agrochemical/medicine packs from photos and quote matching catalogue equivalents in Gujarati without uploading private PDFs.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Offline-first PWA indexing catalogue PDFs locally in IndexedDB via pdf.js with OCR-folded IDF retrieval, Gemini Flash-Lite Vision OCR, and an optional Cloudflare Worker proxy.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Retrieves 1 matching page out of 120 locally (skipping 119 pages); zero PDF uploads and 25x higher free-tier scan quota.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Open Aushadhi scanner <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- SafePaste AI Extension -->
+                    <li>
+                        <a class="card" href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
+                            rel="noopener">
+                            <div class="card-head">
+                                <span class="card-num">03</span>
+                                <h3 class="card-title">SafePaste</h3>
+                                <span class="card-tag">Browser Extension · Local AI Privacy</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>People paste client names, emails, amounts and API keys into ChatGPT, Claude
+                                        and Gemini without a second thought.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Manifest V3 extension that intercepts the paste, detects private details with a
+                                        local Ollama model plus regex, and swaps them for placeholders.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">The AI never sees the real values, yet replies and copied text
+                                        show them again. Nothing leaves your machine except the masked prompt.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">View presentation (PDF) <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- Navcrate Menu Manager -->
+                    <li>
+                        <a class="card" href="https://wordpress.org/plugins/navcrate-menu-manager/" target="_blank"
+                            rel="noopener">
+                            <div class="card-head">
+                                <span class="card-num">04</span>
+                                <h3 class="card-title">Navcrate Menu Manager</h3>
+                                <span class="card-tag">WordPress Plugin · Bulk Management</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>WordPress's native menu editor lacked bulk editing, making large menus painful
+                                        to manage.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Built entirely within the native editor without extra pages, custom tables, or
+                                        external requests.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Dramatically speeds up menu management while preserving
+                                        parent/child relationships cleanly.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">View on WordPress.org <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
 
@@ -728,7 +810,7 @@
                         <a class="card" href="https://nativephp.com/plugins/theunwindfront/nativephp-audio"
                             target="_blank" rel="noopener">
                             <div class="card-head">
-                                <span class="card-num">02</span>
+                                <span class="card-num">05</span>
                                 <h3 class="card-title">NativePHP Audio</h3>
                                 <span class="card-tag">Official Plugin · Ecosystem Author</span>
                             </div>
@@ -757,7 +839,7 @@
                     <li>
                         <a class="card" href="/nativephp-lab/">
                             <div class="card-head">
-                                <span class="card-num">03</span>
+                                <span class="card-num">06</span>
                                 <h3 class="card-title">NativePHP Lab</h3>
                                 <span class="card-tag">Developer Tool · Architect</span>
                             </div>
@@ -778,92 +860,6 @@
                                 </div>
                             </dl>
                             <span class="card-cta">Open case study <span class="arr">&rarr;</span></span>
-                        </a>
-                    </li>
-
-                    <!-- PenguinUI Arena -->
-                    <li>
-                        <a class="card" href="https://sagarpansuriya.in/PenguinUI-Arena/" target="_blank"
-                            rel="noopener">
-                            <div class="card-head">
-                                <span class="card-num">04</span>
-                                <h3 class="card-title">PenguinUI Arena</h3>
-                                <span class="card-tag">Web Game · Educational SaaS</span>
-                            </div>
-                            <dl class="card-grid">
-                                <div>
-                                    <dt>Challenge</dt>
-                                    <dd>Bridge the gap between theoretical frontend knowledge and implementation through
-                                        interactive gamification.</dd>
-                                </div>
-                                <div>
-                                    <dt>Architecture</dt>
-                                    <dd>Built a real-time CSS/JS rendering engine with gamified quiz logic and hot-swap
-                                        token management.</dd>
-                                </div>
-                                <div>
-                                    <dt>Impact</dt>
-                                    <dd class="impact">2x faster learning curve for frontend teams; scaled as a
-                                        community-driven educational platform.</dd>
-                                </div>
-                            </dl>
-                            <span class="card-cta">Go to case study <span class="arr">&rarr;</span></span>
-                        </a>
-                    </li>
-
-                    <!-- Tailwind CSS Fluid Scale Plugin -->
-                    <li>
-                        <a class="card" href="https://github.com/theunwindfront/tailwindcss-fluid-scale" target="_blank"
-                            rel="noopener">
-                            <div class="card-head">
-                                <span class="card-num">05</span>
-                                <h3 class="card-title">Fluid Scale</h3>
-                                <span class="card-tag">Tailwind CSS Plugin · Fluid Scale</span>
-                            </div>
-                            <dl class="card-grid">
-                                <div>
-                                    <dt>Challenge</dt>
-                                    <dd>Implement a fluid scaling utility for responsive design without media queries.
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt>Architecture</dt>
-                                    <dd>Plugin leverages Tailwind's plugin API, generating CSS custom properties for
-                                        fluid values.</dd>
-                                </div>
-                                <div>
-                                    <dt>Impact</dt>
-                                    <dd class="impact">Simplifies responsive design, adopted by multiple projects.</dd>
-                                </div>
-                            </dl>
-                            <span class="card-cta">View repository <span class="arr">&rarr;</span></span>
-                        </a>
-                    </li>
-
-                    <!-- Laravel Blade Variants Plugin -->
-                    <li>
-                        <a class="card" href="https://github.com/theunwindfront/laravel-blade-variants" target="_blank"
-                            rel="noopener">
-                            <div class="card-head">
-                                <span class="card-num">06</span>
-                                <h3 class="card-title">Blade Variants</h3>
-                                <span class="card-tag">Laravel Plugin · Blade Variants</span>
-                            </div>
-                            <dl class="card-grid">
-                                <div>
-                                    <dt>Challenge</dt>
-                                    <dd>Enable variant-based Blade component rendering for different UI states.</dd>
-                                </div>
-                                <div>
-                                    <dt>Architecture</dt>
-                                    <dd>Uses Laravel's view composers and custom directives to switch variants.</dd>
-                                </div>
-                                <div>
-                                    <dt>Impact</dt>
-                                    <dd class="impact">Reduces duplicated Blade files, improves maintainability.</dd>
-                                </div>
-                            </dl>
-                            <span class="card-cta">View repository <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
 
@@ -896,115 +892,118 @@
                         </a>
                     </li>
 
-                    <!-- Navcrate Menu Manager -->
+                    <!-- Laravel Blade Variants Plugin -->
                     <li>
-                        <a class="card" href="https://wordpress.org/plugins/navcrate-menu-manager/" target="_blank"
+                        <a class="card" href="https://github.com/theunwindfront/laravel-blade-variants" target="_blank"
                             rel="noopener">
                             <div class="card-head">
                                 <span class="card-num">08</span>
-                                <h3 class="card-title">Navcrate Menu Manager</h3>
-                                <span class="card-tag">WordPress Plugin · Bulk Management</span>
+                                <h3 class="card-title">Blade Variants</h3>
+                                <span class="card-tag">Laravel Plugin · Blade Variants</span>
                             </div>
                             <dl class="card-grid">
                                 <div>
                                     <dt>Challenge</dt>
-                                    <dd>WordPress's native menu editor lacked bulk editing, making large menus painful
-                                        to manage.</dd>
+                                    <dd>Enable variant-based Blade component rendering for different UI states.</dd>
                                 </div>
                                 <div>
                                     <dt>Architecture</dt>
-                                    <dd>Built entirely within the native editor without extra pages, custom tables, or
-                                        external requests.</dd>
+                                    <dd>Uses Laravel's view composers and custom directives to switch variants.</dd>
                                 </div>
                                 <div>
                                     <dt>Impact</dt>
-                                    <dd class="impact">Dramatically speeds up menu management while preserving
-                                        parent/child relationships cleanly.</dd>
+                                    <dd class="impact">Reduces duplicated Blade files, improves maintainability.</dd>
                                 </div>
                             </dl>
-                            <span class="card-cta">View on WordPress.org <span class="arr">&rarr;</span></span>
+                            <span class="card-cta">View repository <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
 
-                    <!-- SafePaste AI Extension -->
+                    <!-- Tailwind CSS Fluid Scale Plugin -->
                     <li>
-                        <a class="card" href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
+                        <a class="card" href="https://github.com/theunwindfront/tailwindcss-fluid-scale" target="_blank"
                             rel="noopener">
                             <div class="card-head">
                                 <span class="card-num">09</span>
-                                <h3 class="card-title">SafePaste</h3>
-                                <span class="card-tag">Browser Extension · Local AI Privacy</span>
+                                <h3 class="card-title">Fluid Scale</h3>
+                                <span class="card-tag">Tailwind CSS Plugin · Fluid Scale</span>
                             </div>
                             <dl class="card-grid">
                                 <div>
                                     <dt>Challenge</dt>
-                                    <dd>People paste client names, emails, amounts and API keys into ChatGPT, Claude
-                                        and Gemini without a second thought.</dd>
+                                    <dd>Implement a fluid scaling utility for responsive design without media queries.
+                                    </dd>
                                 </div>
                                 <div>
                                     <dt>Architecture</dt>
-                                    <dd>Manifest V3 extension that intercepts the paste, detects private details with a
-                                        local Ollama model plus regex, and swaps them for placeholders.</dd>
+                                    <dd>Plugin leverages Tailwind's plugin API, generating CSS custom properties for
+                                        fluid values.</dd>
                                 </div>
                                 <div>
                                     <dt>Impact</dt>
-                                    <dd class="impact">The AI never sees the real values, yet replies and copied text
-                                        show them again. Nothing leaves your machine except the masked prompt.</dd>
+                                    <dd class="impact">Simplifies responsive design, adopted by multiple projects.</dd>
                                 </div>
                             </dl>
-                            <span class="card-cta">View presentation (PDF) <span class="arr">&rarr;</span></span>
+                            <span class="card-cta">View repository <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
 
-                    <!-- Indus-5M Industry Chatbot -->
+                    <!-- PenguinUI Arena -->
                     <li>
-                        <a class="card" href="/showcase/industry-chatbot/">
+                        <a class="card" href="https://sagarpansuriya.in/PenguinUI-Arena/" target="_blank"
+                            rel="noopener">
                             <div class="card-head">
                                 <span class="card-num">10</span>
-                                <h3 class="card-title">Indus-5M Industry Chatbot</h3>
-                                <span class="card-tag">Custom LLM · Ollama Model · Interactive Demo</span>
+                                <h3 class="card-title">PenguinUI Arena</h3>
+                                <span class="card-tag">Web Game · Educational SaaS</span>
                             </div>
                             <dl class="card-grid">
                                 <div>
                                     <dt>Challenge</dt>
-                                    <dd>Training sovereign domain models usually demands massive clusters and opaque foundation weights.</dd>
+                                    <dd>Bridge the gap between theoretical frontend knowledge and implementation through
+                                        interactive gamification.</dd>
                                 </div>
                                 <div>
                                     <dt>Architecture</dt>
-                                    <dd>5.52M parameter decoder-only Transformer built 100% from scratch with custom SentencePiece BPE tokenizer, exported to GGUF (Q8_0) for Ollama.</dd>
+                                    <dd>Built a real-time CSS/JS rendering engine with gamified quiz logic and hot-swap
+                                        token management.</dd>
                                 </div>
                                 <div>
                                     <dt>Impact</dt>
-                                    <dd class="impact">5.88 MB edge-ready model running across Healthcare, E-Commerce, Real Estate, Fintech, and Hospitality with zero cloud dependence.</dd>
+                                    <dd class="impact">2x faster learning curve for frontend teams; scaled as a
+                                        community-driven educational platform.</dd>
                                 </div>
                             </dl>
-                            <span class="card-cta">Try interactive demo & guide <span class="arr">&rarr;</span></span>
+                            <span class="card-cta">Go to case study <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
 
-                    <!-- Aushadhi -->
+                    <!-- Snake Reborn -->
                     <li>
-                        <a class="card" href="/showcase/aushadhi/">
+                        <a class="card" href="https://play.google.com/store/apps/details?id=com.snakereborn.app"
+                            target="_blank" rel="noopener">
                             <div class="card-head">
                                 <span class="card-num">11</span>
-                                <h3 class="card-title">Aushadhi (ઔષધિ)</h3>
-                                <span class="card-tag">Offline AI PWA · Gemini Vision &amp; Local RAG</span>
+                                <h3 class="card-title">Snake Reborn</h3>
+                                <span class="card-tag">Mobile Game · Performance Engineering</span>
                             </div>
                             <dl class="card-grid">
                                 <div>
                                     <dt>Challenge</dt>
-                                    <dd>Dealers needed to identify competitor agrochemical/medicine packs from photos and quote matching catalogue equivalents in Gujarati without uploading private PDFs.</dd>
+                                    <dd>Enable fluid 60FPS performance for a high-intensity mobile game port.</dd>
                                 </div>
                                 <div>
                                     <dt>Architecture</dt>
-                                    <dd>Offline-first PWA indexing catalogue PDFs locally in IndexedDB via pdf.js with OCR-folded IDF retrieval, Gemini Flash-Lite Vision OCR, and an optional Cloudflare Worker proxy.</dd>
+                                    <dd>Engineered a frame-independent game-loop rendering logic using optimized canvas
+                                        layers.</dd>
                                 </div>
                                 <div>
                                     <dt>Impact</dt>
-                                    <dd class="impact">Retrieves 1 matching page out of 120 locally (skipping 119 pages); zero PDF uploads and 25x higher free-tier scan quota.</dd>
+                                    <dd class="impact">Consistent 60FPS achieved; successful production launch on Google
+                                        Play.</dd>
                                 </div>
                             </dl>
-                            <span class="card-cta">Open Aushadhi scanner <span class="arr">&rarr;</span></span>
+                            <span class="card-cta">View case study <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
 

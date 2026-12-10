@@ -60,8 +60,7 @@
                 "sameAs": [
                     "https://www.linkedin.com/in/sagarpansuriya/",
                     "https://github.com/theunwindfront",
-                    "https://x.com/frontendbysagar/",
-                    "https://dev-null.sh/@theunwindfront"
+                    "https://x.com/frontendbysagar/"
                 ]
             }
         }
@@ -267,6 +266,92 @@
             background: var(--accent);
             border-color: var(--accent);
             color: light-dark(#fff, #0e0e0f);
+        }
+
+        .open-work {
+            background: linear-gradient(135deg, color-mix(in oklab, #35c47a 7%, var(--panel)), var(--panel));
+            border: 1px solid color-mix(in oklab, #35c47a 32%, var(--line));
+            border-radius: 10px;
+            padding: 1.15rem 1.35rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem 1.5rem;
+            align-items: center;
+        }
+
+        .open-work-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: light-dark(#157f4b, #6ee7a8);
+            background: color-mix(in oklab, #35c47a 12%, var(--paper));
+            border: 1px solid color-mix(in oklab, #35c47a 32%, var(--line));
+            padding: 0.24rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .open-work-pill .dot {
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: #35c47a;
+        }
+
+        .open-work h2 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin: 0 0 0.35rem;
+        }
+
+        .open-work p {
+            margin: 0 0 0.65rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            max-width: 38rem;
+        }
+
+        .open-work-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .open-work-meta span {
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            color: var(--muted);
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 0.2rem 0.5rem;
+        }
+
+        .open-work-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            min-width: 9.5rem;
+        }
+
+        .open-work-cta .btn {
+            text-align: center;
+        }
+
+        @media (max-width: 40rem) {
+            .open-work {
+                grid-template-columns: 1fr;
+            }
+            .open-work-cta {
+                flex-direction: row;
+                flex-wrap: wrap;
+                min-width: 0;
+            }
         }
 
         section {
@@ -483,6 +568,7 @@
             .topbar .top-nav,
             .theme-toggle,
             .cv-actions,
+            .open-work-cta,
             footer {
                 display: none;
             }
@@ -580,7 +666,6 @@
                 <a href="/showcase/">Work</a>
                 <a href="/talks/">Talks</a>
                 <a href="/cv/" aria-current="page">CV</a>
-                <a href="/showcase/2048/">2048</a>
                 <button type="button" class="theme-toggle" id="themeToggle"
                     aria-label="Toggle color theme">Theme</button>
             </nav>
@@ -605,6 +690,29 @@
                         rel="noopener">LinkedIn</a>
                     <a class="btn" href="https://github.com/theunwindfront" target="_blank" rel="noopener">GitHub</a>
                     <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+                </div>
+            </section>
+
+            <section aria-labelledby="open-work-h" style="margin-block: 2rem;">
+                <div class="open-work">
+                    <div>
+                        <span class="open-work-pill"><span class="dot"></span> Open to work · Available now</span>
+                        <h2 id="open-work-h">Technical Lead, Staff Engineer, or Software Architect</h2>
+                        <p>
+                            Open to full-time engineering leadership roles (remote worldwide or hybrid in Ahmedabad)
+                            as well as fractional architecture advisory and performance engineering engagements.
+                        </p>
+                        <div class="open-work-meta">
+                            <span>Full-time / Advisory</span>
+                            <span>Remote Worldwide</span>
+                            <span>Laravel · WordPress · NativePHP</span>
+                            <span>AI &amp; Scalability</span>
+                        </div>
+                    </div>
+                    <div class="open-work-cta">
+                        <a class="btn primary" href="mailto:pansuriya.sagar94@gmail.com">Get in touch</a>
+                        <a class="btn" href="https://www.linkedin.com/in/sagarpansuriya/" target="_blank" rel="noopener">LinkedIn</a>
+                    </div>
                 </div>
             </section>
 
@@ -736,7 +844,7 @@
                             rel="noopener" class="techlink">Sage</a> / <a href="https://roots.io/bedrock/"
                             target="_blank" rel="noopener" class="techlink">Bedrock</a>)</li>
                     <li><b><a href="https://nativephp.com" target="_blank" rel="noopener"
-                                class="techlink">NativePHP</a></b></li>
+                                class="techlink">NativePHP</a></b> (mobile &amp; desktop apps)</li>
                     <li><b><a href="https://www.php.net" target="_blank" rel="noopener" class="techlink">PHP</a></b>
                     </li>
                     <li><b><a href="https://react.dev" target="_blank" rel="noopener" class="techlink">React</a></b>
@@ -745,7 +853,7 @@
                     </li>
                     <li><b><a href="https://www.typescriptlang.org" target="_blank" rel="noopener"
                                 class="techlink">TypeScript</a></b></li>
-                    <li><b>JavaScript</b></li>
+                    <li><b>Frontend JavaScript (ES6+)</b></li>
                     <li><b><a href="https://tailwindcss.com" target="_blank" rel="noopener" class="techlink">Tailwind
                                 CSS</a></b></li>
                     <li><b><a href="https://alpinejs.dev" target="_blank" rel="noopener"
@@ -763,6 +871,16 @@
                     <li class="ai-highlight"><b><a href="https://workers.cloudflare.com" target="_blank" rel="noopener" class="techlink">Cloudflare Workers</a></b></li>
                     <li><b>Performance engineering</b></li>
                     <li><b>Technical leadership</b></li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="learning-h">
+                <p class="eyebrow"><span>&sect; Learning</span> Currently Exploring</p>
+                <h2 style="position:absolute;left:-9999px;" id="learning-h">Currently Exploring</h2>
+                <ul class="tags">
+                    <li><b><a href="https://www.rust-lang.org" target="_blank" rel="noopener" class="techlink">Rust</a></b> (systems &amp; compiled tooling)</li>
+                    <li><b><a href="https://go.dev" target="_blank" rel="noopener" class="techlink">Go</a></b> (backend services &amp; CLIs)</li>
+                    <li class="ai-highlight"><b>AI Tools</b> (<a href="https://claude.ai" target="_blank" rel="noopener" class="techlink">Claude Code</a>, <a href="https://cursor.com" target="_blank" rel="noopener" class="techlink">Cursor</a>, <a href="https://ollama.com" target="_blank" rel="noopener" class="techlink">Ollama</a>, <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener" class="techlink">MCP</a>, <a href="https://pytorch.org" target="_blank" rel="noopener" class="techlink">PyTorch</a>, <a href="https://notebooklm.google.com" target="_blank" rel="noopener" class="techlink">NotebookLM</a>)</li>
                 </ul>
             </section>
 
@@ -809,7 +927,7 @@
                         <p class="v">English, Hindi, Gujarati</p>
                     </div>
                     <div class="row"><span class="k">Availability</span>
-                        <p class="v">Open to consulting &amp; open-source collaboration</p>
+                        <p class="v">Open to work — full-time Technical Lead / Architect roles, consulting &amp; open-source collaboration</p>
                     </div>
                 </div>
             </section>

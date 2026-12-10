@@ -134,7 +134,6 @@
                 "https://www.linkedin.com/in/sagarpansuriya/",
                 "https://github.com/theunwindfront",
                 "https://x.com/frontendbysagar/",
-                "https://dev-null.sh/@theunwindfront",
                 "https://www.youtube.com/@theunwindfront",
                 "https://www.facebook.com/coder07ad",
                 "https://www.instagram.com/frontendbysagar/",
@@ -148,6 +147,7 @@
                 "Vue.js",
                 "Laravel",
                 "WordPress",
+                "Frontend JavaScript",
                 "JavaScript",
                 "TypeScript",
                 "HTML",
@@ -992,21 +992,19 @@
             border-bottom-color: var(--accent);
         }
 
-        /* ---- Refreshment spotlight ---- */
-        .refresh-spotlight {
-            position: relative;
-            background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 9%, var(--panel)), var(--panel));
-            border: 1px solid color-mix(in oklab, var(--accent) 36%, var(--line));
+        /* ---- Open to work section ---- */
+        .open-work-card {
+            background: linear-gradient(135deg, color-mix(in oklab, #35c47a 7%, var(--panel)), var(--panel));
+            border: 1px solid color-mix(in oklab, #35c47a 32%, var(--line));
             border-radius: 12px;
             padding: clamp(1.25rem, 3.5vw, 1.75rem);
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 1.25rem 1.75rem;
             align-items: center;
-            overflow: hidden;
         }
 
-        .refresh-pill {
+        .open-work-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
@@ -1014,20 +1012,112 @@
             font-size: 0.66rem;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: var(--accent);
-            background: color-mix(in oklab, var(--accent) 12%, var(--paper));
-            border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line));
+            color: light-dark(#157f4b, #6ee7a8);
+            background: color-mix(in oklab, #35c47a 12%, var(--paper));
+            border: 1px solid color-mix(in oklab, #35c47a 32%, var(--line));
             padding: 0.28rem 0.65rem;
             border-radius: 999px;
             margin-bottom: 0.65rem;
         }
 
+        .open-work-pill .dot {
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: #35c47a;
+            box-shadow: 0 0 0 0 rgba(53, 196, 122, 0.5);
+            animation: pulse 2.4s ease-out infinite;
+        }
+
+        .open-work-card h3 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6rem);
+            line-height: 1.25;
+            margin: 0 0 0.45rem;
+        }
+
+        .open-work-card p {
+            margin: 0 0 0.9rem;
+            font-size: 0.94rem;
+            color: var(--muted);
+            max-width: 38rem;
+        }
+
+        .open-work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .open-work-tags span {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--muted);
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 0.25rem 0.55rem;
+        }
+
+        .open-work-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-width: 11rem;
+        }
+
+        .open-work-actions .btn {
+            text-align: center;
+        }
+
+        @media (max-width: 42rem) {
+            .open-work-card {
+                grid-template-columns: 1fr;
+            }
+            .open-work-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+                min-width: 0;
+            }
+        }
+
+        /* ---- Refreshment mini strip (bottom) ---- */
+        .refresh-spotlight {
+            position: relative;
+            background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 6%, var(--panel)), var(--panel));
+            border: 1px solid color-mix(in oklab, var(--accent) 26%, var(--line));
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.75rem 1.25rem;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .refresh-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            background: color-mix(in oklab, var(--accent) 10%, var(--paper));
+            border: 1px solid color-mix(in oklab, var(--accent) 26%, var(--line));
+            padding: 0.18rem 0.5rem;
+            border-radius: 999px;
+            margin-bottom: 0.35rem;
+        }
+
         .refresh-spotlight h2 {
             font-family: var(--serif);
             font-weight: 400;
-            font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
-            line-height: 1.2;
-            margin: 0 0 0.45rem;
+            font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
+            line-height: 1.25;
+            margin: 0 0 0.25rem;
         }
 
         .refresh-spotlight h2 .accent {
@@ -1036,28 +1126,34 @@
         }
 
         .refresh-spotlight p {
-            margin: 0 0 1rem;
-            font-size: 0.92rem;
+            margin: 0;
+            font-size: 0.82rem;
             color: var(--muted);
             max-width: 34rem;
         }
 
+        .refresh-aside {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
         .refresh-tiles {
-            display: grid;
-            grid-template-columns: repeat(2, 4.7rem);
-            gap: 0.5rem;
+            display: flex;
+            gap: 0.35rem;
         }
 
         .mini-tile {
+            width: 2.75rem;
             aspect-ratio: 1 / 1;
-            border-radius: 8px;
+            border-radius: 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             font-family: var(--mono);
-            padding: 0.3rem;
+            padding: 0.2rem;
             border: 1px solid rgba(255, 255, 255, 0.14);
             transition: transform 0.18s ease;
         }
@@ -1066,21 +1162,27 @@
             transform: translateY(-2px) rotate(-2deg);
         }
 
-        .mini-tile .em { font-size: 1rem; line-height: 1; }
-        .mini-tile .n { font-size: 0.88rem; font-weight: 700; line-height: 1.15; margin-top: 0.12rem; }
-        .mini-tile .lbl { font-family: var(--sans); font-size: 0.52rem; opacity: 0.9; white-space: nowrap; }
+        .mini-tile .em { font-size: 0.72rem; line-height: 1; }
+        .mini-tile .n { font-size: 0.65rem; font-weight: 700; line-height: 1.1; margin-top: 0.08rem; }
+        .mini-tile .lbl { display: none; }
 
         .mini-tile.t2 { background: light-dark(#f8f5ee, #2b2b34); color: light-dark(#2a2824, #eceae4); border-color: var(--line); }
         .mini-tile.t8 { background: #f2b179; color: #2b1808; }
         .mini-tile.t32 { background: #f67c5f; color: #ffffff; }
         .mini-tile.t2048 { background: linear-gradient(135deg, #f59e0b, #ec4899, #6366f1); color: #ffffff; }
 
-        @media (max-width: 38rem) {
+        .refresh-aside .btn {
+            padding: 0.5rem 0.85rem;
+            font-size: 0.72rem;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 42rem) {
             .refresh-spotlight {
                 grid-template-columns: 1fr;
             }
-            .refresh-tiles {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+            .refresh-aside {
+                justify-content: space-between;
             }
         }
     </style>
@@ -1099,7 +1201,6 @@
                 <a href="/showcase/">Work</a>
                 <a href="/talks/">Talks</a>
                 <a href="/cv/">CV</a>
-                <a href="/showcase/2048/">2048</a>
                 <button type="button" class="theme-toggle" id="themeToggle"
                     aria-label="Toggle color theme">Theme</button>
             </nav>
@@ -1127,24 +1228,29 @@
                 </div>
             </section>
 
-            <!-- Refreshment Spotlight -->
-            <section class="reveal" aria-labelledby="refresh-h" style="margin-block: clamp(2rem, 5vw, 3.25rem);">
-                <div class="refresh-spotlight">
+            <!-- Open to work -->
+            <section class="reveal" aria-labelledby="open-work-h" style="margin-block: clamp(2rem, 5vw, 3.25rem);">
+                <p class="eyebrow"><span>&sect; Available</span> Open to work</p>
+                <h2 class="section-title" id="open-work-h">Available for your next build or leadership role</h2>
+                <div class="open-work-card">
                     <div>
-                        <span class="refresh-pill">☕ Quick Refreshment · Brain Break</span>
-                        <h2 id="refresh-h">Staring at screens too long? <span class="accent">Unwind with funny 2048.</span></h2>
+                        <span class="open-work-pill"><span class="dot"></span> Open to work · 2026</span>
+                        <h3>Technical Lead, Staff Engineer, or Software Architect</h3>
                         <p>
-                            Take a 2-minute mental reset right in the browser — merge ridiculous mood tiles,
-                            get roasted by a live Brain Coach, swap 3 humor packs, or hit Boss Mode if someone walks by.
+                            Looking for full-time engineering leadership roles (remote worldwide or hybrid in Ahmedabad)
+                            as well as fractional architecture advisory and performance audits for SaaS and AI-powered teams.
                         </p>
-                        <a class="btn primary" href="/showcase/2048/">Play Unwind 2048 &rarr;</a>
+                        <div class="open-work-tags">
+                            <span>Full-time / Advisory</span>
+                            <span>Remote Worldwide</span>
+                            <span>Laravel · WordPress · NativePHP</span>
+                            <span>AI &amp; Performance</span>
+                        </div>
                     </div>
-                    <a href="/showcase/2048/" class="refresh-tiles" aria-label="Preview of Unwind 2048 tiles" style="text-decoration:none;">
-                        <div class="mini-tile t2"><span class="em">🥱</span><span class="n">2</span><span class="lbl">Half Awake</span></div>
-                        <div class="mini-tile t8"><span class="em">🍵</span><span class="n">8</span><span class="lbl">Chai Time</span></div>
-                        <div class="mini-tile t32"><span class="em">🌿</span><span class="n">32</span><span class="lbl">Touch Grass</span></div>
-                        <div class="mini-tile t2048"><span class="em">👑</span><span class="n">2048</span><span class="lbl">Refreshed</span></div>
-                    </a>
+                    <div class="open-work-actions">
+                        <a class="btn primary" href="mailto:pansuriya.sagar94@gmail.com">Email me</a>
+                        <a class="btn" href="/cv/">Read CV &rarr;</a>
+                    </div>
                 </div>
             </section>
 
@@ -1158,7 +1264,7 @@
                                 target="_blank" rel="noopener">Acquaint Softtech</a></p>
                     </div>
                     <div class="row"><span class="k">Focus</span>
-                        <p class="v">Software architecture, performance engineering, Generative AI &amp; AI-powered web applications, and scaling SaaS &amp; content platforms.</p>
+                        <p class="v">Software architecture, Frontend JavaScript (ES6+), performance engineering, Generative AI &amp; AI-powered web applications, and scaling SaaS &amp; content platforms.</p>
                     </div>
                     <div class="row"><span class="k">Building</span>
                         <p class="v"><a href="/nativephp-lab/">NativePHP Lab</a>, <a href="/showcase/industry-chatbot/">Indus-5M</a> (5.52M LLM), <a href="/showcase/aushadhi/">Aushadhi</a> (AI Vision PWA), and <a href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank" rel="noopener">SafePaste</a>.</p>
@@ -1172,7 +1278,7 @@
                         <p class="v">Ahmedabad, India — working worldwide.</p>
                     </div>
                     <div class="row"><span class="k">Open to</span>
-                        <p class="v">Open-source contributions and technical consulting.</p>
+                        <p class="v">Full-time Technical Lead / Architect roles, technical consulting &amp; open-source collaboration.</p>
                     </div>
                 </div>
             </section>
@@ -1203,7 +1309,7 @@
                                 content architectures into secure, decoupled, performant ecosystems.</span></a></li>
                     <li><a href="/nativephp-lab/"><span class="num">03</span><span class="title">Custom ecosystem
                                 tools</span><span class="meta">NativePHP</span><span class="desc">Developer-first tools
-                                and cross-platform desktop bridges that remove business friction.</span></a></li>
+                                and cross-platform mobile &amp; desktop applications that remove business friction.</span></a></li>
                     <li><a href="/showcase/"><span class="num">04</span><span class="title">System
                                 optimization</span><span class="meta">Performance</span><span class="desc">Quantifiable
                                 performance engineering for enterprise-grade digital experiences.</span></a></li>
@@ -1223,7 +1329,8 @@
                     <li><b><a href="https://laravel.com" target="_blank" rel="noopener" class="techlink">Laravel</a></b>
                         · backend systems</li>
                     <li><b><a href="https://nativephp.com" target="_blank" rel="noopener"
-                                class="techlink">NativePHP</a></b> · desktop strategy</li>
+                                class="techlink">NativePHP</a></b> · mobile &amp; desktop apps</li>
+                    <li><b>Frontend JavaScript (ES6+)</b> · DOM &amp; Web APIs</li>
                     <li><b><a href="https://react.dev" target="_blank" rel="noopener" class="techlink">React</a></b> ·
                         client side</li>
                     <li><b><a href="https://nextjs.org" target="_blank" rel="noopener" class="techlink">Next.js</a></b>
@@ -1254,6 +1361,17 @@
                                 class="techlink">pgvector</a></b> · RAG &amp; embeddings</li>
                     <li class="ai-highlight"><b><a href="https://workers.cloudflare.com" target="_blank" rel="noopener"
                                 class="techlink">Cloudflare Workers</a></b> · edge AI proxy</li>
+                </ul>
+            </section>
+
+            <!-- Learning -->
+            <section aria-labelledby="learning-h">
+                <p class="eyebrow"><span>&sect; Learning</span> Currently Exploring</p>
+                <h2 class="section-title" id="learning-h">Sharpening the next edge</h2>
+                <ul class="tags">
+                    <li><b><a href="https://www.rust-lang.org" target="_blank" rel="noopener" class="techlink">Rust</a></b> · systems &amp; compiled tooling</li>
+                    <li><b><a href="https://go.dev" target="_blank" rel="noopener" class="techlink">Go</a></b> · backend services &amp; CLIs</li>
+                    <li class="ai-highlight"><b>AI Tools</b> · <a href="https://claude.ai" target="_blank" rel="noopener" class="techlink">Claude Code</a>, <a href="https://cursor.com" target="_blank" rel="noopener" class="techlink">Cursor</a>, <a href="https://ollama.com" target="_blank" rel="noopener" class="techlink">Ollama</a>, <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener" class="techlink">MCP</a>, <a href="https://pytorch.org" target="_blank" rel="noopener" class="techlink">PyTorch</a> &amp; <a href="https://notebooklm.google.com" target="_blank" rel="noopener" class="techlink">NotebookLM</a></li>
                 </ul>
             </section>
 
@@ -1335,13 +1453,6 @@
                         </svg>
                         X / Twitter
                     </a>
-                    <a href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener">
-                        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="4 17 10 11 4 5" />
-                            <line x1="12" y1="19" x2="20" y2="19" />
-                        </svg>
-                        /dev/null
-                    </a>
                     <a href="https://www.youtube.com/@theunwindfront" target="_blank" rel="noopener">
                         <svg viewbox="0 0 24 24" fill="currentColor">
                             <path
@@ -1377,6 +1488,26 @@
                         </svg>
                         Email
                     </a>
+                </div>
+            </section>
+
+            <!-- Refreshment mini strip -->
+            <section class="reveal" aria-labelledby="refresh-h" style="margin-block: 1.5rem 2.5rem;">
+                <div class="refresh-spotlight">
+                    <div>
+                        <span class="refresh-pill">☕ Quick Refreshment · Brain Break</span>
+                        <h2 id="refresh-h">Staring at screens too long? <span class="accent">Unwind with funny 2048.</span></h2>
+                        <p>Take a 2-minute mental reset — merge mood tiles, get roasted by a Brain Coach, or hit Boss Mode.</p>
+                    </div>
+                    <div class="refresh-aside">
+                        <a href="/showcase/2048/" class="refresh-tiles" aria-label="Preview of Unwind 2048 tiles" style="text-decoration:none;">
+                            <div class="mini-tile t2"><span class="em">🥱</span><span class="n">2</span></div>
+                            <div class="mini-tile t8"><span class="em">🍵</span><span class="n">8</span></div>
+                            <div class="mini-tile t32"><span class="em">🌿</span><span class="n">32</span></div>
+                            <div class="mini-tile t2048"><span class="em">👑</span><span class="n">2048</span></div>
+                        </a>
+                        <a class="btn primary" href="/showcase/2048/">Play 2048 &rarr;</a>
+                    </div>
                 </div>
             </section>
         </main>

@@ -1059,7 +1059,6 @@
                                 <button type="button" class="btn primary" id="overlayPrimaryBtn">Keep Going</button>
                                 <button type="button" class="btn" id="overlayUndoBtn">↩ Undo</button>
                                 <button type="button" class="btn" id="overlayShareBtn">📋 Copy Result</button>
-                                <a class="btn" id="overlayDevNullBtn" href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener">⌘ Share on /dev/null</a>
                                 <button type="button" class="btn" id="overlayResetBtn">↻ Play Again</button>
                             </div>
                             <p class="share-toast" id="shareToast"></p>
@@ -1101,11 +1100,10 @@
                     <div class="side-card">
                         <h3><span>Share This Brain Break</span></h3>
                         <p class="refresh-rx" style="margin-bottom:0.75rem;">
-                            Post your score or send the link to refresh someone on <strong>/dev/null</strong>:
+                            Copy the link to challenge a teammate to a 2-minute brain break:
                         </p>
                         <div class="toolbar">
-                            <button type="button" class="btn" id="copyLinkBtn">🔗 Copy Page Link</button>
-                            <a class="btn primary" id="shareDevNullBtn" href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener" style="text-decoration:none;">⌘ Post on /dev/null</a>
+                            <button type="button" class="btn primary" id="copyLinkBtn">🔗 Copy Page Link</button>
                         </div>
                         <p class="share-toast" id="sideShareToast" style="margin-bottom:0;"></p>
                     </div>
@@ -1470,10 +1468,8 @@
             const overlayPrimaryBtn = document.getElementById('overlayPrimaryBtn');
             const overlayUndoBtn = document.getElementById('overlayUndoBtn');
             const overlayShareBtn = document.getElementById('overlayShareBtn');
-            const overlayDevNullBtn = document.getElementById('overlayDevNullBtn');
             const overlayResetBtn = document.getElementById('overlayResetBtn');
             const copyLinkBtn = document.getElementById('copyLinkBtn');
-            const shareDevNullBtn = document.getElementById('shareDevNullBtn');
             const sideShareToast = document.getElementById('sideShareToast');
             const shareToast = document.getElementById('shareToast');
             const ladderList = document.getElementById('ladderList');
@@ -1981,8 +1977,6 @@
                 setCoach('🚀', 'Endless Mode', '2048 conquered! Now chasing 4096 for maximum bragging rights.');
             });
             overlayShareBtn.addEventListener('click', () => shareResult(shareToast));
-            overlayDevNullBtn.addEventListener('click', () => shareResult(shareToast));
-            shareDevNullBtn.addEventListener('click', () => shareResult(sideShareToast));
             copyLinkBtn.addEventListener('click', () => {
                 const url = 'https://sagarpansuriya.in/showcase/2048/';
                 if (navigator.clipboard && navigator.clipboard.writeText) {
