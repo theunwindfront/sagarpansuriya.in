@@ -86,7 +86,7 @@ Use plain semantic HTML — the `.prose` CSS styles it automatically:
 
 ### Comments
 - Keep the `<section class="comments">` + the utterances loader script. It targets
-  `repo="theunwindfront/theunwindfront.github.io"`, `issue-term="pathname"`, and themes itself
+  `repo="theunwindfront/sagarpansuriya.in"`, `issue-term="pathname"`, and themes itself
   from the site's `color-scheme` (light/dark) — no changes needed. Omit this section only if a
   post should have no comments.
 
