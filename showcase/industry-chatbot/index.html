@@ -282,7 +282,7 @@
                     class="bg-white border border-slate-200 focus-within:border-brand-400 rounded-2xl p-2 shadow-sm transition">
                     <textarea id="userInput" rows="1" placeholder="Message Indus-5M..."
                         class="w-full bg-transparent px-2.5 py-1.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none resize-none custom-scrollbar max-h-36"
-                        oninput="autoResize(this)" onkeydown="handleKeyDown(event)"></textarea>
+                        oninput="autoResize(this)" onkeydown="handleKeyDown(event)" aria-label="Message indus 5m..."></textarea>
 
                     <div class="flex items-center justify-between pt-1.5 px-1.5 border-t border-slate-100 mt-1">
                         <div class="flex items-center gap-3 min-w-0">
@@ -300,7 +300,7 @@
 
                             <!-- Subtle Local Ollama Switch -->
                             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none" title="Connect to local Ollama on localhost:11434">
-                                <input type="checkbox" id="localOllamaToggle" class="sr-only peer" onchange="toggleOllamaMode()">
+                                <input type="checkbox" id="localOllamaToggle" class="sr-only peer" onchange="toggleOllamaMode()" aria-label="Localollamatoggle">
                                 <span id="ollamaDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 transition-colors"></span>
                                 <span id="ollamaModeStatus" class="text-[11px] text-slate-500 hover:text-slate-800 truncate max-w-[170px] sm:max-w-none">Simulated</span>
                             </label>

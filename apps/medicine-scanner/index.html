@@ -118,8 +118,8 @@
                     <div class="shot">
                         <!-- Camera and gallery are separate inputs: `capture`
                              forces the camera and hides the photo library. -->
-                        <input type="file" id="frontInput" accept="image/*" capture="environment" hidden>
-                        <input type="file" id="frontPick" accept="image/*" hidden>
+                        <input type="file" id="frontInput" accept="image/*" capture="environment" hidden aria-label="Frontinput">
+                        <input type="file" id="frontPick" accept="image/*" hidden aria-label="Frontpick">
                         <div class="shot-inner" id="frontSlot">
                             <span class="shot-icon" aria-hidden="true">▣</span>
                             <span class="shot-label">આગળનો ભાગ</span>
@@ -145,8 +145,8 @@
                         </div>
                     </div>
                     <div class="shot">
-                        <input type="file" id="backInput" accept="image/*" capture="environment" hidden>
-                        <input type="file" id="backPick" accept="image/*" hidden>
+                        <input type="file" id="backInput" accept="image/*" capture="environment" hidden aria-label="Backinput">
+                        <input type="file" id="backPick" accept="image/*" hidden aria-label="Backpick">
                         <div class="shot-inner" id="backSlot">
                             <span class="shot-icon" aria-hidden="true">▤</span>
                             <span class="shot-label">પાછળનો ભાગ</span>
@@ -208,7 +208,7 @@
                                 stroke-linejoin="round" />
                         </svg>
                     </label>
-                    <input type="text" id="chatInput" placeholder="પ્રશ્ન લખો…" autocomplete="off">
+                    <input type="text" id="chatInput" placeholder="પ્રશ્ન લખો…" autocomplete="off" aria-label="પ્રશ્ન લખો…">
                     <button type="submit" class="send-btn" id="chatSend" aria-label="મોકલો">
                         <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
                             <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="currentColor"
@@ -239,7 +239,7 @@
                 </p>
                 <div class="key-row">
                     <input type="password" id="apiKey" placeholder="કી અહીં પેસ્ટ કરો" autocomplete="off"
-                        spellcheck="false">
+                        spellcheck="false" aria-label="કી અહીં પેસ્ટ કરો">
                     <button type="button" class="ghost-btn small" id="keyReveal" aria-label="કી બતાવો">◉</button>
                 </div>
                 <p class="field-note tiny" id="modelNote"></p>

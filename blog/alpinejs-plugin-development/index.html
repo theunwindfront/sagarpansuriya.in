@@ -1163,12 +1163,12 @@ export default function (Alpine) {
                         <form @submit.prevent="alert('Submitted!')" x-data>
                             <div class="field" x-validate>
                                 <label>Email Address</label>
-                                <input type="email" required placeholder="name@example.com">
+                                <input type="email" required placeholder="name@example.com" aria-label="Name@example.com">
                             </div>
 
                             <div class="field" x-validate.input>
                                 <label>Password (Min 8 Characters)</label>
-                                <input type="password" required minlength="8" placeholder="••••••••">
+                                <input type="password" required minlength="8" placeholder="••••••••" aria-label="Password">
                             </div>
 
                             <button type="submit">Submit</button>

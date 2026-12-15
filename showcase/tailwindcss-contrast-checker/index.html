@@ -264,7 +264,7 @@
                         <div class="flex gap-2">
                             <select x-model="bgClass" @change="onClassChange('bg')"
                                 class="flex-grow rounded-xl border border-white/10 bg-[#0f0f12] text-xs py-2.5 px-3 focus:outline-none focus:border-brand text-zinc-300 transition-colors"
-                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'">
+                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'" aria-label="Bgclass">
                                 <option value="bg-white">bg-white (#ffffff)</option>
                                 <option value="bg-slate-950">bg-slate-950 (#020617)</option>
                                 <option value="bg-slate-900">bg-slate-900 (#0f172a)</option>
@@ -278,13 +278,13 @@
                             <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-white/10 shrink-0"
                                 :class="!dark && 'border-zinc-200'">
                                 <input type="color" x-model="bgHex" @input="onPickerInput('bg')"
-                                    class="absolute inset-0 w-full h-full p-0 border-0 cursor-pointer scale-[2]" />
+                                    class="absolute inset-0 w-full h-full p-0 border-0 cursor-pointer scale-[2]" aria-label="Bghex" />
                             </div>
                         </div>
                         <div x-show="showCustomBg" x-cloak>
                             <input type="text" x-model="customBgHex" @input="onHexInput('bg')" placeholder="#ffffff"
                                 class="w-full rounded-xl border border-white/10 bg-[#0f0f12] text-xs py-2 px-3 focus:outline-none focus:border-brand text-zinc-300 font-mono transition-colors"
-                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'" />
+                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'" aria-label="#ffffff" />
                         </div>
                     </div>
 
@@ -295,7 +295,7 @@
                         <div class="flex gap-2">
                             <select x-model="textClass" @change="onClassChange('text')"
                                 class="flex-grow rounded-xl border border-white/10 bg-[#0f0f12] text-xs py-2.5 px-3 focus:outline-none focus:border-brand text-zinc-300 transition-colors"
-                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'">
+                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'" aria-label="Textclass">
                                 <option value="text-black">text-black (#000000)</option>
                                 <option value="text-white">text-white (#ffffff)</option>
                                 <option value="text-slate-500">text-slate-500 (#64748b)</option>
@@ -309,13 +309,13 @@
                             <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-white/10 shrink-0"
                                 :class="!dark && 'border-zinc-200'">
                                 <input type="color" x-model="textHex" @input="onPickerInput('text')"
-                                    class="absolute inset-0 w-full h-full p-0 border-0 cursor-pointer scale-[2]" />
+                                    class="absolute inset-0 w-full h-full p-0 border-0 cursor-pointer scale-[2]" aria-label="Texthex" />
                             </div>
                         </div>
                         <div x-show="showCustomText" x-cloak>
                             <input type="text" x-model="customTextHex" @input="onHexInput('text')" placeholder="#64748b"
                                 class="w-full rounded-xl border border-white/10 bg-[#0f0f12] text-xs py-2 px-3 focus:outline-none focus:border-brand text-zinc-300 font-mono transition-colors"
-                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'" />
+                                :class="!dark && 'bg-white border-zinc-200 text-zinc-800'" aria-label="#64748b" />
                         </div>
                     </div>
                 </div>

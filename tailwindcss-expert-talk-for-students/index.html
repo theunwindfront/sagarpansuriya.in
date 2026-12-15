@@ -2732,7 +2732,7 @@ list.innerHTML += Button(<span class="st">'Enroll'</span>);</div>
       variantsFrame.srcdoc = twDoc(`
 <div class="w-full max-w-sm space-y-6">
   <button class="w-full rounded-xl bg-sky-700 px-6 py-3 text-lg font-semibold text-white shadow transition hover:-translate-y-0.5 hover:bg-sky-800">Hover me</button>
-  <input class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-200 dark:border-slate-600 dark:bg-slate-800 dark:text-white" placeholder="Click to focus me">
+  <input class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-200 dark:border-slate-600 dark:bg-slate-800 dark:text-white" placeholder="Click to focus me" aria-label="Click to focus me">
   <div class="rounded-xl bg-white p-5 text-lg text-slate-800 shadow dark:bg-slate-800 dark:text-slate-100">
     <p class="font-semibold">I change in dark mode</p>
     <p class="text-slate-500 dark:text-slate-400">dark:bg-slate-800</p>
@@ -2927,7 +2927,7 @@ list.innerHTML += Button(<span class="st">'Enroll'</span>);</div>
   </a>
   <div>
     <label class="mb-2 block font-medium text-slate-700">College email</label>
-    <input type="email" placeholder="type abc to see the error" class="peer w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-200">
+    <input type="email" placeholder="type abc to see the error" class="peer w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-200" aria-label="Type abc to see the error">
     <p class="mt-2 hidden text-rose-600 peer-invalid:block">Please enter a valid email</p>
   </div>
 </div>`);
