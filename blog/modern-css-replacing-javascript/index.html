@@ -431,9 +431,13 @@
             gap: 1.25rem;
         }
 
+        .demo .demo-grid > * {
+            min-width: 0;
+        }
+
         @media (min-width: 40rem) {
             .demo .demo-grid.two {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             }
         }
 
@@ -1056,10 +1060,10 @@
                                         </label>
                                     </div>
                                     <div class="demo-code">// JavaScript required
-                                        checkbox.addEventListener('change', () => {
-                                        card.classList.toggle('is-selected',
-                                        checkbox.checked);
-                                        });</div>
+checkbox.addEventListener('change', () => {
+card.classList.toggle('is-selected',
+checkbox.checked);
+});</div>
                                 </div>
                             </div>
                             <div>
@@ -1072,10 +1076,10 @@
                                         </label>
                                     </div>
                                     <div class="demo-code">/* No JavaScript! */
-                                        .card:has(input:checked) {
-                                        border-color: var(--accent);
-                                        background: var(--accent-light);
-                                        }</div>
+.card:has(input:checked) {
+border-color: var(--accent);
+background: var(--accent-light);
+}</div>
                                 </div>
                             </div>
                         </div>
@@ -1106,8 +1110,8 @@
                                         </div>
                                     </div>
                                     <div class="demo-code">@media (min-width: 600px) {
-                                        .grid { grid-template-columns: 1fr 1fr; }
-                                        }</div>
+.grid { grid-template-columns: 1fr 1fr; }
+}</div>
                                 </div>
                             </div>
                             <div>
@@ -1129,9 +1133,9 @@
                                         </div>
                                     </div>
                                     <div class="demo-code">.wrapper { container-type: inline-size; }
-                                        @container (min-width: 400px) {
-                                        .grid { grid-template-columns: 1fr 1fr; }
-                                        }</div>
+@container (min-width: 400px) {
+.grid { grid-template-columns: 1fr 1fr; }
+}</div>
                                 </div>
                             </div>
                         </div>
@@ -1212,11 +1216,11 @@
                             </div>
                         </div>
                         <div class="demo-code">:root { color-scheme: light dark; }
-                            .card {
-                            background: light-dark(#fff, #1a1a2e);
-                            color: light-dark(#1a1a1a, #eee);
-                            border: 1px solid light-dark(#e0e0e0, #333);
-                            }</div>
+.card {
+background: light-dark(#fff, #1a1a2e);
+color: light-dark(#1a1a1a, #eee);
+border: 1px solid light-dark(#e0e0e0, #333);
+}</div>
                     </div>
 
                     <h2>The Bigger Point</h2>
