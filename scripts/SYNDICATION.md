@@ -13,7 +13,7 @@ Everything is automated with zero npm dependencies (`node scripts/*.mjs`) and **
 2. **How it runs:**
    - **On every `git push` to `blog/`:** Regenerates `https://sagarpansuriya.in/feed.xml`.
    - **Daily at 9:30 AM IST (`04:00 UTC`):** Picks the next un-syndicated post from `blog/index.html`, converts it to Markdown, and publishes it to Dev.to & Hashnode with `canonical_url` pointing back to `sagarpansuriya.in`.
-   - **Manual Run:** Go to **Actions → RSS Feed & Auto-Syndication → Run workflow** (optionally pass a specific `slug` or enable `dry_run`).
+   - **Manual Run:** Go to **Actions → Publish scheduled posts & syndicate → Run workflow** (optionally pass a specific `slug` or enable `dry_run`). Uses 0 bytes of Actions cache/artifact storage.
 3. **Ledger:** `.github/syndicated.json` records every syndicated slug and its live URL so nothing is ever posted twice.
 
 ---

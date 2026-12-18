@@ -1,4 +1,4 @@
-name: Publish scheduled posts
+name: Publish scheduled posts & syndicate
 
 on:
   schedule:
@@ -7,8 +7,20 @@ on:
     - cron: '0 * * * *'
   push:
     branches: [main]
-    paths: ['blog/index.html']
+    paths:
+      - 'blog/index.html'
+      - 'blog/*/index.html'
   workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Optional post slug to syndicate (leave blank for next un-syndicated post)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Preview syndication without posting (true/false)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,22 +49,42 @@ jobs:
             node scripts/publish-scheduled.mjs
           fi
 
+      - name: Regenerate RSS feed (feed.xml)
+        run: node scripts/generate-feed.mjs
+
+      - name: Syndicate to Dev.to & Hashnode (on publish, manual run, or daily 04:00 UTC)
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUB_ID: ${{ secrets.HASHNODE_PUB_ID }}
+        run: |
+          HOUR_UTC=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -n "${{ steps.publish.outputs.published }}" ] || [ "$HOUR_UTC" = "04" ]; then
+            ARGS=""
+            if [ -n "${{ github.event.inputs.slug }}" ]; then
+              ARGS="$ARGS --slug=${{ github.event.inputs.slug }}"
+            fi
+            if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+              ARGS="$ARGS --dry-run"
+            fi
+            node scripts/syndicate.mjs $ARGS
+          else
+            echo "Skipping syndication (runs on scheduled publish, manual run, or 04:00 UTC daily)."
+          fi
+
       - name: Commit and push
         run: |
           if [ -z "$(git status --porcelain)" ]; then
-            echo "No posts were due; nothing to commit."
+            echo "No changes to commit."
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: publish scheduled post(s)"
+          git commit -m "chore: publish scheduled post(s), update feed & syndication"
           git push
 
       # Notify the repo owner by @mentioning them on a "publishing log" issue.
-      # GitHub emails the mention, so no SMTP setup or secrets are needed.
-      # The issue title deliberately avoids post paths so utterances (which
-      # matches issues by pathname in the title) never picks it up.
       - name: Notify owner
         if: steps.publish.outputs.published != ''
         env:
