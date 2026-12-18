@@ -5,8 +5,24 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 18:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Local LLMs for Laravel Development with Ollama: Private, Offline and Free to Iterate</title>
+      <link>https://sagarpansuriya.in/blog/local-llms-ollama-laravel-development/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/local-llms-ollama-laravel-development/</guid>
+      <pubDate>Fri, 18 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>Run LLMs on your own machine while you build AI features in Laravel. Picking a model for your hardware, Ollama&apos;s API, config-driven provider swaps, local embeddings and the limits.</description>
+    </item>
+    <item>
+      <title>Scroll-Driven Animations in Pure CSS: Progress Bars, Reveals and Parallax</title>
+      <link>https://sagarpansuriya.in/blog/scroll-driven-animations-css/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/scroll-driven-animations-css/</guid>
+      <pubDate>Wed, 16 Dec 2026 03:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>Scroll-linked effects no longer need JavaScript. A practical guide to animation-timeline, scroll(), view() and animation-range, with reduced motion, fallbacks and Tailwind.</description>
+    </item>
     <item>
       <title>Designing Laravel APIs Frontends Love: Resources, Envelopes and Types</title>
       <link>https://sagarpansuriya.in/blog/laravel-api-resources-frontends-love/</link>
@@ -51,7 +67,7 @@
       <title>Laravel for Rust and Laravel for Go: Features, Benefits, and Setup Guide</title>
       <link>https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/</guid>
-      <pubDate>Thu, 03 Dec 2026 18:30:00 GMT</pubDate>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <category>Laravel</category>
       <description>An overview of Laravel for Rust and Laravel for Go: how both native framework ports bring Laravel&apos;s conventions to compiled binaries, their key features, benefits, and setup/learning links.</description>
     </item>
@@ -59,7 +75,7 @@
       <title>WordPress Studio: The Local WordPress Platform Built for AI Workflows</title>
       <link>https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/</guid>
-      <pubDate>Thu, 03 Dec 2026 18:30:00 GMT</pubDate>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <category>WordPress</category>
       <description>A practical look at WordPress Studio (wordpress.studio): Studio Desktop, Studio CLI, Studio Code, real block theme output, MCP integration, and live site previews.</description>
     </item>
@@ -347,7 +363,7 @@
       <title>AI Doesn&apos;t Always Mean Building a New App</title>
       <link>https://sagarpansuriya.in/blog/ai-smart-workflow/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/ai-smart-workflow/</guid>
-      <pubDate>Mon, 14 Sep 2026 18:30:00 GMT</pubDate>
+      <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
       <category>Artificial Intelligence</category>
       <description>A practical story about how applying AI to existing knowledge can create a smarter workflow without building custom software from scratch.</description>
     </item>
@@ -355,7 +371,7 @@
       <title>Navcrate Menu Manager: Bulk-Edit WordPress Menus Easily</title>
       <link>https://sagarpansuriya.in/blog/navcrate-menu-manager/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/navcrate-menu-manager/</guid>
-      <pubDate>Tue, 01 Sep 2026 18:30:00 GMT</pubDate>
+      <pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
       <category>WordPress</category>
       <description>Discover Navcrate Menu Manager, a WordPress plugin that adds a bulk-action toolbar to the native menu editor, allowing you to easily delete, move, or copy multiple items at once.</description>
     </item>
@@ -363,7 +379,7 @@
       <title>Why Frontend Architecture is Crucial (Even Without Design Skills)</title>
       <link>https://sagarpansuriya.in/blog/frontend-tech-without-design-skills/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/frontend-tech-without-design-skills/</guid>
-      <pubDate>Sat, 01 Aug 2026 18:30:00 GMT</pubDate>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
       <category>Design Strategy</category>
       <description>Frontend isn&apos;t just about making things look pretty. Discover why structural integrity, state management, and accessibility are the true pillars of web development.</description>
     </item>
@@ -371,7 +387,7 @@
       <title>Web Architecture: Scalability with Simplicity</title>
       <link>https://sagarpansuriya.in/blog/web-architecture-scalability-simplicity/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/web-architecture-scalability-simplicity/</guid>
-      <pubDate>Tue, 21 Jul 2026 18:30:00 GMT</pubDate>
+      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
       <category>Design Strategy</category>
       <description>In web architecture, the feature that truly wins hearts isn&apos;t just speed—it&apos;s scalability with simplicity. When systems grow without chaos, that&apos;s when architecture feels like art.</description>
     </item>
@@ -379,7 +395,7 @@
       <title>NativePHP vs NativeBlade: The Ultimate Showdown</title>
       <link>https://sagarpansuriya.in/blog/nativephp-vs-nativeblade/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/nativephp-vs-nativeblade/</guid>
-      <pubDate>Sun, 12 Jul 2026 18:30:00 GMT</pubDate>
+      <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
       <category>NativePHP</category>
       <description>A deep architecture dive into NativePHP (real PHP binary + Electron/Kotlin bridge) and NativeBlade (PHP-WASM + Tauri 2 + OTA updates). Learn which platform to choose for your next desktop or mobile app.</description>
     </item>
@@ -387,25 +403,9 @@
       <title>Meet HTTP QUERY: The Safe, Cacheable Method We&apos;ve Been Waiting For</title>
       <link>https://sagarpansuriya.in/blog/http-query-method/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/http-query-method/</guid>
-      <pubDate>Tue, 07 Jul 2026 18:30:00 GMT</pubDate>
+      <pubDate>Wed, 08 Jul 2026 00:00:00 GMT</pubDate>
       <category>DX Tools</category>
       <description>The HTTP QUERY method (RFC 10008) is officially here. Learn how it bridges the gap between GET and POST by allowing a request body on safe and idempotent requests.</description>
-    </item>
-    <item>
-      <title>Alpine.js Plugins: Extending the Alpine Core</title>
-      <link>https://sagarpansuriya.in/blog/alpinejs-plugin-development/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/alpinejs-plugin-development/</guid>
-      <pubDate>Mon, 29 Jun 2026 18:30:00 GMT</pubDate>
-      <category>AlpineJS</category>
-      <description>Learn how to write custom Alpine.js plugins by building three practical extensions: reactive storage, keyboard shortcuts, and lightweight forms validation.</description>
-    </item>
-    <item>
-      <title>Tailwind CSS: Rethinking Separation of Concerns</title>
-      <link>https://sagarpansuriya.in/blog/tailwind-vs-traditional-css/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/tailwind-vs-traditional-css/</guid>
-      <pubDate>Tue, 23 Jun 2026 18:30:00 GMT</pubDate>
-      <category>TailwindCSS</category>
-      <description>You don&apos;t understand Tailwind? Let&apos;s explore how applying composable utility classes differs from the old days of using HTML attributes, and why separation of concerns isn&apos;t what it used to be.</description>
     </item>
   </channel>
 </rss>
