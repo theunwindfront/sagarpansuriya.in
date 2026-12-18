@@ -159,10 +159,24 @@ async function postToDevTo({ title, description, bodyMarkdown, canonicalUrl, tag
     return { url: data.url, id: data.id };
 }
 
+async function resolveHashnodePubId(token) {
+    if (process.env.HASHNODE_PUB_ID) return process.env.HASHNODE_PUB_ID;
+    const query = `{ me { publications(first: 1) { edges { node { id host } } } } }`;
+    const res = await fetch('https://gql.hashnode.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: token },
+        body: JSON.stringify({ query }),
+    });
+    const data = await res.json();
+    const pub = data?.data?.me?.publications?.edges?.[0]?.node;
+    return pub?.id || null;
+}
+
 async function postToHashnode({ title, bodyMarkdown, canonicalUrl, tags, coverUrl }) {
     const token = process.env.HASHNODE_TOKEN;
-    const pubId = process.env.HASHNODE_PUB_ID;
-    if (!token || !pubId) return { skipped: 'HASHNODE_TOKEN or HASHNODE_PUB_ID not set' };
+    if (!token) return { skipped: 'HASHNODE_TOKEN not set' };
+    const pubId = await resolveHashnodePubId(token);
+    if (!pubId) return { skipped: 'No Hashnode publication found (create a blog on Hashnode or set HASHNODE_PUB_ID)' };
     const query = `
       mutation PublishPost($input: PublishPostInput!) {
         publishPost(input: $input) {
