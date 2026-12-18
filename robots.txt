@@ -1,7 +1,19 @@
 User-agent: *
 Allow: /
 
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
 Sitemap: https://sagarpansuriya.in/sitemap.xml
+
+# RSS Feed
+# https://sagarpansuriya.in/feed.xml
 
 # AI Agent Context
 # llms.txt provides structured context for AI models

@@ -1,0 +1,253 @@
+#!/usr/bin/env node
+/**
+ * Syndicates published blog posts to Dev.to and Hashnode with canonical URLs
+ * pointing back to https://sagarpansuriya.in/blog/<slug>/.
+ *
+ * State is tracked in `.github/syndicated.json` so posts are never duplicated.
+ *
+ * Environment variables (set as GitHub Actions Secrets or local env):
+ *   DEVTO_API_KEY    - Dev.to API key (https://dev.to/settings/extensions)
+ *   HASHNODE_TOKEN   - Hashnode Personal Access Token (https://hashnode.com/settings/developer)
+ *   HASHNODE_PUB_ID  - Hashnode Publication ID
+ *
+ * Usage:
+ *   node scripts/syndicate.mjs                  # syndicate next 1 un-syndicated post
+ *   node scripts/syndicate.mjs --slug=<slug>    # syndicate a specific post
+ *   node scripts/syndicate.mjs --dry-run        # preview markdown & targets without posting
+ */
+
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const BLOG_INDEX = join(ROOT, 'blog', 'index.html');
+const LEDGER_PATH = join(ROOT, '.github', 'syndicated.json');
+const SITE = 'https://sagarpansuriya.in';
+
+const DRY_RUN = process.argv.includes('--dry-run');
+const slugArg = process.argv.find(a => a.startsWith('--slug='));
+const TARGET_SLUG = slugArg ? slugArg.slice('--slug='.length).replace(/^\/+|\/+$/g, '') : null;
+
+function readPostsArray(html) {
+    const start = html.indexOf('const posts = [');
+    if (start === -1) throw new Error('Could not find `const posts = [` in blog/index.html');
+    const open = html.indexOf('[', start);
+    let depth = 0, end = -1, inStr = null, escaped = false;
+    for (let i = open; i < html.length; i++) {
+        const ch = html[i];
+        if (inStr) {
+            if (escaped) escaped = false;
+            else if (ch === '\\') escaped = true;
+            else if (ch === inStr) inStr = null;
+            continue;
+        }
+        if (ch === '"' || ch === "'" || ch === '`') { inStr = ch; continue; }
+        if (ch === '[') depth++;
+        else if (ch === ']') {
+            depth--;
+            if (depth === 0) { end = i; break; }
+        }
+    }
+    return new Function(`return ${html.slice(open, end + 1)};`)();
+}
+
+function loadLedger() {
+    if (!existsSync(LEDGER_PATH)) return {};
+    return JSON.parse(readFileSync(LEDGER_PATH, 'utf8'));
+}
+
+function saveLedger(data) {
+    writeFileSync(LEDGER_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
+}
+
+function decodeEntities(str) {
+    return str
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&nbsp;/g, ' ');
+}
+
+function stripTags(html) {
+    return decodeEntities(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+}
+
+function inlineToMd(html) {
+    let out = html;
+    out = out.replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, text) => {
+        const abs = href.startsWith('/') ? `${SITE}${href}` : href;
+        return `[${stripTags(text)}](${abs})`;
+    });
+    out = out.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, c) => `\`${decodeEntities(c).trim()}\``);
+    out = out.replace(/<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, (_, t) => `**${stripTags(t)}**`);
+    out = out.replace(/<(?:em|i)\b[^>]*>([\s\S]*?)<\/(?:em|i)>/gi, (_, t) => `*${stripTags(t)}*`);
+    out = out.replace(/<br\s*\/?>/gi, '\n');
+    return decodeEntities(out.replace(/<[^>]+>/g, '')).replace(/[ \t]+/g, ' ').trim();
+}
+
+function extractProseMarkdown(postHtml, canonicalUrl) {
+    const startIdx = postHtml.indexOf('<div class="prose">');
+    if (startIdx === -1) throw new Error('Could not find <div class="prose"> in post HTML');
+    const endMarker = postHtml.indexOf('<aside class="panel" aria-label="Consulting services"', startIdx);
+    const commentsMarker = postHtml.indexOf('<section class="comments"', startIdx);
+    const endIdx = endMarker !== -1 ? endMarker : (commentsMarker !== -1 ? commentsMarker : postHtml.indexOf('</article>', startIdx));
+    let raw = postHtml.slice(startIdx + '<div class="prose">'.length, endIdx);
+
+    // Preserve code blocks first
+    const codeBlocks = [];
+    raw = raw.replace(/<pre\b[^>]*><code(?:\s+class=["'][^"']*language-([a-z0-9_-]+)[^"']*["'])?[^>]*>([\s\S]*?)<\/code><\/pre>/gi, (_, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`\n\`\`\`${lang || ''}\n${decodeEntities(code).trim()}\n\`\`\`\n`);
+        return `\n@@CODEBLOCK_${idx}@@\n`;
+    });
+
+    raw = raw.replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, (_, t) => `\n\n## ${inlineToMd(t)}\n\n`);
+    raw = raw.replace(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi, (_, t) => `\n\n### ${inlineToMd(t)}\n\n`);
+    raw = raw.replace(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi, (_, t) => `\n\n#### ${inlineToMd(t)}\n\n`);
+    raw = raw.replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (_, t) => `\n\n> ${inlineToMd(t)}\n\n`);
+    raw = raw.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, t) => `- ${inlineToMd(t)}\n`);
+    raw = raw.replace(/<\/?(?:ul|ol|div|section)\b[^>]*>/gi, '\n');
+    raw = raw.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (_, t) => `${inlineToMd(t)}\n\n`);
+    raw = raw.replace(/<[^>]+>/g, '');
+    raw = decodeEntities(raw);
+    raw = raw.replace(/@@CODEBLOCK_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
+    raw = raw.replace(/\n{3,}/g, '\n\n').trim();
+
+    const footer = `\n\n---\n\n*Originally published at [sagarpansuriya.in](${canonicalUrl}). Need architecture help with Laravel, NativePHP, or WordPress? [Explore consulting services →](${SITE}/services/)*`;
+    return raw + footer;
+}
+
+function normalizeTags(category = '') {
+    const map = {
+        'laravel': ['laravel', 'php', 'webdev'],
+        'nativephp': ['php', 'laravel', 'nativephp'],
+        'wordpress': ['wordpress', 'php', 'webdev'],
+        'frontend': ['frontend', 'css', 'javascript'],
+        'ai': ['ai', 'llm', 'webdev'],
+        'architecture': ['architecture', 'webdev', 'softwareengineering'],
+    };
+    const key = category.toLowerCase();
+    for (const [k, tags] of Object.entries(map)) {
+        if (key.includes(k)) return tags;
+    }
+    return ['webdev', 'programming', 'architecture'];
+}
+
+async function postToDevTo({ title, description, bodyMarkdown, canonicalUrl, tags, coverUrl }) {
+    const key = process.env.DEVTO_API_KEY;
+    if (!key) return { skipped: 'DEVTO_API_KEY not set' };
+    const res = await fetch('https://dev.to/api/articles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'api-key': key },
+        body: JSON.stringify({
+            article: {
+                title,
+                description,
+                body_markdown: bodyMarkdown,
+                published: true,
+                canonical_url: canonicalUrl,
+                main_image: coverUrl,
+                tags: tags.slice(0, 4),
+            },
+        }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(`Dev.to ${res.status}: ${JSON.stringify(data)}`);
+    return { url: data.url, id: data.id };
+}
+
+async function postToHashnode({ title, bodyMarkdown, canonicalUrl, tags, coverUrl }) {
+    const token = process.env.HASHNODE_TOKEN;
+    const pubId = process.env.HASHNODE_PUB_ID;
+    if (!token || !pubId) return { skipped: 'HASHNODE_TOKEN or HASHNODE_PUB_ID not set' };
+    const query = `
+      mutation PublishPost($input: PublishPostInput!) {
+        publishPost(input: $input) {
+          post { id url }
+        }
+      }`;
+    const variables = {
+        input: {
+            publicationId: pubId,
+            title,
+            contentMarkdown: bodyMarkdown,
+            originalArticleURL: canonicalUrl,
+            coverImageOptions: coverUrl ? { coverImageURL: coverUrl } : undefined,
+            tags: tags.slice(0, 4).map(t => ({ slug: t, name: t })),
+        },
+    };
+    const res = await fetch('https://gql.hashnode.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: token },
+        body: JSON.stringify({ query, variables }),
+    });
+    const data = await res.json();
+    if (data.errors) throw new Error(`Hashnode: ${JSON.stringify(data.errors)}`);
+    return { url: data.data?.publishPost?.post?.url, id: data.data?.publishPost?.post?.id };
+}
+
+async function main() {
+    const indexHtml = readFileSync(BLOG_INDEX, 'utf8');
+    const posts = readPostsArray(indexHtml).filter(p => !p.scheduled && p.url);
+    const ledger = loadLedger();
+
+    let post;
+    if (TARGET_SLUG) {
+        post = posts.find(p => p.url.includes(`/${TARGET_SLUG}/`));
+        if (!post) throw new Error(`Post not found for slug: ${TARGET_SLUG}`);
+    } else {
+        post = posts.find(p => {
+            const slug = p.url.replace(/^\/blog\/|\/$/g, '');
+            const rec = ledger[slug];
+            return !rec || (!rec.devto && !rec.hashnode);
+        });
+    }
+
+    if (!post) {
+        console.log('All published posts are already syndicated.');
+        return;
+    }
+
+    const slug = post.url.replace(/^\/blog\/|\/$/g, '');
+    const canonicalUrl = `${SITE}/blog/${slug}/`;
+    const postPath = join(ROOT, 'blog', slug, 'index.html');
+    const postHtml = readFileSync(postPath, 'utf8');
+    const coverExists = existsSync(join(ROOT, 'blog', slug, 'cover.png'));
+    const coverUrl = coverExists ? `${SITE}/blog/${slug}/cover.png` : `${SITE}/og-image.jpg`;
+    const bodyMarkdown = extractProseMarkdown(postHtml, canonicalUrl);
+    const tags = normalizeTags(post.category);
+
+    console.log(`Target post: "${post.title}" (${canonicalUrl})`);
+    console.log(`Tags: ${tags.join(', ')} | Markdown length: ${bodyMarkdown.length} chars`);
+
+    if (DRY_RUN) {
+        console.log('--- DRY RUN PREVIEW (first 500 chars) ---');
+        console.log(bodyMarkdown.slice(0, 500));
+        return;
+    }
+
+    const entry = ledger[slug] || { canonicalUrl, syndicatedAt: new Date().toISOString() };
+    if (!entry.devto) {
+        const res = await postToDevTo({ title: post.title, description: post.excerpt, bodyMarkdown, canonicalUrl, tags, coverUrl });
+        console.log('Dev.to:', res);
+        if (res.url) entry.devto = res.url;
+    }
+    if (!entry.hashnode) {
+        const res = await postToHashnode({ title: post.title, bodyMarkdown, canonicalUrl, tags, coverUrl });
+        console.log('Hashnode:', res);
+        if (res.url) entry.hashnode = res.url;
+    }
+
+    if (entry.devto || entry.hashnode) {
+        ledger[slug] = entry;
+        saveLedger(ledger);
+    }
+}
+
+main().catch(err => {
+    console.error(err);
+    process.exit(1);
+});

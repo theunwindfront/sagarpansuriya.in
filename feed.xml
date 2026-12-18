@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sagar Pansuriya — Engineering &amp; Architecture Blog</title>
+    <link>https://sagarpansuriya.in/blog/</link>
+    <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 13 Dec 2026 18:30:00 GMT</lastBuildDate>
+    <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Designing Laravel APIs Frontends Love: Resources, Envelopes and Types</title>
+      <link>https://sagarpansuriya.in/blog/laravel-api-resources-frontends-love/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-api-resources-frontends-love/</guid>
+      <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>A frontend developer&apos;s guide to Laravel API design: resources, consistent envelopes and errors, pagination meta, whenLoaded, includes, versioning and typed responses.</description>
+    </item>
+    <item>
+      <title>Securing NativePHP Apps: What Ships in the Bundle and What Never Should</title>
+      <link>https://sagarpansuriya.in/blog/securing-nativephp-apps/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/securing-nativephp-apps/</guid>
+      <pubDate>Fri, 11 Dec 2026 03:30:00 GMT</pubDate>
+      <category>NativePHP</category>
+      <description>A NativePHP app puts your Laravel code on every user&apos;s machine. Here&apos;s what actually ships in the bundle, where secrets belong, and how to protect tokens, local data and updates.</description>
+    </item>
+    <item>
+      <title>The WordPress Interactivity API for Alpine.js Developers</title>
+      <link>https://sagarpansuriya.in/blog/wordpress-interactivity-api-for-alpine-developers/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/wordpress-interactivity-api-for-alpine-developers/</guid>
+      <pubDate>Wed, 09 Dec 2026 03:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>If you know Alpine.js, the WordPress Interactivity API will feel familiar. Here&apos;s how its directives, stores and server-rendered state map to Alpine, and when to use each.</description>
+    </item>
+    <item>
+      <title>Git Workflows for Small Frontend Teams: A Sensible Default</title>
+      <link>https://sagarpansuriya.in/blog/git-workflows-small-frontend-teams/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/git-workflows-small-frontend-teams/</guid>
+      <pubDate>Mon, 07 Dec 2026 03:30:00 GMT</pubDate>
+      <category>DX Tools</category>
+      <description>GitFlow, GitHub flow or trunk-based? For 3 to 8 person frontend teams, branch lifetime, feature flags, preview deploys and a protected main matter more than the name. Here&apos;s my default.</description>
+    </item>
+    <item>
+      <title>Talking About Technical Debt With Non-Technical Stakeholders</title>
+      <link>https://sagarpansuriya.in/blog/technical-debt-conversations-stakeholders/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/technical-debt-conversations-stakeholders/</guid>
+      <pubDate>Sat, 05 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>Stakeholders don&apos;t reject debt paydown, they reject what they can&apos;t weigh. Frame debt as risk, cost and speed, keep a visible register, and pick a repayment plan that survives the roadmap.</description>
+    </item>
+    <item>
+      <title>Laravel for Rust and Laravel for Go: Features, Benefits, and Setup Guide</title>
+      <link>https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/</guid>
+      <pubDate>Thu, 03 Dec 2026 18:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>An overview of Laravel for Rust and Laravel for Go: how both native framework ports bring Laravel&apos;s conventions to compiled binaries, their key features, benefits, and setup/learning links.</description>
+    </item>
+    <item>
+      <title>WordPress Studio: The Local WordPress Platform Built for AI Workflows</title>
+      <link>https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/</guid>
+      <pubDate>Thu, 03 Dec 2026 18:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>A practical look at WordPress Studio (wordpress.studio): Studio Desktop, Studio CLI, Studio Code, real block theme output, MCP integration, and live site previews.</description>
+    </item>
+    <item>
+      <title>Testing LLM Features Like Code: A Small Eval Suite for Your App</title>
+      <link>https://sagarpansuriya.in/blog/llm-eval-suite-for-your-app/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/llm-eval-suite-for-your-app/</guid>
+      <pubDate>Fri, 04 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>Prompt changes deserve the same scrutiny as code changes. Build a small eval suite with golden datasets, layered assertions, LLM-as-judge rubrics and CI runs, in Laravel and Pest.</description>
+    </item>
+    <item>
+      <title>Dark Mode Done Right: color-scheme, light-dark() and a Toggle That Doesn&apos;t Flash</title>
+      <link>https://sagarpansuriya.in/blog/dark-mode-light-dark-color-scheme/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/dark-mode-light-dark-color-scheme/</guid>
+      <pubDate>Wed, 02 Dec 2026 03:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>Dark mode is three problems: telling the browser, switching your colours, and remembering the choice. How color-scheme, light-dark(), a flash-free toggle and Tailwind v4&apos;s dark variant fit together.</description>
+    </item>
+    <item>
+      <title>Laravel Octane: When It Helps and When It Doesn&apos;t</title>
+      <link>https://sagarpansuriya.in/blog/laravel-octane-when-it-helps/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-octane-when-it-helps/</guid>
+      <pubDate>Mon, 30 Nov 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>Octane boots Laravel once and serves many requests, but it only removes bootstrap cost. Where the speedup comes from, the state leakage bugs to avoid, and how to decide with real measurements.</description>
+    </item>
+    <item>
+      <title>Alpine.js and Web Components: When to Reach for Custom Elements</title>
+      <link>https://sagarpansuriya.in/blog/alpinejs-and-web-components/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/alpinejs-and-web-components/</guid>
+      <pubDate>Fri, 27 Nov 2026 03:30:00 GMT</pubDate>
+      <category>AlpineJS</category>
+      <description>When should an Alpine developer build a custom element instead? Light vs shadow DOM with Tailwind, passing attributes, properties and events, and a small copy-button element to start from.</description>
+    </item>
+    <item>
+      <title>Bedrock in Production: Composer Plugins, Env Config and Zero-Downtime Deploys</title>
+      <link>https://sagarpansuriya.in/blog/bedrock-production-deploys/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/bedrock-production-deploys/</guid>
+      <pubDate>Wed, 25 Nov 2026 03:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>A practical guide to running Roots Bedrock in production: environment config, Composer-managed and premium plugins, mu-plugins, atomic symlink releases and a GitHub Actions deploy.</description>
+    </item>
+    <item>
+      <title>Reliable Structured JSON from LLMs in Laravel</title>
+      <link>https://sagarpansuriya.in/blog/structured-outputs-llm-json-laravel/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/structured-outputs-llm-json-laravel/</guid>
+      <pubDate>Mon, 23 Nov 2026 03:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>Stop hoping the model returns valid JSON. Use schema-constrained output, Laravel&apos;s Validator, retries with error feedback, typed DTOs and Http::fake tests to make LLM responses safe to use.</description>
+    </item>
+    <item>
+      <title>A 30-Minute Accessibility Audit Any Frontend Developer Can Run</title>
+      <link>https://sagarpansuriya.in/blog/accessibility-audit-30-minutes/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/accessibility-audit-30-minutes/</guid>
+      <pubDate>Sat, 21 Nov 2026 03:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>Keyboard, focus, screen reader, zoom, contrast, forms, structure and motion: a practical 30-minute accessibility pass mapped to WCAG 2.2, plus what automated tools miss.</description>
+    </item>
+    <item>
+      <title>CSS Cascade Layers for Tailwind Users: Why Your Class Doesn&apos;t Apply</title>
+      <link>https://sagarpansuriya.in/blog/css-cascade-layers-tailwind/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/css-cascade-layers-tailwind/</guid>
+      <pubDate>Fri, 20 Nov 2026 03:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>Tailwind v4 is built on native CSS @layer. Learn how layer order beats specificity, why unlayered CSS wins, where to put vendor styles, and how !important flips the rules.</description>
+    </item>
+    <item>
+      <title>Vite Build Optimisation for Laravel: Smaller Bundles, Faster Pages</title>
+      <link>https://sagarpansuriya.in/blog/vite-build-optimization-laravel/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/vite-build-optimization-laravel/</guid>
+      <pubDate>Wed, 18 Nov 2026 03:30:00 GMT</pubDate>
+      <category>DX Tools</category>
+      <description>Multiple entry points, dynamic imports, sensible vendor chunks, preloading, CSS splitting and cache headers: a practical checklist for slimming down a Laravel app&apos;s Vite build.</description>
+    </item>
+    <item>
+      <title>Livewire Form Objects: Validation Patterns That Scale</title>
+      <link>https://sagarpansuriya.in/blog/livewire-form-objects-validation-patterns/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/livewire-form-objects-validation-patterns/</guid>
+      <pubDate>Mon, 16 Nov 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>How to use Livewire 3 form objects well: #[Validate] vs rules(), real-time validation with wire:model.blur, one form for create and edit, dependent fields, uploads and tests.</description>
+    </item>
+    <item>
+      <title>Making a NativePHP Desktop App Feel Native, Not Like a Website in a Box</title>
+      <link>https://sagarpansuriya.in/blog/nativephp-desktop-ux-feel-native/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/nativephp-desktop-ux-feel-native/</guid>
+      <pubDate>Fri, 13 Nov 2026 03:30:00 GMT</pubDate>
+      <category>NativePHP</category>
+      <description>How to make a NativePHP desktop app feel native: app menus and shortcuts, tray apps, windows, OS notifications, dark mode, offline states, startup time and removing web-isms.</description>
+    </item>
+    <item>
+      <title>MCP Servers for Laravel Developers: Giving AI Agents Real App Context</title>
+      <link>https://sagarpansuriya.in/blog/mcp-servers-for-laravel-developers/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/mcp-servers-for-laravel-developers/</guid>
+      <pubDate>Wed, 11 Nov 2026 03:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>What the Model Context Protocol is, what Laravel Boost gives coding agents, how to design a small read-only MCP server of your own, and the security rules to set first.</description>
+    </item>
+    <item>
+      <title>theme.json for Classic Theme and Sage Developers</title>
+      <link>https://sagarpansuriya.in/blog/theme-json-for-classic-theme-developers/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/theme-json-for-classic-theme-developers/</guid>
+      <pubDate>Mon, 09 Nov 2026 03:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>A practical guide to theme.json for developers coming from classic themes and Sage: presets, generated CSS variables, locking down the editor, tokens and block style variations.</description>
+    </item>
+    <item>
+      <title>Building a Keyboard-First Command Palette with Alpine.js and Blade</title>
+      <link>https://sagarpansuriya.in/blog/alpinejs-command-palette/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/alpinejs-command-palette/</guid>
+      <pubDate>Sat, 07 Nov 2026 03:30:00 GMT</pubDate>
+      <category>AlpineJS</category>
+      <description>Build an accessible Cmd+K command palette with Alpine.js and Blade: native dialog, fuzzy filtering, grouped commands, aria-activedescendant navigation and debounced server search.</description>
+    </item>
+    <item>
+      <title>The Frontend Architecture Audit: What I Look at in the First Week</title>
+      <link>https://sagarpansuriya.in/blog/frontend-architecture-audit-first-week/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/frontend-architecture-audit-first-week/</guid>
+      <pubDate>Fri, 06 Nov 2026 03:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>What a frontend architecture audit covers in its first week, from dependencies and bundles to components, state, CSS and accessibility, plus how to rank findings and present them without blame.</description>
+    </item>
+    <item>
+      <title>Fluid Type and Spacing with clamp(): The Math, the Accessibility Rules, and Tailwind v4 Tokens</title>
+      <link>https://sagarpansuriya.in/blog/fluid-type-scale-clamp-math/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/fluid-type-scale-clamp-math/</guid>
+      <pubDate>Wed, 04 Nov 2026 03:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>The linear-interpolation math behind clamp() for fluid type and spacing, why rem + vw beats pure vw for accessibility, and how to wire a fluid modular scale into Tailwind v4 tokens.</description>
+    </item>
+    <item>
+      <title>Laravel Queues in Production: Horizon, Retries and the Pitfalls Nobody Warns You About</title>
+      <link>https://sagarpansuriya.in/blog/laravel-queues-production-horizon/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-queues-production-horizon/</guid>
+      <pubDate>Mon, 02 Nov 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>A production checklist for Laravel queues: choosing a driver, configuring Horizon supervisors, getting timeouts and retry_after right, idempotent jobs, batches and failed-job alerting.</description>
+    </item>
+    <item>
+      <title>Designing AI Features Users Actually Trust: Frontend UX Patterns for LLM Interfaces</title>
+      <link>https://sagarpansuriya.in/blog/ux-patterns-trustworthy-ai-features/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/ux-patterns-trustworthy-ai-features/</guid>
+      <pubDate>Fri, 30 Oct 2026 03:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>Trust in AI features is mostly a frontend problem. Practical UX patterns for LLM interfaces in Blade and Alpine: streaming, sources, editable drafts, undo, failure states and accessibility.</description>
+    </item>
+    <item>
+      <title>Shipping NativePHP Desktop Apps: Signing, Updates and a Real Release Pipeline</title>
+      <link>https://sagarpansuriya.in/blog/shipping-nativephp-desktop-apps-releases/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/shipping-nativephp-desktop-apps-releases/</guid>
+      <pubDate>Wed, 28 Oct 2026 03:30:00 GMT</pubDate>
+      <category>NativePHP</category>
+      <description>Getting a NativePHP app onto real users&apos; machines: versioning, per-platform builds, code signing and notarization, auto-updates, a GitHub Actions matrix and a release checklist.</description>
+    </item>
+    <item>
+      <title>Pest v4 Browser Testing: Real Browser Tests for Your Laravel Frontend</title>
+      <link>https://sagarpansuriya.in/blog/pest-browser-testing-laravel-frontend/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/pest-browser-testing-laravel-frontend/</guid>
+      <pubDate>Mon, 26 Oct 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>Pest v4 brings Playwright-powered browser tests to Laravel. Here&apos;s how to set it up, test Livewire and Alpine interactions, smoke test every page, emulate devices and run it all in CI.</description>
+    </item>
+    <item>
+      <title>Onboarding Junior Frontend Developers: A 90-Day Playbook from a Tech Lead</title>
+      <link>https://sagarpansuriya.in/blog/onboarding-junior-frontend-developers-90-days/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/onboarding-junior-frontend-developers-90-days/</guid>
+      <pubDate>Sat, 24 Oct 2026 03:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>A practical 90-day onboarding plan for junior frontend developers: a first PR in week one, clear goals for each month, pairing, a fundamentals-first skills ladder, and responsible AI use.</description>
+    </item>
+    <item>
+      <title>Headless vs Hybrid vs Traditional WordPress: Choosing the Right Architecture</title>
+      <link>https://sagarpansuriya.in/blog/headless-vs-hybrid-wordpress/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/headless-vs-hybrid-wordpress/</guid>
+      <pubDate>Fri, 23 Oct 2026 03:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>Headless WordPress sounds modern, but it doubles your moving parts. Here&apos;s when a classic or Sage theme is enough, when hybrid islands fit, and when going headless actually pays off.</description>
+    </item>
+    <item>
+      <title>Alpine Stores vs Livewire State: Where Should UI State Live in a TALL App?</title>
+      <link>https://sagarpansuriya.in/blog/alpine-stores-vs-livewire-state/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/alpine-stores-vs-livewire-state/</guid>
+      <pubDate>Wed, 21 Oct 2026 03:30:00 GMT</pubDate>
+      <category>AlpineJS</category>
+      <description>Not every piece of state belongs on the server. A practical way to classify state in TALL apps and choose between Livewire properties, #[Url], Alpine.store, $persist and entangle.</description>
+    </item>
+    <item>
+      <title>Build a RAG Docs Assistant with Laravel and pgvector</title>
+      <link>https://sagarpansuriya.in/blog/laravel-rag-docs-assistant-pgvector/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-rag-docs-assistant-pgvector/</guid>
+      <pubDate>Mon, 19 Oct 2026 03:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>A practical, provider-agnostic walkthrough of retrieval-augmented generation in Laravel: chunking docs, storing embeddings in pgvector, cited answers, streaming to Livewire, and measuring quality.</description>
+    </item>
+    <item>
+      <title>Container Queries in Real Component Libraries: Components That Fit Anywhere</title>
+      <link>https://sagarpansuriya.in/blog/container-queries-component-libraries/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/container-queries-component-libraries/</guid>
+      <pubDate>Fri, 16 Oct 2026 03:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>Media queries ask how wide the screen is. Reusable components need to know how wide their slot is. A practical guide to container queries, cqi units and Tailwind v4&apos;s @container variants.</description>
+    </item>
+    <item>
+      <title>Frontend Performance Budgets That Actually Get Enforced</title>
+      <link>https://sagarpansuriya.in/blog/frontend-performance-budgets-ci/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/frontend-performance-budgets-ci/</guid>
+      <pubDate>Wed, 14 Oct 2026 03:30:00 GMT</pubDate>
+      <category>DX Tools</category>
+      <description>Most performance budgets live in a doc nobody opens. Here&apos;s how to pick metrics, set numbers from real user data, and enforce them in CI with Lighthouse CI, size-limit and Vite.</description>
+    </item>
+    <item>
+      <title>Offline-First NativePHP Apps: Local SQLite, a Sync Queue and Conflict Resolution</title>
+      <link>https://sagarpansuriya.in/blog/nativephp-offline-first-sqlite-sync/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/nativephp-offline-first-sqlite-sync/</guid>
+      <pubDate>Mon, 12 Oct 2026 03:30:00 GMT</pubDate>
+      <category>NativePHP</category>
+      <description>Build NativePHP apps that keep working without a connection: SQLite as the source of truth, a sync queue, UUIDs, a Laravel sync API and conflict strategies that don&apos;t lose data.</description>
+    </item>
+    <item>
+      <title>Cross-Document View Transitions: SPA-Smooth Navigation for Multi-Page Sites</title>
+      <link>https://sagarpansuriya.in/blog/view-transitions-multi-page-sites/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/view-transitions-multi-page-sites/</guid>
+      <pubDate>Sat, 10 Oct 2026 03:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>Cross-document View Transitions give Blade, WordPress and static sites smooth animated page changes with a few lines of CSS. Here&apos;s how to add them safely, with shared elements and fallbacks.</description>
+    </item>
+    <item>
+      <title>A Reusable Blade Component Library for WordPress with Sage and Acorn</title>
+      <link>https://sagarpansuriya.in/blog/blade-components-wordpress-sage-acorn/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/blade-components-wordpress-sage-acorn/</guid>
+      <pubDate>Fri, 09 Oct 2026 03:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>How to build a reusable Blade component library in a Roots Sage theme: anonymous vs class components, props and slots, Tailwind-friendly attribute merging, and ACF flexible content.</description>
+    </item>
+    <item>
+      <title>Prompt AI Coding Agents Like a Tech Lead Writes Tickets</title>
+      <link>https://sagarpansuriya.in/blog/prompting-ai-coding-agents-like-a-tech-lead/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/prompting-ai-coding-agents-like-a-tech-lead/</guid>
+      <pubDate>Wed, 07 Oct 2026 03:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>AI coding agents do their best work from specs, not wishes. How to brief Claude Code, Cursor or Copilot like a tech lead: context files, acceptance criteria, plans and verification loops.</description>
+    </item>
+    <item>
+      <title>Accessible Modals with Native &lt;dialog&gt; and a Tiny Alpine.js Wrapper</title>
+      <link>https://sagarpansuriya.in/blog/native-dialog-alpinejs-accessible-modals/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/native-dialog-alpinejs-accessible-modals/</guid>
+      <pubDate>Mon, 05 Oct 2026 03:30:00 GMT</pubDate>
+      <category>AlpineJS</category>
+      <description>Stop hand-rolling focus traps. The native &lt;dialog&gt; element gives you focus handling, Esc and a backdrop for free. Here&apos;s a reusable Blade + Alpine modal built on top of it.</description>
+    </item>
+    <item>
+      <title>Frontend Code Reviews That Actually Make Your Team Better</title>
+      <link>https://sagarpansuriya.in/blog/frontend-code-reviews-that-teach/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/frontend-code-reviews-that-teach/</guid>
+      <pubDate>Fri, 02 Oct 2026 03:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>What to look for first, how to label comments, what to hand over to Prettier, ESLint, Stylelint and Pint, and how to review CSS and UI changes. Plus a copy-paste PR checklist for frontend teams.</description>
+    </item>
+    <item>
+      <title>Livewire vs Inertia: A Tech Lead&apos;s Decision Framework</title>
+      <link>https://sagarpansuriya.in/blog/livewire-vs-inertia-decision-framework/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/livewire-vs-inertia-decision-framework/</guid>
+      <pubDate>Wed, 30 Sep 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>Livewire or Inertia with React or Vue? A practical framework for Laravel tech leads: team skills, interactivity, SEO, offline, hiring, testing and maintenance, with a scoring matrix and three scenarios.</description>
+    </item>
+    <item>
+      <title>Design Tokens That Survive a Rebrand with Tailwind CSS v4</title>
+      <link>https://sagarpansuriya.in/blog/tailwind-v4-design-tokens-rebrand/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/tailwind-v4-design-tokens-rebrand/</guid>
+      <pubDate>Mon, 28 Sep 2026 03:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>How to structure primitive and semantic tokens with Tailwind CSS v4&apos;s CSS-first @theme so a new brand colour, dark mode or a second brand is an afternoon of work, not a find-and-replace.</description>
+    </item>
+    <item>
+      <title>INP for Laravel Apps: Fixing Slow Interactions Before Users Notice</title>
+      <link>https://sagarpansuriya.in/blog/inp-core-web-vitals-laravel/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/inp-core-web-vitals-laravel/</guid>
+      <pubDate>Sat, 26 Sep 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>Interaction to Next Paint is the Core Web Vital most Laravel apps quietly fail. Here&apos;s how to measure INP in Blade, Livewire and Alpine apps, and the fixes that actually move the number.</description>
+    </item>
+    <item>
+      <title>AI Doesn&apos;t Always Mean Building a New App</title>
+      <link>https://sagarpansuriya.in/blog/ai-smart-workflow/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/ai-smart-workflow/</guid>
+      <pubDate>Mon, 14 Sep 2026 18:30:00 GMT</pubDate>
+      <category>Artificial Intelligence</category>
+      <description>A practical story about how applying AI to existing knowledge can create a smarter workflow without building custom software from scratch.</description>
+    </item>
+    <item>
+      <title>Navcrate Menu Manager: Bulk-Edit WordPress Menus Easily</title>
+      <link>https://sagarpansuriya.in/blog/navcrate-menu-manager/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/navcrate-menu-manager/</guid>
+      <pubDate>Tue, 01 Sep 2026 18:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>Discover Navcrate Menu Manager, a WordPress plugin that adds a bulk-action toolbar to the native menu editor, allowing you to easily delete, move, or copy multiple items at once.</description>
+    </item>
+    <item>
+      <title>Why Frontend Architecture is Crucial (Even Without Design Skills)</title>
+      <link>https://sagarpansuriya.in/blog/frontend-tech-without-design-skills/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/frontend-tech-without-design-skills/</guid>
+      <pubDate>Sat, 01 Aug 2026 18:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>Frontend isn&apos;t just about making things look pretty. Discover why structural integrity, state management, and accessibility are the true pillars of web development.</description>
+    </item>
+    <item>
+      <title>Web Architecture: Scalability with Simplicity</title>
+      <link>https://sagarpansuriya.in/blog/web-architecture-scalability-simplicity/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/web-architecture-scalability-simplicity/</guid>
+      <pubDate>Tue, 21 Jul 2026 18:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>In web architecture, the feature that truly wins hearts isn&apos;t just speed—it&apos;s scalability with simplicity. When systems grow without chaos, that&apos;s when architecture feels like art.</description>
+    </item>
+    <item>
+      <title>NativePHP vs NativeBlade: The Ultimate Showdown</title>
+      <link>https://sagarpansuriya.in/blog/nativephp-vs-nativeblade/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/nativephp-vs-nativeblade/</guid>
+      <pubDate>Sun, 12 Jul 2026 18:30:00 GMT</pubDate>
+      <category>NativePHP</category>
+      <description>A deep architecture dive into NativePHP (real PHP binary + Electron/Kotlin bridge) and NativeBlade (PHP-WASM + Tauri 2 + OTA updates). Learn which platform to choose for your next desktop or mobile app.</description>
+    </item>
+    <item>
+      <title>Meet HTTP QUERY: The Safe, Cacheable Method We&apos;ve Been Waiting For</title>
+      <link>https://sagarpansuriya.in/blog/http-query-method/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/http-query-method/</guid>
+      <pubDate>Tue, 07 Jul 2026 18:30:00 GMT</pubDate>
+      <category>DX Tools</category>
+      <description>The HTTP QUERY method (RFC 10008) is officially here. Learn how it bridges the gap between GET and POST by allowing a request body on safe and idempotent requests.</description>
+    </item>
+    <item>
+      <title>Alpine.js Plugins: Extending the Alpine Core</title>
+      <link>https://sagarpansuriya.in/blog/alpinejs-plugin-development/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/alpinejs-plugin-development/</guid>
+      <pubDate>Mon, 29 Jun 2026 18:30:00 GMT</pubDate>
+      <category>AlpineJS</category>
+      <description>Learn how to write custom Alpine.js plugins by building three practical extensions: reactive storage, keyboard shortcuts, and lightweight forms validation.</description>
+    </item>
+    <item>
+      <title>Tailwind CSS: Rethinking Separation of Concerns</title>
+      <link>https://sagarpansuriya.in/blog/tailwind-vs-traditional-css/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/tailwind-vs-traditional-css/</guid>
+      <pubDate>Tue, 23 Jun 2026 18:30:00 GMT</pubDate>
+      <category>TailwindCSS</category>
+      <description>You don&apos;t understand Tailwind? Let&apos;s explore how applying composable utility classes differs from the old days of using HTML attributes, and why separation of concerns isn&apos;t what it used to be.</description>
+    </item>
+  </channel>
+</rss>
