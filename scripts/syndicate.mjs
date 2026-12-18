@@ -85,7 +85,7 @@ function inlineToMd(html) {
     out = out.replace(/<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, (_, t) => `**${stripTags(t)}**`);
     out = out.replace(/<(?:em|i)\b[^>]*>([\s\S]*?)<\/(?:em|i)>/gi, (_, t) => `*${stripTags(t)}*`);
     out = out.replace(/<br\s*\/?>/gi, '\n');
-    return decodeEntities(out.replace(/<[^>]+>/g, '')).replace(/[ \t]+/g, ' ').trim();
+    return decodeEntities(out.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 }
 
 function extractProseMarkdown(postHtml, canonicalUrl) {
