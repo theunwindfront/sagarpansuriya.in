@@ -251,6 +251,47 @@ async function postToHashnode({ title, bodyMarkdown, canonicalUrl, tags, coverUr
     }
 }
 
+async function postToWordPressCom({ title, postHtml, canonicalUrl, category, tags, coverUrl }) {
+    const token = process.env.WPCOM_ACCESS_TOKEN;
+    if (!token) return { skipped: 'WPCOM_ACCESS_TOKEN not set' };
+    const site = process.env.WPCOM_SITE || 'sagarpansuriya.wordpress.com';
+
+    const startIdx = postHtml.indexOf('<div class="prose">');
+    const endMarker = postHtml.indexOf('<aside class="panel" aria-label="Consulting services"', startIdx);
+    const commentsMarker = postHtml.indexOf('<section class="comments"', startIdx);
+    const endIdx = endMarker !== -1 ? endMarker : (commentsMarker !== -1 ? commentsMarker : postHtml.indexOf('</article>', startIdx));
+    let html = startIdx !== -1 && endIdx !== -1 ? postHtml.slice(startIdx + '<div class="prose">'.length, endIdx) : '';
+
+    html = html
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+        .replace(/<(?:button|textarea|select)\b[^>]*>[\s\S]*?<\/(?:button|textarea|select)>/gi, '')
+        .replace(/<input\b[^>]*\/?>/gi, '')
+        .replace(/(\bsrc=)["'](\/[^"']+)["']/gi, `$1"${SITE}$2"`)
+        .replace(/(\bhref=)["'](\/[^"']+)["']/gi, `$1"${SITE}$2"`);
+
+    const footer = `<hr /><p><em>Originally published at <a href="${canonicalUrl}">sagarpansuriya.in</a>.</em></p><p>Need architecture help with Laravel, NativePHP, or WordPress? <a href="${SITE}/services/">Explore consulting services &rarr;</a></p>`;
+
+    const res = await fetch(`https://public-api.wordpress.com/rest/v1.1/sites/${site}/posts/new`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+            title,
+            content: `<p><img src="${coverUrl}" alt="${title.replace(/"/g, '&quot;')}" /></p>\n${html}\n${footer}`,
+            status: 'publish',
+            categories: category ? [category] : ['Engineering'],
+            tags: tags.slice(0, 4),
+            media_urls: [coverUrl],
+        }),
+    });
+    const data = await res.json();
+    if (!res.ok) return { skipped: `WP.com ${res.status}: ${JSON.stringify(data)}` };
+    return { url: data.URL, id: data.ID };
+}
+
 async function main() {
     const indexHtml = readFileSync(BLOG_INDEX, 'utf8');
     const posts = readPostsArray(indexHtml).filter(p => !p.scheduled && p.url);
@@ -264,7 +305,7 @@ async function main() {
         post = posts.find(p => {
             const slug = p.url.replace(/^\/blog\/|\/$/g, '');
             const rec = ledger[slug];
-            return !rec || (!rec.devto && !rec.hashnode);
+            return !rec || (!rec.devto && !rec.wpcom);
         });
     }
 
@@ -277,8 +318,8 @@ async function main() {
     const canonicalUrl = `${SITE}/blog/${slug}/`;
     const postPath = join(ROOT, 'blog', slug, 'index.html');
     const postHtml = readFileSync(postPath, 'utf8');
-    const coverExists = existsSync(join(ROOT, 'blog', slug, 'cover.png'));
-    const coverUrl = coverExists ? `${SITE}/blog/${slug}/cover.png` : `${SITE}/og-image.jpg`;
+    const coverFile = ['cover.png', 'cover.jpg', 'cover.jpeg', 'cover.webp'].find(f => existsSync(join(ROOT, 'blog', slug, f)));
+    const coverUrl = coverFile ? `${SITE}/blog/${slug}/${coverFile}` : `${SITE}/og-image.jpg`;
     const bodyMarkdown = extractProseMarkdown(postHtml, canonicalUrl);
     const tags = normalizeTags(post.category);
 
@@ -302,8 +343,13 @@ async function main() {
         console.log('Hashnode:', res);
         if (res.url) entry.hashnode = res.url;
     }
+    if (!entry.wpcom) {
+        const res = await postToWordPressCom({ title: post.title, postHtml, canonicalUrl, category: post.category, tags, coverUrl });
+        console.log('WordPress.com:', res);
+        if (res.url) entry.wpcom = res.url;
+    }
 
-    if (entry.devto || entry.hashnode) {
+    if (entry.devto || entry.hashnode || entry.wpcom) {
         ledger[slug] = entry;
         saveLedger(ledger);
     }
