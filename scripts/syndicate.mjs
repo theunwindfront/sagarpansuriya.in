@@ -104,15 +104,51 @@ function extractProseMarkdown(postHtml, canonicalUrl) {
         return `\n@@CODEBLOCK_${idx}@@\n`;
     });
 
+    // Strip interactive demo widgets / form controls that Dev.to Markdown cannot run
+    raw = raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    raw = raw.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+    raw = raw.replace(/<(?:button|input|textarea|select|label)\b[^>]*>[\s\S]*?<\/(?:button|textarea|select|label)>/gi, '');
+    raw = raw.replace(/<(?:input)\b[^>]*\/?>/gi, '');
+
+    // Convert images to absolute Markdown images
+    raw = raw.replace(/<img\b[^>]*>/gi, (imgTag) => {
+        const srcM = imgTag.match(/\bsrc=["']([^"']+)["']/i);
+        if (!srcM) return '';
+        let src = srcM[1];
+        if (src.startsWith('/')) src = `${SITE}${src}`;
+        else if (!src.startsWith('http')) src = `${canonicalUrl}${src}`;
+        const altM = imgTag.match(/\balt=["']([^"']*)["']/i);
+        const alt = altM ? decodeEntities(altM[1]) : '';
+        return `\n\n![${alt}](${src})\n\n`;
+    });
+
+    // Convert ordered and unordered lists cleanly
+    raw = raw.replace(/<ol\b[^>]*>([\s\S]*?)<\/ol>/gi, (_, inner) => {
+        let n = 0;
+        return '\n\n' + inner.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (__, li) => {
+            n += 1;
+            return `${n}. ${inlineToMd(li)}\n`;
+        }) + '\n';
+    });
+    raw = raw.replace(/<ul\b[^>]*>([\s\S]*?)<\/ul>/gi, (_, inner) => {
+        return '\n\n' + inner.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (__, li) => `- ${inlineToMd(li)}\n`) + '\n';
+    });
+
     raw = raw.replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, (_, t) => `\n\n## ${inlineToMd(t)}\n\n`);
     raw = raw.replace(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi, (_, t) => `\n\n### ${inlineToMd(t)}\n\n`);
     raw = raw.replace(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi, (_, t) => `\n\n#### ${inlineToMd(t)}\n\n`);
     raw = raw.replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (_, t) => `\n\n> ${inlineToMd(t)}\n\n`);
-    raw = raw.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, t) => `- ${inlineToMd(t)}\n`);
-    raw = raw.replace(/<\/?(?:ul|ol|div|section)\b[^>]*>/gi, '\n');
-    raw = raw.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (_, t) => `${inlineToMd(t)}\n\n`);
+    raw = raw.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (_, t) => `\n\n${inlineToMd(t)}\n\n`);
+    raw = raw.replace(/<\/?(?:div|section|figure|figcaption|table|thead|tbody|tr|th|td|span)\b[^>]*>/gi, '\n');
     raw = raw.replace(/<[^>]+>/g, '');
     raw = decodeEntities(raw);
+
+    // Strip HTML indentation from all non-code-block lines so Dev.to never renders indented text as code blocks
+    raw = raw
+        .split('\n')
+        .map(line => line.trim())
+        .join('\n');
+
     raw = raw.replace(/@@CODEBLOCK_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
     raw = raw.replace(/\n{3,}/g, '\n\n').trim();
 
@@ -167,40 +203,52 @@ async function resolveHashnodePubId(token) {
         headers: { 'Content-Type': 'application/json', Authorization: token },
         body: JSON.stringify({ query }),
     });
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) {
+        return { error: `Hashnode API returned non-JSON (${res.status}; Hashnode GraphQL API now requires Hashnode Pro)` };
+    }
     const data = await res.json();
     const pub = data?.data?.me?.publications?.edges?.[0]?.node;
-    return pub?.id || null;
+    return pub?.id ? { id: pub.id } : { error: 'No Hashnode publication found' };
 }
 
 async function postToHashnode({ title, bodyMarkdown, canonicalUrl, tags, coverUrl }) {
     const token = process.env.HASHNODE_TOKEN;
     if (!token) return { skipped: 'HASHNODE_TOKEN not set' };
-    const pubId = await resolveHashnodePubId(token);
-    if (!pubId) return { skipped: 'No Hashnode publication found (create a blog on Hashnode or set HASHNODE_PUB_ID)' };
-    const query = `
-      mutation PublishPost($input: PublishPostInput!) {
-        publishPost(input: $input) {
-          post { id url }
+    try {
+        const pubRes = await resolveHashnodePubId(token);
+        if (pubRes.error) return { skipped: pubRes.error };
+        const query = `
+          mutation PublishPost($input: PublishPostInput!) {
+            publishPost(input: $input) {
+              post { id url }
+            }
+          }`;
+        const variables = {
+            input: {
+                publicationId: pubRes.id,
+                title,
+                contentMarkdown: bodyMarkdown,
+                originalArticleURL: canonicalUrl,
+                coverImageOptions: coverUrl ? { coverImageURL: coverUrl } : undefined,
+                tags: tags.slice(0, 4).map(t => ({ slug: t, name: t })),
+            },
+        };
+        const res = await fetch('https://gql.hashnode.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: token },
+            body: JSON.stringify({ query, variables }),
+        });
+        const ct = res.headers.get('content-type') || '';
+        if (!ct.includes('application/json')) {
+            return { skipped: `Hashnode API returned non-JSON (${res.status}; Hashnode GraphQL API now requires Hashnode Pro)` };
         }
-      }`;
-    const variables = {
-        input: {
-            publicationId: pubId,
-            title,
-            contentMarkdown: bodyMarkdown,
-            originalArticleURL: canonicalUrl,
-            coverImageOptions: coverUrl ? { coverImageURL: coverUrl } : undefined,
-            tags: tags.slice(0, 4).map(t => ({ slug: t, name: t })),
-        },
-    };
-    const res = await fetch('https://gql.hashnode.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: token },
-        body: JSON.stringify({ query, variables }),
-    });
-    const data = await res.json();
-    if (data.errors) throw new Error(`Hashnode: ${JSON.stringify(data.errors)}`);
-    return { url: data.data?.publishPost?.post?.url, id: data.data?.publishPost?.post?.id };
+        const data = await res.json();
+        if (data.errors) return { skipped: `Hashnode error: ${JSON.stringify(data.errors)}` };
+        return { url: data.data?.publishPost?.post?.url, id: data.data?.publishPost?.post?.id };
+    } catch (err) {
+        return { skipped: `Hashnode skipped: ${err.message}` };
+    }
 }
 
 async function main() {
