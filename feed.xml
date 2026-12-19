@@ -5,8 +5,16 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Image Performance in 2026: AVIF, srcset, sizes and fetchpriority Done Right</title>
+      <link>https://sagarpansuriya.in/blog/image-performance-avif-srcset-fetchpriority/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/image-performance-avif-srcset-fetchpriority/</guid>
+      <pubDate>Sat, 19 Dec 2026 03:30:00 GMT</pubDate>
+      <category>DX Tools</category>
+      <description>A practical checklist for fast images: AVIF and WebP with picture, srcset and sizes that match your CSS, width and height against CLS, and never lazy-loading your LCP image.</description>
+    </item>
     <item>
       <title>Local LLMs for Laravel Development with Ollama: Private, Offline and Free to Iterate</title>
       <link>https://sagarpansuriya.in/blog/local-llms-ollama-laravel-development/</link>
@@ -398,14 +406,6 @@
       <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
       <category>NativePHP</category>
       <description>A deep architecture dive into NativePHP (real PHP binary + Electron/Kotlin bridge) and NativeBlade (PHP-WASM + Tauri 2 + OTA updates). Learn which platform to choose for your next desktop or mobile app.</description>
-    </item>
-    <item>
-      <title>Meet HTTP QUERY: The Safe, Cacheable Method We&apos;ve Been Waiting For</title>
-      <link>https://sagarpansuriya.in/blog/http-query-method/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/http-query-method/</guid>
-      <pubDate>Wed, 08 Jul 2026 00:00:00 GMT</pubDate>
-      <category>DX Tools</category>
-      <description>The HTTP QUERY method (RFC 10008) is officially here. Learn how it bridges the gap between GET and POST by allowing a request body on safe and idempotent requests.</description>
     </item>
   </channel>
 </rss>
