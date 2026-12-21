@@ -5,8 +5,16 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Testing Alpine.js Components: Unit, DOM and Browser Tests for TALL Apps</title>
+      <link>https://sagarpansuriya.in/blog/testing-alpinejs-components/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/testing-alpinejs-components/</guid>
+      <pubDate>Mon, 21 Dec 2026 03:30:00 GMT</pubDate>
+      <category>AlpineJS</category>
+      <description>How to test Alpine.js properly: extract logic into Alpine.data modules, unit test them with Vitest, check wiring with happy-dom, and keep a thin layer of Pest or Playwright browser tests.</description>
+    </item>
     <item>
       <title>Image Performance in 2026: AVIF, srcset, sizes and fetchpriority Done Right</title>
       <link>https://sagarpansuriya.in/blog/image-performance-avif-srcset-fetchpriority/</link>
@@ -398,14 +406,6 @@
       <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
       <category>Design Strategy</category>
       <description>In web architecture, the feature that truly wins hearts isn&apos;t just speed—it&apos;s scalability with simplicity. When systems grow without chaos, that&apos;s when architecture feels like art.</description>
-    </item>
-    <item>
-      <title>NativePHP vs NativeBlade: The Ultimate Showdown</title>
-      <link>https://sagarpansuriya.in/blog/nativephp-vs-nativeblade/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/nativephp-vs-nativeblade/</guid>
-      <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
-      <category>NativePHP</category>
-      <description>A deep architecture dive into NativePHP (real PHP binary + Electron/Kotlin bridge) and NativeBlade (PHP-WASM + Tauri 2 + OTA updates). Learn which platform to choose for your next desktop or mobile app.</description>
     </item>
   </channel>
 </rss>
