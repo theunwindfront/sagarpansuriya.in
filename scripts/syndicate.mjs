@@ -262,13 +262,26 @@ async function postToWordPressCom({ title, postHtml, canonicalUrl, category, tag
     const endIdx = endMarker !== -1 ? endMarker : (commentsMarker !== -1 ? commentsMarker : postHtml.indexOf('</article>', startIdx));
     let html = startIdx !== -1 && endIdx !== -1 ? postHtml.slice(startIdx + '<div class="prose">'.length, endIdx) : '';
 
+    const preBlocks = [];
+    html = html.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, (match) => {
+        const idx = preBlocks.length;
+        preBlocks.push(match);
+        return `@@PREBLOCK_${idx}@@`;
+    });
+
     html = html
         .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
         .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
         .replace(/<(?:button|textarea|select)\b[^>]*>[\s\S]*?<\/(?:button|textarea|select)>/gi, '')
         .replace(/<input\b[^>]*\/?>/gi, '')
-        .replace(/(\bsrc=)["'](\/[^"']+)["']/gi, `$1"${SITE}$2"`)
-        .replace(/(\bhref=)["'](\/[^"']+)["']/gi, `$1"${SITE}$2"`);
+        .replace(/(\b(?:src|href)=["'])([^"']+)(["'])/gi, (full, pre, val, post) => {
+            if (/^(?:https?:|data:|mailto:|tel:|#)/i.test(val)) return full;
+            const abs = val.startsWith('/') ? `${SITE}${val}` : `${canonicalUrl}${val}`;
+            return `${pre}${abs}${post}`;
+        })
+        .replace(/\s+/g, ' ')
+        .replace(/@@PREBLOCK_(\d+)@@/g, (_, i) => preBlocks[Number(i)])
+        .trim();
 
     const footer = `<hr /><p><em>Originally published at <a href="${canonicalUrl}">sagarpansuriya.in</a>.</em></p><p>Need architecture help with Laravel, NativePHP, or WordPress? <a href="${SITE}/services/">Explore consulting services &rarr;</a></p>`;
 
@@ -280,11 +293,11 @@ async function postToWordPressCom({ title, postHtml, canonicalUrl, category, tag
         },
         body: JSON.stringify({
             title,
-            content: `<p><img src="${coverUrl}" alt="${title.replace(/"/g, '&quot;')}" /></p>\n${html}\n${footer}`,
+            content: `${html}\n${footer}`,
             status: 'publish',
             categories: category ? [category] : ['Engineering'],
             tags: tags.slice(0, 4),
-            media_urls: [coverUrl],
+            featured_image: coverUrl,
         }),
     });
     const data = await res.json();
