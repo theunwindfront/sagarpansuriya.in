@@ -5,8 +5,16 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ACF Blocks with Sage and Blade: Custom Gutenberg Blocks Without React</title>
+      <link>https://sagarpansuriya.in/blog/acf-blocks-sage-blade/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/acf-blocks-sage-blade/</guid>
+      <pubDate>Wed, 23 Dec 2026 03:30:00 GMT</pubDate>
+      <category>WordPress</category>
+      <description>Build custom Gutenberg blocks with block.json, ACF and Blade in Sage: one render callback, thin views over Blade components, InnerBlocks, good editor previews, and when to go native.</description>
+    </item>
     <item>
       <title>Testing Alpine.js Components: Unit, DOM and Browser Tests for TALL Apps</title>
       <link>https://sagarpansuriya.in/blog/testing-alpinejs-components/</link>
@@ -398,14 +406,6 @@
       <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
       <category>Design Strategy</category>
       <description>Frontend isn&apos;t just about making things look pretty. Discover why structural integrity, state management, and accessibility are the true pillars of web development.</description>
-    </item>
-    <item>
-      <title>Web Architecture: Scalability with Simplicity</title>
-      <link>https://sagarpansuriya.in/blog/web-architecture-scalability-simplicity/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/web-architecture-scalability-simplicity/</guid>
-      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
-      <category>Design Strategy</category>
-      <description>In web architecture, the feature that truly wins hearts isn&apos;t just speed—it&apos;s scalability with simplicity. When systems grow without chaos, that&apos;s when architecture feels like art.</description>
     </item>
   </channel>
 </rss>
