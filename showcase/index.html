@@ -18,12 +18,12 @@
     <link rel="llms" href="/llms.txt">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Engineered Reliability | Sagar Pansuriya Showcase</title>
+    <title>Projects, AI Tools &amp; Architecture Showcase | Sagar Pansuriya</title>
 
     <!-- Primary Meta Tags -->
-    <meta name="title" content="Engineered Reliability | Sagar Pansuriya Showcase">
+    <meta name="title" content="Projects, AI Tools &amp; Architecture Showcase | Sagar Pansuriya">
     <meta name="description"
-        content="Explore a curated showcase of high-performance mobile apps, NativePHP plugins, Generative AI & AI-powered web applications, and production-scale web architectures.">
+        content="Production Laravel, Statamic, WordPress &amp; NativePHP builds, interactive AI &amp; ROI diagnostic tools, developer utilities, and experiments by Sagar Pansuriya.">
     <meta name="keywords"
         content="Sagar Pansuriya, Portfolio, Showcase, Mobile Apps, NativePHP, Generative AI, AI-powered Web Applications, AI Tools, Local LLMs, Ollama, Gemini Vision, Web Development, Laravel, React">
     <meta name="author" content="Sagar Pansuriya">
@@ -32,9 +32,9 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sagarpansuriya.in/showcase/">
-    <meta property="og:title" content="Engineered Reliability | Sagar Pansuriya Showcase">
+    <meta property="og:title" content="Projects, AI Tools &amp; Architecture Showcase | Sagar Pansuriya">
     <meta property="og:description"
-        content="Explore a curated showcase of high-performance mobile apps, NativePHP plugins, and production-scale web architectures built for maximum reliability.">
+        content="Production Laravel, Statamic, WordPress &amp; NativePHP builds, interactive AI &amp; ROI diagnostic tools, and developer utilities.">
     <meta property="og:image" content="https://sagarpansuriya.in/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -42,9 +42,9 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://sagarpansuriya.in/showcase/">
-    <meta name="twitter:title" content="Engineered Reliability | Sagar Pansuriya Showcase">
+    <meta name="twitter:title" content="Projects, AI Tools &amp; Architecture Showcase | Sagar Pansuriya">
     <meta name="twitter:description"
-        content="Explore a curated showcase of high-performance mobile apps, NativePHP plugins, and production-scale web architectures built for maximum reliability.">
+        content="Production Laravel, Statamic, WordPress &amp; NativePHP builds, interactive AI &amp; ROI diagnostic tools, and developer utilities.">
     <meta name="twitter:image" content="https://sagarpansuriya.in/og-image.jpg">
     <meta name="twitter:creator" content="@frontendbysagar">
 
@@ -305,37 +305,67 @@
             border-color: currentColor;
         }
 
-        /* ---- Project cards ---- */
+        /* ---- Project cards (2-column grid with thumbnails) ---- */
         .work {
             list-style: none;
             margin: 0;
             padding: 0;
-            border-top: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 48rem) {
+            .work {
+                grid-template-columns: 1fr;
+            }
         }
 
         .work>li {
-            border-bottom: 1px solid var(--line);
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            transition: border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .work>li:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
         }
 
         .card {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
             text-decoration: none;
             color: inherit;
-            padding: 1.9rem 0.5rem;
-            transition: background 0.18s ease, padding-inline 0.18s ease;
+            padding: 1.25rem;
         }
 
-        .card:hover {
-            background: var(--panel);
-            padding-inline: 1rem;
+        .card-thumb {
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            margin-bottom: 1rem;
+            background: #0e0e0f;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .card-head {
             display: flex;
             flex-wrap: wrap;
             align-items: baseline;
-            gap: 0.6rem 1rem;
-            margin-bottom: 1.1rem;
+            gap: 0.45rem 0.75rem;
+            margin-bottom: 0.9rem;
         }
 
         .card-num {
@@ -347,7 +377,7 @@
         .card-title {
             font-family: var(--serif);
             font-weight: 500;
-            font-size: clamp(1.35rem, 1.1rem + 1vw, 1.7rem);
+            font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem);
             line-height: 1.15;
             letter-spacing: -0.01em;
             margin: 0;
@@ -360,28 +390,21 @@
 
         .card-tag {
             font-family: var(--mono);
-            font-size: 0.66rem;
+            font-size: 0.64rem;
             text-transform: uppercase;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             color: var(--muted);
             border: 1px solid var(--line);
             border-radius: 999px;
-            padding: 0.25rem 0.7rem;
+            padding: 0.22rem 0.6rem;
             white-space: nowrap;
         }
 
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem 1.75rem;
-            margin-bottom: 1.1rem;
-        }
-
-        @media (max-width: 40rem) {
-            .card-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
+            grid-template-columns: 1fr;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
         }
 
         .card-grid dt {
@@ -390,14 +413,14 @@
             text-transform: uppercase;
             letter-spacing: 0.14em;
             color: var(--accent);
-            margin: 0 0 0.35rem;
+            margin: 0 0 0.2rem;
         }
 
         .card-grid dd {
             margin: 0;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             color: var(--muted);
-            line-height: 1.55;
+            line-height: 1.5;
         }
 
         .card-grid dd.impact {
@@ -406,6 +429,8 @@
         }
 
         .card-cta {
+            margin-top: auto;
+            padding-top: 0.4rem;
             font-family: var(--mono);
             font-size: 0.72rem;
             text-transform: uppercase;
@@ -750,14 +775,12 @@
         <main>
             <!-- Hero -->
             <section class="hero reveal" aria-labelledby="hero-title">
-                <p class="eyebrow"><span>&sect; Work</span> Selected Work</p>
-                <h1 id="hero-title">Engineered <span class="accent">reliability.</span></h1>
+                <p class="eyebrow"><span>&sect; Work</span> Projects, Tools &amp; Experiments</p>
+                <h1 id="hero-title">Products, tools &amp; <span class="accent">systems built to ship.</span></h1>
                 <p class="lede">
-                    A curated showcase of <strong>high-performance mobile apps</strong>,
-                    <a href="https://nativephp.com" target="_blank" rel="noopener">NativePHP</a> plugins,
-                    <strong>Generative AI &amp; AI-powered web applications</strong>, AI tools, and production-scale
-                    web architectures. Deep dives into the architectural challenges — and the real results — behind
-                    each build.
+                    A curated index of <strong>client &amp; product builds</strong> across Laravel, Statamic, WordPress,
+                    and <a href="https://nativephp.com" target="_blank" rel="noopener">NativePHP</a> — alongside
+                    <strong>interactive AI &amp; ROI tools</strong>, developer utilities, and weekend experiments.
                 </p>
 
                 <div class="cat-tabs" role="tablist" aria-label="Showcase categories">
@@ -778,6 +801,7 @@
                     <!-- Parevda Group -->
                     <li>
                         <a class="card" href="https://parevdagroup.org/" target="_blank" rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/parevdagroup.svg" alt="Parevda Group Laravel Statamic NGO website preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">00</span>
                                 <h3 class="card-title">Parevda Group</h3>
@@ -803,6 +827,7 @@
                     <!-- Virat Gold Palaces -->
                     <li>
                         <a class="card" href="https://viratgoldpalaces.com/" target="_blank" rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/viratgoldpalaces.svg" alt="Virat Gold Palaces WordPress WooCommerce e-commerce store preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">00</span>
                                 <h3 class="card-title">Virat Gold Palaces</h3>
@@ -828,6 +853,7 @@
                     <!-- Indus-5M Industry Chatbot -->
                     <li>
                         <a class="card" href="/showcase/industry-chatbot/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/industry-chatbot.svg" alt="Indus-5M Industry Chatbot preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">01</span>
                                 <h3 class="card-title">Indus-5M Industry Chatbot</h3>
@@ -853,6 +879,7 @@
                     <!-- Aushadhi -->
                     <li>
                         <a class="card" href="/showcase/aushadhi/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/aushadhi.svg" alt="Aushadhi offline AI PWA preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">02</span>
                                 <h3 class="card-title">Aushadhi (ઔષધિ)</h3>
@@ -908,6 +935,7 @@
                     <li>
                         <a class="card" href="https://nativephp.com/plugins/theunwindfront/nativephp-audio"
                             target="_blank" rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/nativephp-audio.svg" alt="NativePHP Audio plugin preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">05</span>
                                 <h3 class="card-title">NativePHP Audio</h3>
@@ -936,6 +964,7 @@
                     <!-- NativePHP Lab -->
                     <li>
                         <a class="card" href="/nativephp-lab/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/nativephp-lab.svg" alt="NativePHP Lab playground preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">06</span>
                                 <h3 class="card-title">NativePHP Lab</h3>
@@ -972,6 +1001,7 @@
                     <!-- AI Use-Case Finder -->
                     <li>
                         <a class="card" href="/tools/ai-use-case-finder/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/ai-use-case-finder.svg" alt="AI Use-Case Finder tool preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">01</span>
                                 <h3 class="card-title">AI Use-Case Finder</h3>
@@ -998,6 +1028,7 @@
                     <!-- AI Readiness Assessment -->
                     <li>
                         <a class="card" href="/tools/ai-readiness-assessment/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/ai-readiness-assessment.svg" alt="AI Readiness Assessment scorecard preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">02</span>
                                 <h3 class="card-title">AI Readiness Assessment</h3>
@@ -1024,6 +1055,7 @@
                     <!-- AI Savings Calculator -->
                     <li>
                         <a class="card" href="/tools/ai-savings-calculator/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/ai-savings-calculator.svg" alt="AI Savings Calculator preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">03</span>
                                 <h3 class="card-title">AI Savings Calculator</h3>
@@ -1050,6 +1082,7 @@
                     <!-- Build vs. Buy Calculator -->
                     <li>
                         <a class="card" href="/tools/build-vs-buy-calculator/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/build-vs-buy-calculator.svg" alt="Build vs. Buy TCO Calculator preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">04</span>
                                 <h3 class="card-title">Build vs. Buy &amp; SaaS Sprawl</h3>
@@ -1084,6 +1117,7 @@
                     <li>
                         <a class="card" href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
                             rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/safepaste.svg" alt="SafePaste privacy scrubber preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">03</span>
                                 <h3 class="card-title">SafePaste</h3>
@@ -1112,6 +1146,7 @@
                     <!-- Tailwind CSS Contrast Checker Plugin -->
                     <li>
                         <a class="card" href="/showcase/tailwindcss-contrast-checker/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/contrast-checker.svg" alt="Tailwind CSS Contrast Checker preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">07</span>
                                 <h3 class="card-title">Contrast Checker</h3>
@@ -1141,6 +1176,7 @@
                     <li>
                         <a class="card" href="https://github.com/theunwindfront/laravel-blade-variants" target="_blank"
                             rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/blade-variants.svg" alt="Laravel Blade Variants plugin preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">08</span>
                                 <h3 class="card-title">Blade Variants</h3>
@@ -1167,6 +1203,7 @@
                     <li>
                         <a class="card" href="https://github.com/theunwindfront/tailwindcss-fluid-scale" target="_blank"
                             rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/fluid-scale.svg" alt="Tailwind CSS Fluid Scale plugin preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">09</span>
                                 <h3 class="card-title">Fluid Scale</h3>
@@ -1259,6 +1296,7 @@
                     <!-- Unwind 2048 -->
                     <li>
                         <a class="card" href="/showcase/2048/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/unwind-2048.svg" alt="Unwind 2048 game preview" width="800" height="450" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">12</span>
                                 <h3 class="card-title">Unwind 2048</h3>
