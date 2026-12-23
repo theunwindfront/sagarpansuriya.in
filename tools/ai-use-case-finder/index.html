@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'data-key', 'GTM-5ZMSCJFM');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>AI Use-Case Finder — Sagar Pansuriya</title>
+    <meta name="description" content="Describe your business and one slow workflow. Get 3 ranked AI and automation ideas with impact, effort, a workflow diagram, and your first step.">
+    <link rel="canonical" href="https://sagarpansuriya.in/tools/ai-use-case-finder/">
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        {
+            const pref = localStorage.getItem("color-scheme");
+            if (pref === "light" || pref === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = pref;
+                document.documentElement.dataset.theme = pref;
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/tools/tools.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <div class="nav-drop is-active">
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
+                        <div class="nav-drop-sep"></div>
+                        <a href="/tools/ai-use-case-finder/" aria-current="page"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
+                        <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
+                        <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
+                        <a href="/tools/build-vs-buy-calculator/"><strong>Build vs. Buy Calculator</strong><span>Compare SaaS sprawl vs. custom build</span></a>
+                    </div>
+                </div>
+                <a href="/services/">Services</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="eyebrow"><span class="dot"></span> AI Use-Case Finder</div>
+                <h1>Find out where AI <span class="accent">actually fits your product.</span></h1>
+                <p class="lede">
+                    Describe your business and one slow workflow. Get 3 ranked AI &amp; automation opportunities with impact,
+                    effort, a visual workflow diagram, and the exact first step to ship.
+                </p>
+            </section>
+
+            <section class="section">
+                <div class="tool-shell">
+                    <div class="panel-box">
+                        <div class="field">
+                            <label for="uc-industry">Product / Business Type</label>
+                            <select id="uc-industry">
+                                <option value="saas">B2B SaaS / Web Application</option>
+                                <option value="ecommerce">E-Commerce / WordPress / Content Site</option>
+                                <option value="agency">Agency / Service &amp; Operations Team</option>
+                                <option value="fintech">Finance / Healthcare / Document-Heavy Ops</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="uc-stack">Primary Tech Stack</label>
+                            <select id="uc-stack">
+                                <option value="Laravel / PHP + Blade / Livewire">Laravel / PHP + Blade / Livewire</option>
+                                <option value="WordPress / WooCommerce / Sage">WordPress / WooCommerce / Sage</option>
+                                <option value="React / Next.js / Node.js">React / Next.js / Node.js</option>
+                                <option value="No-code / Spreadsheets / Mixed SaaS">No-code / Spreadsheets / Mixed SaaS</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label"><span>Quick Workflow Presets</span></div>
+                            <div class="chips" id="presetChips">
+                                <button type="button" class="chip active" data-text="Customer support tickets and onboarding emails pile up and take hours to triage and reply manually.">Support Triage</button>
+                                <button type="button" class="chip" data-text="Leads submit forms and wait hours for qualification, proposal drafting, and CRM updates.">Lead Qualification</button>
+                                <button type="button" class="chip" data-text="Invoices, PDFs, and client spreadsheets are manually copied into our dashboard every week.">Document &amp; CSV Sync</button>
+                                <button type="button" class="chip" data-text="Our team spends days writing product docs, changelogs, and SEO blog updates from engineering notes.">Content &amp; Docs</button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="uc-workflow">Describe one slow or repetitive workflow</label>
+                            <textarea id="uc-workflow">Customer support tickets and onboarding emails pile up and take hours to triage and reply manually.</textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="uc-hours"><span>Hours spent per week on this workflow</span><span class="field-val" id="uc-hours-val">12 hrs/wk</span></label>
+                            <input id="uc-hours" type="range" min="2" max="60" value="12">
+                        </div>
+
+                        <button type="button" class="btn primary" id="uc-generate" style="width:100%;">Generate Ranked Use Cases →</button>
+                    </div>
+
+                    <div id="uc-results" style="display:flex;flex-direction:column;gap:1rem;"></div>
+                </div>
+
+                <div class="lead-cta">
+                    <h3>Want me to architect &amp; ship your #1 ranked workflow?</h3>
+                    <p>Send your generated use-case plan directly to my inbox. I'll reply with a concrete 2-week PoC scope and architecture recommendation.</p>
+                    <form id="ucLeadForm">
+                        <div class="lead-form-grid">
+                            <div class="field">
+                                <label for="ucl-name">Your Name</label>
+                                <input id="ucl-name" name="name" type="text" required placeholder="Jane Doe">
+                            </div>
+                            <div class="field">
+                                <label for="ucl-email">Work Email</label>
+                                <input id="ucl-email" name="email" type="email" required placeholder="jane@company.com">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="ucl-notes">Timeline or product notes (optional)</label>
+                            <input id="ucl-notes" name="notes" type="text" placeholder="E.g. Looking to launch an MVP in 4 weeks...">
+                        </div>
+                        <button type="submit" class="btn primary">Send Plan &amp; Request Scope</button>
+                        <p class="form-msg" id="ucLeadMsg" hidden></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <span>© 2026 Sagar Pansuriya · Interactive Tools</span>
+            <div style="display:flex;gap:1.1rem;">
+                <a href="/tools/">All Tools</a>
+                <a href="/services/">Services</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/tools/tools-ui.js"></script>
+    <script>
+        (function () {
+            const industryEl = document.getElementById('uc-industry');
+            const stackEl = document.getElementById('uc-stack');
+            const workflowEl = document.getElementById('uc-workflow');
+            const hoursEl = document.getElementById('uc-hours');
+            const hoursVal = document.getElementById('uc-hours-val');
+            const resultsEl = document.getElementById('uc-results');
+            let lastSummary = '';
+
+            document.querySelectorAll('#presetChips .chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#presetChips .chip').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    workflowEl.value = btn.dataset.text;
+                    render();
+                });
+            });
+
+            hoursEl.addEventListener('input', () => {
+                hoursVal.textContent = hoursEl.value + ' hrs/wk';
+                render();
+            });
+
+            function detectDomain(text, industry) {
+                const t = text.toLowerCase();
+                if (/support|ticket|email|help|reply|customer/.test(t)) return 'support';
+                if (/lead|sales|crm|proposal|quote|onboard/.test(t)) return 'sales';
+                if (/pdf|invoice|spreadsheet|csv|data|copy|report/.test(t)) return 'docs';
+                if (/blog|content|seo|changelog|doc|write/.test(t)) return 'content';
+                return industry === 'ecommerce' ? 'support' : 'sales';
+            }
+
+            const PLAYBOOKS = {
+                support: [
+                    {
+                        rank: '#1 Highest ROI',
+                        title: 'RAG-Powered Triage & Draft Reply Assistant',
+                        impact: 'High Impact',
+                        effort: 'Low Effort (1–2 wks)',
+                        savePct: 0.65,
+                        desc: 'Classify incoming tickets by intent/urgency, pull exact answers from your product docs, and draft a ready-to-send reply for 1-click human approval.',
+                        flow: ['Trigger: New Ticket / Email', 'AI Step: Vector Search + Draft', 'Guardrail: Confidence Check', 'Output: 1-Click Agent Send'],
+                        firstStep: 'Export your top 50 resolved tickets + FAQ docs into a clean markdown folder and test accuracy on 20 real queries before wiring UI.'
+                    },
+                    {
+                        rank: '#2 Quick Win',
+                        title: 'Self-Serve Onboarding Copilot',
+                        impact: 'Medium Impact',
+                        effort: 'Low Effort (1 wk)',
+                        savePct: 0.4,
+                        desc: 'Embed an interactive setup checklist + Q&A widget inside your app so new users resolve configuration questions without opening tickets.',
+                        flow: ['User Action: Stuck on Step', 'AI Step: Context-Aware Hint', 'Fallback: Escalate w/ Logs', 'Output: Ticket Deflected'],
+                        firstStep: 'Identify the top 3 onboarding steps generating 60% of support emails and attach contextual help.'
+                    },
+                    {
+                        rank: '#3 Strategic',
+                        title: 'Weekly Churn & Bug Signal Digest',
+                        impact: 'Medium Impact',
+                        effort: 'Medium Effort (2–3 wks)',
+                        savePct: 0.25,
+                        desc: 'Cluster weekly support conversations automatically into product bug reports, feature requests, and churn risks.',
+                        flow: ['Batch: Weekly Tickets', 'AI Step: Topic Clustering', 'Scoring: Sentiment + MRR', 'Output: Slack / Linear Digest'],
+                        firstStep: 'Run a scheduled weekly job summarizing tagged conversations into a 5-bullet product brief.'
+                    }
+                ],
+                sales: [
+                    {
+                        rank: '#1 Highest ROI',
+                        title: 'Instant Lead Enricher & Qualification Router',
+                        impact: 'High Impact',
+                        effort: 'Low Effort (1 wk)',
+                        savePct: 0.7,
+                        desc: 'Enrich inbound form submissions, score fit against your ideal customer profile, and draft a personalized 2-minute response.',
+                        flow: ['Trigger: Form / Inquiry', 'AI Step: Domain + Fit Score', 'Draft: Tailored First Reply', 'Output: CRM + Instant Alert'],
+                        firstStep: 'Define 4 clear qualification rules (budget, timeline, stack, pain) and auto-tag incoming leads.'
+                    },
+                    {
+                        rank: '#2 Quick Win',
+                        title: 'Interactive Scope & Proposal Generator',
+                        impact: 'High Impact',
+                        effort: 'Medium Effort (2 wks)',
+                        savePct: 0.55,
+                        desc: 'Convert discovery call notes into a structured architecture brief, milestone table, and draft SOW in minutes.',
+                        flow: ['Input: Call Transcript', 'AI Step: Extract Scope & Risks', 'Template: Milestone Table', 'Output: Review-Ready Proposal'],
+                        firstStep: 'Standardize your last 3 winning proposals into a single JSON/Markdown template.'
+                    },
+                    {
+                        rank: '#3 Strategic',
+                        title: 'Speed-to-Lead Diagnostic Micro-Tool',
+                        impact: 'Medium Impact',
+                        effort: 'Low Effort (1 wk)',
+                        savePct: 0.35,
+                        desc: 'Add an interactive self-assessment on your site that qualifies buyers before they even book a call.',
+                        flow: ['Visitor: Completes Quiz', 'Engine: Custom Scorecard', 'Capture: Work Email + Plan', 'Output: Warm Sales Call'],
+                        firstStep: 'Ship a 5-question interactive calculator tied directly to your primary service.'
+                    }
+                ],
+                docs: [
+                    {
+                        rank: '#1 Highest ROI',
+                        title: 'Structured JSON Extractor for PDFs & Invoices',
+                        impact: 'High Impact',
+                        effort: 'Low Effort (1–2 wks)',
+                        savePct: 0.75,
+                        desc: 'Parse uploaded PDFs, receipts, and spreadsheets into validated JSON rows with confidence flags for human review.',
+                        flow: ['Upload: PDF / CSV / Email', 'AI Step: Schema Extraction', 'Validate: Math & Field Rules', 'Output: Clean DB / ERP Sync'],
+                        firstStep: 'Collect 15 sample documents and lock down a strict JSON schema with validation checks.'
+                    },
+                    {
+                        rank: '#2 Quick Win',
+                        title: 'Automated Weekly Ops & Executive Brief',
+                        impact: 'Medium Impact',
+                        effort: 'Low Effort (1 wk)',
+                        savePct: 0.5,
+                        desc: 'Pull key metrics from your database and spreadsheets every Friday and generate a formatted status report.',
+                        flow: ['Cron: Friday 4 PM', 'Query: DB + Sheet Metrics', 'AI Step: Anomaly Summary', 'Output: Email / Slack Brief'],
+                        firstStep: 'List the exact 6 KPIs leadership checks weekly and automate the SQL/API query first.'
+                    },
+                    {
+                        rank: '#3 Strategic',
+                        title: 'Natural-Language Internal Data Query Portal',
+                        impact: 'Medium Impact',
+                        effort: 'Medium Effort (3 wks)',
+                        savePct: 0.4,
+                        desc: 'Let non-technical ops staff ask read-only questions against approved views instead of requesting manual CSV exports.',
+                        flow: ['Prompt: Ops Question', 'Guardrail: Read-Only SQL View', 'Execute: Safe Query', 'Output: Table + CSV Export'],
+                        firstStep: 'Create 3 read-only database views covering orders, customers, and payouts.'
+                    }
+                ],
+                content: [
+                    {
+                        rank: '#1 Highest ROI',
+                        title: 'Release-to-Content Pipeline (Docs, Changelog & Social)',
+                        impact: 'High Impact',
+                        effort: 'Low Effort (1 wk)',
+                        savePct: 0.65,
+                        desc: 'Turn merged PRs and engineering notes into user-facing changelogs, help-center updates, and social posts in one pass.',
+                        flow: ['Trigger: PRs / Release Notes', 'AI Step: Brand Voice Draft', 'Check: Link & Code Verify', 'Output: CMS Draft Ready'],
+                        firstStep: 'Feed 3 past release posts as style examples so drafts match your exact tone.'
+                    },
+                    {
+                        rank: '#2 Quick Win',
+                        title: 'SEO & Internal-Link Content Auditor',
+                        impact: 'Medium Impact',
+                        effort: 'Low Effort (1 wk)',
+                        savePct: 0.45,
+                        desc: 'Scan existing articles to suggest missing internal links, schema markup, and refresh opportunities.',
+                        flow: ['Input: Sitemap / Posts', 'Analysis: Topic & Gap Map', 'Suggest: Links + Meta', 'Output: Actionable Queue'],
+                        firstStep: 'Index your sitemap titles and categories to surface quick internal-link wins.'
+                    },
+                    {
+                        rank: '#3 Strategic',
+                        title: 'Multi-Channel Syndication & Repurposing Engine',
+                        impact: 'Medium Impact',
+                        effort: 'Medium Effort (2 wks)',
+                        savePct: 0.4,
+                        desc: 'Automatically format canonical blog posts into platform-native markdown/HTML for Dev.to, Medium, and WordPress.',
+                        flow: ['Publish: Canonical Post', 'Transform: Platform Rules', 'Canonical: SEO Backlink', 'Output: Scheduled Cross-Post'],
+                        firstStep: 'Standardize canonical URLs and frontmatter across your publishing pipeline.'
+                    }
+                ]
+            };
+
+            function render() {
+                const hrs = Number(hoursEl.value);
+                const domain = detectDomain(workflowEl.value, industryEl.value);
+                const ideas = PLAYBOOKS[domain];
+                const stack = stackEl.value;
+
+                resultsEl.innerHTML = ideas.map((item, idx) => {
+                    const saved = Math.round(hrs * item.savePct);
+                    return `
+                        <div class="card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                                <span class="card-kicker">${item.rank}</span>
+                                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                                    <span class="badge high">${item.impact}</span>
+                                    <span class="badge">${item.effort}</span>
+                                    <span class="badge accent">~${saved} hrs/wk saved</span>
+                                </div>
+                            </div>
+                            <h3>${item.title}</h3>
+                            <p>${item.desc}</p>
+                            <div class="flow-box">
+                                ${item.flow.map((step, i) => {
+                                    const [k, v] = step.split(': ');
+                                    return `<div class="flow-step"><strong>0${i + 1} · ${k}</strong>${v || step}</div>`;
+                                }).join('')}
+                            </div>
+                            <p style="font-size:0.86rem;margin-top:0.35rem;"><strong style="color:var(--ink);">Recommended Stack:</strong> ${stack} + LLM API + Queue Worker</p>
+                            <p style="font-size:0.86rem;"><strong style="color:var(--ink);">First 7-Day Step:</strong> ${item.firstStep}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                lastSummary = `Tool: AI Use-Case Finder | Industry: ${industryEl.value} | Stack: ${stack} | Weekly Hours: ${hrs} | Workflow: "${workflowEl.value.trim()}" | Top Pick: ${ideas[0].title}`;
+            }
+
+            document.getElementById('uc-generate').addEventListener('click', render);
+            industryEl.addEventListener('change', render);
+            stackEl.addEventListener('change', render);
+            render();
+
+            window.bindToolLeadForm('ucLeadForm', 'ucLeadMsg', () => lastSummary);
+        })();
+    </script>
+</body>
+
+</html>

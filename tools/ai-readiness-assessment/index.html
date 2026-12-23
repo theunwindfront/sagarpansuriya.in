@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'data-key', 'GTM-5ZMSCJFM');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>AI Readiness Assessment (6-Pillar Scorecard) — Sagar Pansuriya</title>
+    <meta name="description" content="12-question interactive AI Readiness Assessment across Strategy, Data, Tech Stack, Process, People, and Governance. Get your 0-100 score and 90-day roadmap.">
+    <link rel="canonical" href="https://sagarpansuriya.in/tools/ai-readiness-assessment/">
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        {
+            const pref = localStorage.getItem("color-scheme");
+            if (pref === "light" || pref === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = pref;
+                document.documentElement.dataset.theme = pref;
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/tools/tools.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <div class="nav-drop is-active">
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
+                        <div class="nav-drop-sep"></div>
+                        <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
+                        <a href="/tools/ai-readiness-assessment/" aria-current="page"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
+                        <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
+                        <a href="/tools/build-vs-buy-calculator/"><strong>Build vs. Buy Calculator</strong><span>Compare SaaS sprawl vs. custom build</span></a>
+                    </div>
+                </div>
+                <a href="/services/">Services</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="eyebrow"><span class="dot"></span> 6-Pillar AI Readiness Assessment</div>
+                <h1>Is your product ready to <span class="accent">ship AI to production?</span></h1>
+                <p class="lede">
+                    Score your organization across Strategy, Data, Tech Stack, Process, People, and Governance in 2 minutes.
+                    Instant 0–100 score and tailored 90-day roadmap—no signup required.
+                </p>
+            </section>
+
+            <section class="section">
+                <div class="tool-shell">
+                    <div class="panel-box" id="quiz-box"></div>
+
+                    <div style="display:flex;flex-direction:column;gap:1rem;">
+                        <div class="panel-box">
+                            <div class="metrics-row">
+                                <div class="metric">
+                                    <div class="m-label">Readiness Score</div>
+                                    <div class="m-val" id="ar-score">58 / 100</div>
+                                    <div class="m-sub" id="ar-stage">Stage: Emerging</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="m-label">Strongest Pillar</div>
+                                    <div class="m-val" id="ar-best" style="font-size:1.25rem;">Tech Stack</div>
+                                    <div class="m-sub">Ready to leverage</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="m-label">Top Bottleneck</div>
+                                    <div class="m-val" id="ar-weak" style="font-size:1.25rem;">Data</div>
+                                    <div class="m-sub">Fix first in 30 days</div>
+                                </div>
+                            </div>
+
+                            <div id="ar-bars" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+                        </div>
+
+                        <div class="card">
+                            <span class="card-kicker">Tailored 90-Day Action Plan</span>
+                            <h3 id="ar-plan-title">Phase-by-Phase Execution Roadmap</h3>
+                            <div id="ar-roadmap" style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.92rem;color:var(--muted);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lead-cta">
+                    <h3>Want a senior architect to review your 90-day AI roadmap?</h3>
+                    <p>Send your 6-pillar scorecard directly to me. I'll reply with concrete recommendations on where to start—whether that's a 2-week PoC, RAG pipeline, or codebase audit.</p>
+                    <form id="arLeadForm">
+                        <div class="lead-form-grid">
+                            <div class="field">
+                                <label for="arl-name">Your Name</label>
+                                <input id="arl-name" name="name" type="text" required placeholder="Jane Doe">
+                            </div>
+                            <div class="field">
+                                <label for="arl-email">Work Email</label>
+                                <input id="arl-email" name="email" type="email" required placeholder="jane@company.com">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="arl-goal">What AI initiative are you planning next quarter?</label>
+                            <input id="arl-goal" name="goal" type="text" placeholder="E.g. Internal RAG knowledge base, automated onboarding, AI agent...">
+                        </div>
+                        <button type="submit" class="btn primary">Get Roadmap Review →</button>
+                        <p class="form-msg" id="arLeadMsg" hidden></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <span>© 2026 Sagar Pansuriya · Interactive Tools</span>
+            <div style="display:flex;gap:1.1rem;">
+                <a href="/tools/">All Tools</a>
+                <a href="/services/">Services</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/tools/tools-ui.js"></script>
+    <script>
+        (function () {
+            const PILLARS = [
+                {
+                    key: 'Strategy',
+                    questions: [
+                        'We have 1–2 specific workflows where AI ROI is clearly defined (not just "add a chatbot").',
+                        'Leadership agrees on measurable success metrics (hours saved, deflection rate, or revenue).'
+                    ]
+                },
+                {
+                    key: 'Data',
+                    questions: [
+                        'Our core operational data lives in structured DBs/APIs rather than scattered PDFs and sheets.',
+                        'We have clean permissions and up-to-date documentation we can safely index.'
+                    ]
+                },
+                {
+                    key: 'Tech Stack',
+                    questions: [
+                        'Our application exposes clean APIs, webhooks, or queue workers for async jobs.',
+                        'We can deploy new microservices or AI endpoints without multi-week release bottlenecks.'
+                    ]
+                },
+                {
+                    key: 'Process',
+                    questions: [
+                        'Repetitive manual workflows have documented SOPs or clear edge-case rules.',
+                        'We have human-in-the-loop review steps for high-stakes customer or financial actions.'
+                    ]
+                },
+                {
+                    key: 'People',
+                    questions: [
+                        'Our team already uses AI tools weekly and is open to workflow automation.',
+                        'We have engineering bandwidth (internal or partner) to maintain prompts and integrations.'
+                    ]
+                },
+                {
+                    key: 'Governance',
+                    questions: [
+                        'We have clear rules on PII, API key security, and what data can leave our servers.',
+                        'We test AI outputs with real eval cases instead of relying on vibes before shipping.'
+                    ]
+                }
+            ];
+
+            const state = {};
+            PILLARS.forEach(p => { state[p.key] = [3, 3]; });
+
+            const quizBox = document.getElementById('quiz-box');
+            quizBox.innerHTML = PILLARS.map(p => `
+                <div style="margin-bottom:1.15rem;padding-bottom:1rem;border-bottom:1px solid var(--line);">
+                    <div class="card-kicker" style="margin-bottom:0.5rem;">${p.key}</div>
+                    ${p.questions.map((q, qi) => `
+                        <div class="field" style="margin-bottom:0.7rem;">
+                            <label for="q-${p.key}-${qi}" style="text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:0.86rem;color:var(--ink);">
+                                <span>${q}</span>
+                                <span class="field-val" id="val-${p.key}-${qi}">3/5</span>
+                            </label>
+                            <input id="q-${p.key}-${qi}" type="range" min="1" max="5" value="3" data-pillar="${p.key}" data-qi="${qi}">
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+
+            let lastSummary = '';
+
+            function update() {
+                const scores = PILLARS.map(p => {
+                    const avg = (state[p.key][0] + state[p.key][1]) / 2;
+                    return { key: p.key, pct: Math.round((avg / 5) * 100) };
+                });
+
+                const total = Math.round(scores.reduce((s, x) => s + x.pct, 0) / scores.length);
+                const sorted = [...scores].sort((a, b) => a.pct - b.pct);
+                const weakest = sorted[0];
+                const strongest = sorted[sorted.length - 1];
+
+                const stage = total < 40 ? 'Foundational' : total < 65 ? 'Emerging' : total < 85 ? 'Scaling' : 'AI-Native';
+
+                document.getElementById('ar-score').textContent = `${total} / 100`;
+                document.getElementById('ar-stage').textContent = `Stage: ${stage}`;
+                document.getElementById('ar-best').textContent = `${strongest.key} (${strongest.pct}%)`;
+                document.getElementById('ar-weak').textContent = `${weakest.key} (${weakest.pct}%)`;
+
+                document.getElementById('ar-bars').innerHTML = scores.map(s => `
+                    <div>
+                        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.72rem;margin-bottom:0.25rem;">
+                            <span>${s.key}</span><span>${s.pct}%</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%"></div></div>
+                    </div>
+                `).join('');
+
+                const p1 = total < 50
+                    ? `Fix ${weakest.key} basics first: clean one high-value dataset/SOP and lock down PII & key handling.`
+                    : `Unblock ${weakest.key}: standardize inputs/guardrails around your top 1 workflow.`;
+                const p2 = `Ship a 2-week PoC leveraging your strongest pillar (${strongest.key}) with human-in-the-loop approval and 15 real eval cases.`;
+                const p3 = `Roll out to production behind feature flags, track weekly hours saved, and expand to workflow #2.`;
+
+                document.getElementById('ar-roadmap').innerHTML = `
+                    <p style="margin:0;"><strong style="color:var(--ink);">Days 1–30 (Foundation):</strong> ${p1}</p>
+                    <p style="margin:0;"><strong style="color:var(--ink);">Days 31–60 (Ship 1st PoC):</strong> ${p2}</p>
+                    <p style="margin:0;"><strong style="color:var(--ink);">Days 61–90 (Scale &amp; Measure):</strong> ${p3}</p>
+                `;
+
+                lastSummary = `Tool: AI Readiness Assessment | Score: ${total}/100 (${stage}) | Strongest: ${strongest.key} (${strongest.pct}%) | Bottleneck: ${weakest.key} (${weakest.pct}%) | Breakdown: ${scores.map(s => `${s.key}:${s.pct}%`).join(', ')}`;
+            }
+
+            quizBox.querySelectorAll('input[type="range"]').forEach(inp => {
+                inp.addEventListener('input', () => {
+                    const p = inp.dataset.pillar;
+                    const qi = Number(inp.dataset.qi);
+                    state[p][qi] = Number(inp.value);
+                    document.getElementById(`val-${p}-${qi}`).textContent = `${inp.value}/5`;
+                    update();
+                });
+            });
+
+            update();
+            window.bindToolLeadForm('arLeadForm', 'arLeadMsg', () => lastSummary);
+        })();
+    </script>
+</body>
+
+</html>

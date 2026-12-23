@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'data-key', 'GTM-5ZMSCJFM');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>AI Savings Calculator — Sagar Pansuriya</title>
+    <meta name="description" content="Calculate how many hours, FTEs, and budget your team loses to repetitive manual workflows—and how much AI automation can recover.">
+    <link rel="canonical" href="https://sagarpansuriya.in/tools/ai-savings-calculator/">
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        {
+            const pref = localStorage.getItem("color-scheme");
+            if (pref === "light" || pref === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = pref;
+                document.documentElement.dataset.theme = pref;
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/tools/tools.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <div class="nav-drop is-active">
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
+                        <div class="nav-drop-sep"></div>
+                        <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
+                        <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
+                        <a href="/tools/ai-savings-calculator/" aria-current="page"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
+                        <a href="/tools/build-vs-buy-calculator/"><strong>Build vs. Buy Calculator</strong><span>Compare SaaS sprawl vs. custom build</span></a>
+                    </div>
+                </div>
+                <a href="/services/">Services</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="eyebrow"><span class="dot"></span> AI Savings &amp; Capacity Calculator</div>
+                <h1>How much time is repetitive work <span class="accent">quietly costing you?</span></h1>
+                <p class="lede">
+                    Adjust your team's daily repetitive workflows below to see annual hours spent, realistic capacity recovered with AI automation, and equivalent FTEs freed.
+                </p>
+            </section>
+
+            <section class="section">
+                <div class="tool-shell">
+                    <div class="panel-box">
+                        <div class="field">
+                            <div class="field-label"><span>Currency</span></div>
+                            <div class="chips" id="currChips">
+                                <button type="button" class="chip active" data-curr="USD" data-sym="$" data-rate="45">$ USD</button>
+                                <button type="button" class="chip" data-curr="INR" data-sym="₹" data-rate="1200">₹ INR</button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="sc-team"><span>People doing repetitive ops/admin</span><span class="field-val" id="sc-team-val">5 people</span></label>
+                            <input id="sc-team" type="range" min="1" max="50" value="5">
+                        </div>
+
+                        <div class="field">
+                            <label for="sc-rate"><span>Blended hourly cost per person</span><span class="field-val" id="sc-rate-val">$45 / hr</span></label>
+                            <input id="sc-rate" type="range" min="10" max="150" value="45">
+                        </div>
+
+                        <div class="field">
+                            <label for="sc-support"><span>Support / Email triage (min/day per person)</span><span class="field-val" id="sc-support-val">30 min</span></label>
+                            <input id="sc-support" type="range" min="0" max="120" step="5" value="30">
+                        </div>
+
+                        <div class="field">
+                            <label for="sc-data"><span>Copying data / sheets / invoices (min/day)</span><span class="field-val" id="sc-data-val">25 min</span></label>
+                            <input id="sc-data" type="range" min="0" max="120" step="5" value="25">
+                        </div>
+
+                        <div class="field">
+                            <label for="sc-reports"><span>Weekly reporting &amp; status updates (min/day)</span><span class="field-val" id="sc-reports-val">20 min</span></label>
+                            <input id="sc-reports" type="range" min="0" max="120" step="5" value="20">
+                        </div>
+
+                        <div class="field">
+                            <label for="sc-adopt"><span>Realistic AI automation share</span><span class="field-val" id="sc-adopt-val">45%</span></label>
+                            <input id="sc-adopt" type="range" min="15" max="80" step="5" value="45">
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:1rem;">
+                        <div class="panel-box">
+                            <div class="metrics-row">
+                                <div class="metric">
+                                    <div class="m-label">Annual Hours Saved</div>
+                                    <div class="m-val" id="out-hrs">0</div>
+                                    <div class="m-sub" id="out-days">0 workdays / yr</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="m-label">Annual Value Recovered</div>
+                                    <div class="m-val" id="out-money">$0</div>
+                                    <div class="m-sub">In freed staff capacity</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="m-label">FTE Equivalent</div>
+                                    <div class="m-val" id="out-fte">0.0</div>
+                                    <div class="m-sub">Full-time role freed</div>
+                                </div>
+                            </div>
+
+                            <div id="sc-breakdown" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+                        </div>
+
+                        <div class="card">
+                            <span class="card-kicker">Implementation Note</span>
+                            <h3>Start with the highest-minute bucket</h3>
+                            <p id="sc-note">Automating just one recurring workflow with a queue worker + structured LLM pipeline typically pays back engineering cost inside 60–90 days.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lead-cta">
+                    <h3>Want to capture these saved hours in the next 30 days?</h3>
+                    <p>Send your calculation and let me know which workflow hurts most. I'll suggest the leanest automation architecture for your stack.</p>
+                    <form id="scLeadForm">
+                        <div class="lead-form-grid">
+                            <div class="field">
+                                <label for="scl-name">Your Name</label>
+                                <input id="scl-name" name="name" type="text" required placeholder="Jane Doe">
+                            </div>
+                            <div class="field">
+                                <label for="scl-email">Work Email</label>
+                                <input id="scl-email" name="email" type="email" required placeholder="jane@company.com">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="scl-focus">Which repetitive workflow do you want to automate first?</label>
+                            <input id="scl-focus" name="focus" type="text" placeholder="E.g. Support triage, invoice extraction, weekly client reporting...">
+                        </div>
+                        <button type="submit" class="btn primary">Send ROI Breakdown &amp; Book Scope Call</button>
+                        <p class="form-msg" id="scLeadMsg" hidden></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <span>© 2026 Sagar Pansuriya · Interactive Tools</span>
+            <div style="display:flex;gap:1.1rem;">
+                <a href="/tools/">All Tools</a>
+                <a href="/services/">Services</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/tools/tools-ui.js"></script>
+    <script>
+        (function () {
+            let sym = '$', curr = 'USD', lastSummary = '';
+            const teamEl = document.getElementById('sc-team');
+            const rateEl = document.getElementById('sc-rate');
+            const supEl = document.getElementById('sc-support');
+            const dataEl = document.getElementById('sc-data');
+            const repEl = document.getElementById('sc-reports');
+            const adoptEl = document.getElementById('sc-adopt');
+
+            document.querySelectorAll('#currChips .chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#currChips .chip').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    curr = btn.dataset.curr;
+                    sym = btn.dataset.sym;
+                    if (curr === 'INR') {
+                        rateEl.min = 300; rateEl.max = 5000; rateEl.step = 100; rateEl.value = 1200;
+                    } else {
+                        rateEl.min = 10; rateEl.max = 150; rateEl.step = 5; rateEl.value = 45;
+                    }
+                    calc();
+                });
+            });
+
+            function calc() {
+                const team = Number(teamEl.value);
+                const rate = Number(rateEl.value);
+                const mSup = Number(supEl.value);
+                const mData = Number(dataEl.value);
+                const mRep = Number(repEl.value);
+                const adopt = Number(adoptEl.value) / 100;
+
+                document.getElementById('sc-team-val').textContent = `${team} ${team === 1 ? 'person' : 'people'}`;
+                document.getElementById('sc-rate-val').textContent = `${sym}${rate} / hr`;
+                document.getElementById('sc-support-val').textContent = `${mSup} min`;
+                document.getElementById('sc-data-val').textContent = `${mData} min`;
+                document.getElementById('sc-reports-val').textContent = `${mRep} min`;
+                document.getElementById('sc-adopt-val').textContent = `${Math.round(adopt * 100)}%`;
+
+                const workdays = 240;
+                const totalMinDay = mSup + mData + mRep;
+                const annualHrsTotal = Math.round((totalMinDay / 60) * workdays * team);
+                const savedHrs = Math.round(annualHrsTotal * adopt);
+                const savedMoney = Math.round(savedHrs * rate);
+                const fte = (savedHrs / 1760).toFixed(2);
+
+                document.getElementById('out-hrs').textContent = savedHrs.toLocaleString();
+                document.getElementById('out-days').textContent = `${Math.round(savedHrs / 8).toLocaleString()} workdays / yr`;
+                document.getElementById('out-money').textContent = `${sym}${savedMoney.toLocaleString()}`;
+                document.getElementById('out-fte').textContent = fte;
+
+                const buckets = [
+                    { name: 'Support & Email Triage', min: mSup },
+                    { name: 'Data / Spreadsheet Sync', min: mData },
+                    { name: 'Reporting & Status Updates', min: mRep }
+                ];
+                document.getElementById('sc-breakdown').innerHTML = buckets.map(b => {
+                    const pct = totalMinDay ? Math.round((b.min / totalMinDay) * 100) : 0;
+                    return `
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.72rem;margin-bottom:0.25rem;">
+                                <span>${b.name}</span><span>${pct}% of waste</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                        </div>
+                    `;
+                }).join('');
+
+                lastSummary = `Tool: AI Savings Calculator | Team: ${team} | Rate: ${sym}${rate}/hr | Saved: ${savedHrs} hrs/yr (${sym}${savedMoney.toLocaleString()}, ${fte} FTE) at ${Math.round(adopt * 100)}% adoption`;
+            }
+
+            [teamEl, rateEl, supEl, dataEl, repEl, adoptEl].forEach(el => el.addEventListener('input', calc));
+            calc();
+            window.bindToolLeadForm('scLeadForm', 'scLeadMsg', () => lastSummary);
+        })();
+    </script>
+</body>
+
+</html>

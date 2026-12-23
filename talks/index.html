@@ -500,6 +500,20 @@
             ]
         }
     </script>
+<style id="tools-nav-css">
+.topbar{position:relative;z-index:40;}
+.nav-drop{position:relative;}
+.nav-drop-btn{text-decoration:none;color:var(--muted);padding-block:0.35rem;border:0;border-bottom:1px solid transparent;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:color .2s ease,border-color .2s ease;display:inline-flex;align-items:center;gap:0.3rem;}
+.nav-drop-btn:hover,.nav-drop-btn[aria-expanded="true"]{color:var(--ink);border-color:var(--accent);}
+.nav-drop-menu{position:absolute;top:calc(100% + 0.55rem);right:0;min-width:17rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0.45rem;box-shadow:0 18px 40px rgba(0,0,0,0.16);display:none;flex-direction:column;gap:0.15rem;z-index:60;}
+.nav-drop.open .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu{display:flex;}
+@media (hover:hover){.nav-drop:hover .nav-drop-menu{display:flex;}}
+.nav-drop-menu a{display:flex;flex-direction:column;gap:0.1rem;padding:0.55rem 0.7rem;border-radius:7px;text-decoration:none;color:var(--ink);text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:0.86rem;border-bottom:0;}
+.nav-drop-menu a:hover{background:var(--panel);}
+.nav-drop-menu a strong{font-weight:600;font-size:0.84rem;color:var(--ink);}
+.nav-drop-menu a span{font-size:0.75rem;color:var(--muted);line-height:1.35;}
+.nav-drop-sep{height:1px;background:var(--line);margin:0.25rem 0.4rem;}
+</style>
 </head>
 
 <body>
@@ -513,7 +527,18 @@
             <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
             <nav class="top-nav" aria-label="Primary">
                 <a href="/blog/">Writing</a>
-                <a href="/showcase/">Work</a>
+                
+                <div class="nav-drop">
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
+                        <div class="nav-drop-sep"></div>
+                        <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
+                        <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
+                        <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
+                        <a href="/tools/build-vs-buy-calculator/"><strong>Build vs. Buy Calculator</strong><span>Compare SaaS sprawl vs. custom build</span></a>
+                    </div>
+                </div>
                 <a href="/services/">Services</a>
                 <a href="/talks/" aria-current="page">Talks</a>
                 <a href="/cv/">CV</a>
@@ -637,6 +662,17 @@
             });
         })();
     </script>
+<script id="tools-nav-js">
+(function(){
+  document.querySelectorAll('.nav-drop').forEach(function(d){
+    var b=d.querySelector('.nav-drop-btn');
+    if(!b)return;
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+  });
+  document.addEventListener('click',function(e){document.querySelectorAll('.nav-drop.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-drop.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
+})();
+</script>
 </body>
 
 </html>

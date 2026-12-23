@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'data-key', 'GTM-5ZMSCJFM');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Build vs. Buy &amp; SaaS Sprawl Calculator — Sagar Pansuriya</title>
+    <meta name="description" content="Compare 3-year Total Cost of Ownership (TCO) for keeping manual ops, paying for sprawling SaaS seats, or building a focused custom product.">
+    <link rel="canonical" href="https://sagarpansuriya.in/tools/build-vs-buy-calculator/">
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        {
+            const pref = localStorage.getItem("color-scheme");
+            if (pref === "light" || pref === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = pref;
+                document.documentElement.dataset.theme = pref;
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/tools/tools.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <div class="nav-drop is-active">
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
+                        <div class="nav-drop-sep"></div>
+                        <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
+                        <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
+                        <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
+                        <a href="/tools/build-vs-buy-calculator/" aria-current="page"><strong>Build vs. Buy Calculator</strong><span>Compare SaaS sprawl vs. custom build</span></a>
+                    </div>
+                </div>
+                <a href="/services/">Services</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="eyebrow"><span class="dot"></span> Build vs. Buy &amp; SaaS Sprawl TCO</div>
+                <h1>Should you keep subscribing or <span class="accent">build your own?</span></h1>
+                <p class="lede">
+                    Compare 3-year Total Cost of Ownership across per-seat SaaS sprawl, manual workarounds, and a lean custom product or internal platform.
+                </p>
+            </section>
+
+            <section class="section">
+                <div class="tool-shell">
+                    <div class="panel-box">
+                        <div class="field">
+                            <label for="bb-seats"><span>Team seats needing access</span><span class="field-val" id="bb-seats-val">25 seats</span></label>
+                            <input id="bb-seats" type="range" min="5" max="150" step="5" value="25">
+                        </div>
+
+                        <div class="field">
+                            <label for="bb-saas"><span>SaaS cost per seat / month</span><span class="field-val" id="bb-saas-val">$40 / mo</span></label>
+                            <input id="bb-saas" type="range" min="10" max="150" step="5" value="40">
+                        </div>
+
+                        <div class="field">
+                            <label for="bb-hike"><span>Annual SaaS price increase</span><span class="field-val" id="bb-hike-val">10%</span></label>
+                            <input id="bb-hike" type="range" min="0" max="25" step="5" value="10">
+                        </div>
+
+                        <div class="field">
+                            <label for="bb-build"><span>Upfront custom MVP build budget</span><span class="field-val" id="bb-build-val">$12,000</span></label>
+                            <input id="bb-build" type="range" min="3000" max="50000" step="1000" value="12000">
+                        </div>
+
+                        <div class="field">
+                            <label for="bb-maint"><span>Monthly hosting &amp; maintenance</span><span class="field-val" id="bb-maint-val">$250 / mo</span></label>
+                            <input id="bb-maint" type="range" min="50" max="2000" step="50" value="250">
+                        </div>
+
+                        <div class="field">
+                            <label for="bb-years"><span>Comparison Horizon</span><span class="field-val" id="bb-years-val">3 Years</span></label>
+                            <input id="bb-years" type="range" min="1" max="5" step="1" value="3">
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:1rem;">
+                        <div class="panel-box">
+                            <div class="metrics-row">
+                                <div class="metric">
+                                    <div class="m-label">Buy SaaS TCO</div>
+                                    <div class="m-val" id="bb-buy-total">$0</div>
+                                    <div class="m-sub">Recurring seat spend</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="m-label">Custom Build TCO</div>
+                                    <div class="m-val" id="bb-build-total">$0</div>
+                                    <div class="m-sub">MVP + maintenance</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="m-label">Break-Even</div>
+                                    <div class="m-val" id="bb-breakeven">—</div>
+                                    <div class="m-sub">When custom wins</div>
+                                </div>
+                            </div>
+
+                            <div id="bb-bars" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+                        </div>
+
+                        <div class="card">
+                            <span class="card-kicker" id="bb-rec-badge">Recommendation</span>
+                            <h3 id="bb-rec-title">Build Custom</h3>
+                            <p id="bb-rec-desc"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lead-cta">
+                    <h3>Planning a custom build to replace expensive SaaS tools?</h3>
+                    <p>Send your TCO numbers and what you're replacing. I build lean Laravel, WordPress, and NativePHP platforms without agency bloat.</p>
+                    <form id="bbLeadForm">
+                        <div class="lead-form-grid">
+                            <div class="field">
+                                <label for="bbl-name">Your Name</label>
+                                <input id="bbl-name" name="name" type="text" required placeholder="Jane Doe">
+                            </div>
+                            <div class="field">
+                                <label for="bbl-email">Work Email</label>
+                                <input id="bbl-email" name="email" type="email" required placeholder="jane@company.com">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="bbl-tools">Which SaaS tools or manual spreadsheets are you replacing?</label>
+                            <input id="bbl-tools" name="tools_replacing" type="text" placeholder="E.g. Airtable + Zapier + custom client portal...">
+                        </div>
+                        <button type="submit" class="btn primary">Request Custom Build Estimate →</button>
+                        <p class="form-msg" id="bbLeadMsg" hidden></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <span>© 2026 Sagar Pansuriya · Interactive Tools</span>
+            <div style="display:flex;gap:1.1rem;">
+                <a href="/tools/">All Tools</a>
+                <a href="/services/">Services</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/tools/tools-ui.js"></script>
+    <script>
+        (function () {
+            const seatsEl = document.getElementById('bb-seats');
+            const saasEl = document.getElementById('bb-saas');
+            const hikeEl = document.getElementById('bb-hike');
+            const buildEl = document.getElementById('bb-build');
+            const maintEl = document.getElementById('bb-maint');
+            const yearsEl = document.getElementById('bb-years');
+            let lastSummary = '';
+
+            function calc() {
+                const seats = Number(seatsEl.value);
+                const saas = Number(saasEl.value);
+                const hike = Number(hikeEl.value) / 100;
+                const build = Number(buildEl.value);
+                const maint = Number(maintEl.value);
+                const years = Number(yearsEl.value);
+
+                document.getElementById('bb-seats-val').textContent = `${seats} seats`;
+                document.getElementById('bb-saas-val').textContent = `$${saas} / mo`;
+                document.getElementById('bb-hike-val').textContent = `${Math.round(hike * 100)}%`;
+                document.getElementById('bb-build-val').textContent = `$${build.toLocaleString()}`;
+                document.getElementById('bb-maint-val').textContent = `$${maint} / mo`;
+                document.getElementById('bb-years-val').textContent = `${years} ${years === 1 ? 'Year' : 'Years'}`;
+
+                let buyTotal = 0;
+                let buildTotal = build;
+                let breakevenMonth = null;
+                let monthlySaas = seats * saas;
+
+                for (let m = 1; m <= years * 12; m++) {
+                    if (m > 1 && (m - 1) % 12 === 0) monthlySaas *= (1 + hike);
+                    buyTotal += monthlySaas;
+                    buildTotal += maint;
+                    if (breakevenMonth === null && buyTotal >= buildTotal) {
+                        breakevenMonth = m;
+                    }
+                }
+
+                buyTotal = Math.round(buyTotal);
+                buildTotal = Math.round(buildTotal);
+                const maxVal = Math.max(buyTotal, buildTotal, 1);
+
+                document.getElementById('bb-buy-total').textContent = `$${buyTotal.toLocaleString()}`;
+                document.getElementById('bb-build-total').textContent = `$${buildTotal.toLocaleString()}`;
+                document.getElementById('bb-breakeven').textContent = breakevenMonth ? `Month ${breakevenMonth}` : `>${years * 12} mo`;
+
+                document.getElementById('bb-bars').innerHTML = `
+                    <div>
+                        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.72rem;margin-bottom:0.25rem;">
+                            <span>Buy SaaS (${years} yr)</span><span>$${buyTotal.toLocaleString()}</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${Math.round((buyTotal / maxVal) * 100)}%"></div></div>
+                    </div>
+                    <div>
+                        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.72rem;margin-bottom:0.25rem;">
+                            <span>Custom Build (${years} yr)</span><span>$${buildTotal.toLocaleString()}</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${Math.round((buildTotal / maxVal) * 100)}%"></div></div>
+                    </div>
+                `;
+
+                const diff = Math.abs(buyTotal - buildTotal);
+                if (buildTotal < buyTotal) {
+                    document.getElementById('bb-rec-title').textContent = `Build Custom (Save $${diff.toLocaleString()} over ${years} yrs)`;
+                    document.getElementById('bb-rec-desc').textContent = `Per-seat SaaS pricing overtakes your custom build cost in Month ${breakevenMonth}. Building a focused internal platform or product gives you full ownership with zero per-seat tax.`;
+                } else {
+                    document.getElementById('bb-rec-title').textContent = `Buy SaaS for Now (Save $${diff.toLocaleString()} over ${years} yrs)`;
+                    document.getElementById('bb-rec-desc').textContent = `Off-the-shelf SaaS is cheaper over ${years} year(s) unless you need proprietary workflows, custom AI integrations, or want to sell this as your own product.`;
+                }
+
+                lastSummary = `Tool: Build vs Buy Calculator | Seats: ${seats} | SaaS: $${saas}/seat/mo | Build: $${build} + $${maint}/mo | ${years}yr Buy: $${buyTotal} vs Build: $${buildTotal} | Break-even: ${breakevenMonth ? 'Month ' + breakevenMonth : 'N/A'}`;
+            }
+
+            [seatsEl, saasEl, hikeEl, buildEl, maintEl, yearsEl].forEach(el => el.addEventListener('input', calc));
+            calc();
+            window.bindToolLeadForm('bbLeadForm', 'bbLeadMsg', () => lastSummary);
+        })();
+    </script>
+</body>
+
+</html>
