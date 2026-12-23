@@ -709,6 +709,12 @@
 .nav-drop-sep{display:none;}
 @media (max-width:640px){.nav-drop-menu{right:0;width:min(90vw,20rem);grid-template-columns:1fr;}}
 </style>
+<style id="showcase-filter-css">
+.cat-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;}
+.cat-tab{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;transition:all .15s ease;}
+.cat-tab:hover,.cat-tab.active{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,var(--panel));}
+.cat-section[hidden]{display:none;}
+</style>
 </head>
 
 <body>
@@ -753,14 +759,47 @@
                     web architectures. Deep dives into the architectural challenges — and the real results — behind
                     each build.
                 </p>
+
+                <div class="cat-tabs" role="tablist" aria-label="Showcase categories">
+                    <button type="button" class="cat-tab active" data-cat="all">All (17)</button>
+                    <button type="button" class="cat-tab" data-cat="projects">Projects (6)</button>
+                    <button type="button" class="cat-tab" data-cat="tools">AI &amp; Business Tools (4)</button>
+                    <button type="button" class="cat-tab" data-cat="utilities">Developer Utilities (4)</button>
+                    <button type="button" class="cat-tab" data-cat="fun">Fun &amp; Experiments (3)</button>
+                </div>
             </section>
 
-            <!-- Projects -->
-            <section aria-labelledby="projects-h">
-                <p class="eyebrow"><span>&sect; 01</span> Case Studies</p>
-                <h2 class="section-title" id="projects-h">Architectural impact</h2>
 
+            <!-- 01 Projects -->
+            <section class="cat-section" data-cat="projects" aria-labelledby="projects-h">
+                <p class="eyebrow"><span>&sect; 01</span> Client &amp; Product Projects</p>
+                <h2 class="section-title" id="projects-h">Production systems &amp; AI products</h2>
                 <ul class="work">
+                    <!-- Virat Gold Palaces -->
+                    <li>
+                        <a class="card" href="https://viratgoldpalaces.com/" target="_blank" rel="noopener">
+                            <div class="card-head">
+                                <span class="card-num">00</span>
+                                <h3 class="card-title">Virat Gold Palaces</h3>
+                                <span class="card-tag">E-Commerce · WordPress · WooCommerce</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>High-trust jewelry &amp; gold retail requires fast catalog browsing, rich product imagery, and a smooth mobile checkout experience.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Custom WordPress &amp; WooCommerce e-commerce storefront structured for product collections, enquiry/order flows, and SEO.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Production e-commerce storefront enabling direct online catalog discovery and customer orders on WordPress.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Visit live store <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
                     <!-- Indus-5M Industry Chatbot -->
                     <li>
                         <a class="card" href="/showcase/industry-chatbot/">
@@ -786,7 +825,6 @@
                             <span class="card-cta">Try interactive demo & guide <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
                     <!-- Aushadhi -->
                     <li>
                         <a class="card" href="/showcase/aushadhi/">
@@ -812,37 +850,6 @@
                             <span class="card-cta">Open Aushadhi scanner <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
-                    <!-- SafePaste AI Extension -->
-                    <li>
-                        <a class="card" href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
-                            rel="noopener">
-                            <div class="card-head">
-                                <span class="card-num">03</span>
-                                <h3 class="card-title">SafePaste</h3>
-                                <span class="card-tag">Browser Extension · Local AI Privacy</span>
-                            </div>
-                            <dl class="card-grid">
-                                <div>
-                                    <dt>Challenge</dt>
-                                    <dd>People paste client names, emails, amounts and API keys into ChatGPT, Claude
-                                        and Gemini without a second thought.</dd>
-                                </div>
-                                <div>
-                                    <dt>Architecture</dt>
-                                    <dd>Manifest V3 extension that intercepts the paste, detects private details with a
-                                        local Ollama model plus regex, and swaps them for placeholders.</dd>
-                                </div>
-                                <div>
-                                    <dt>Impact</dt>
-                                    <dd class="impact">The AI never sees the real values, yet replies and copied text
-                                        show them again. Nothing leaves your machine except the masked prompt.</dd>
-                                </div>
-                            </dl>
-                            <span class="card-cta">View presentation (PDF) <span class="arr">&rarr;</span></span>
-                        </a>
-                    </li>
-
                     <!-- Navcrate Menu Manager -->
                     <li>
                         <a class="card" href="https://wordpress.org/plugins/navcrate-menu-manager/" target="_blank"
@@ -872,7 +879,6 @@
                             <span class="card-cta">View on WordPress.org <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
                     <!-- NativePHP Audio -->
                     <li>
                         <a class="card" href="https://nativephp.com/plugins/theunwindfront/nativephp-audio"
@@ -902,7 +908,6 @@
                             <span class="card-cta">View impact <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
                     <!-- NativePHP Lab -->
                     <li>
                         <a class="card" href="/nativephp-lab/">
@@ -930,7 +935,155 @@
                             <span class="card-cta">Open case study <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
+                </ul>
+            </section>
 
+            <!-- 02 Interactive Business & AI Tools -->
+            <section class="cat-section" data-cat="tools" aria-labelledby="tools-h">
+                <p class="eyebrow"><span>&sect; 02</span> Interactive Diagnostics &amp; ROI Tools</p>
+                <h2 class="section-title" id="tools-h">Tools to scope your next build</h2>
+                <ul class="work">
+                    
+                    <!-- AI Use-Case Finder -->
+                    <li>
+                        <a class="card" href="/tools/ai-use-case-finder/">
+                            <div class="card-head">
+                                <span class="card-num">01</span>
+                                <h3 class="card-title">AI Use-Case Finder</h3>
+                                <span class="card-tag">Interactive Tool · Workflow Diagram · Lead Capture</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Founders know AI could help their product or ops, but struggle to pinpoint which slow workflow has the highest ROI.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Client-side diagnostic that maps industry, tech stack, and bottleneck into 3 ranked use cases with a 4-step workflow diagram.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Gives prospects an actionable 7-day first step and sends scoped leads directly into my inbox.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Try AI Use-Case Finder <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- AI Readiness Assessment -->
+                    <li>
+                        <a class="card" href="/tools/ai-readiness-assessment/">
+                            <div class="card-head">
+                                <span class="card-num">02</span>
+                                <h3 class="card-title">AI Readiness Assessment</h3>
+                                <span class="card-tag">6-Pillar Scorecard · 90-Day Plan</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Teams jump into LLM features without checking data cleanliness, APIs, governance, or human-in-the-loop guardrails.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>12-question weighted scorecard across Strategy, Data, Tech Stack, Process, People, and Governance.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Surfaces the #1 bottleneck and generates a phased 90-day roadmap before discovery calls begin.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Start 2-min assessment <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- AI Savings Calculator -->
+                    <li>
+                        <a class="card" href="/tools/ai-savings-calculator/">
+                            <div class="card-head">
+                                <span class="card-num">03</span>
+                                <h3 class="card-title">AI Savings Calculator</h3>
+                                <span class="card-tag">ROI &amp; Capacity · USD / INR</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Leadership needs hard numbers on hours and payroll lost to repetitive triage, CSV sync, and weekly reporting.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Real-time slider calculator with USD/INR currency switching, breakdown bars, and FTE capacity recovery math.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Turns vague operational pain into concrete annual savings and payback timelines.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Calculate AI savings <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- Build vs. Buy Calculator -->
+                    <li>
+                        <a class="card" href="/tools/build-vs-buy-calculator/">
+                            <div class="card-head">
+                                <span class="card-num">04</span>
+                                <h3 class="card-title">Build vs. Buy &amp; SaaS Sprawl</h3>
+                                <span class="card-tag">3-Year TCO · Break-Even</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Growing teams bleed budget on per-seat SaaS renewals without knowing when a focused custom build pays off.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Multi-year Total Cost of Ownership model factoring seat count, annual SaaS price hikes, MVP build, and maintenance.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Identifies the exact break-even month and qualifies custom product &amp; internal tool builds.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Compare Build vs. Buy <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 03 Developer Utilities -->
+            <section class="cat-section" data-cat="utilities" aria-labelledby="utils-h">
+                <p class="eyebrow"><span>&sect; 03</span> Developer Utilities</p>
+                <h2 class="section-title" id="utils-h">Browser &amp; framework tools</h2>
+                <ul class="work">
+                    <!-- SafePaste AI Extension -->
+                    <li>
+                        <a class="card" href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
+                            rel="noopener">
+                            <div class="card-head">
+                                <span class="card-num">03</span>
+                                <h3 class="card-title">SafePaste</h3>
+                                <span class="card-tag">Browser Extension · Local AI Privacy</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>People paste client names, emails, amounts and API keys into ChatGPT, Claude
+                                        and Gemini without a second thought.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Manifest V3 extension that intercepts the paste, detects private details with a
+                                        local Ollama model plus regex, and swaps them for placeholders.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">The AI never sees the real values, yet replies and copied text
+                                        show them again. Nothing leaves your machine except the masked prompt.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">View presentation (PDF) <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
                     <!-- Tailwind CSS Contrast Checker Plugin -->
                     <li>
                         <a class="card" href="/showcase/tailwindcss-contrast-checker/">
@@ -959,7 +1112,6 @@
                             <span class="card-cta">Try interactive demo <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
                     <!-- Laravel Blade Variants Plugin -->
                     <li>
                         <a class="card" href="https://github.com/theunwindfront/laravel-blade-variants" target="_blank"
@@ -986,7 +1138,6 @@
                             <span class="card-cta">View repository <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
                     <!-- Tailwind CSS Fluid Scale Plugin -->
                     <li>
                         <a class="card" href="https://github.com/theunwindfront/tailwindcss-fluid-scale" target="_blank"
@@ -1015,7 +1166,14 @@
                             <span class="card-cta">View repository <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
+                </ul>
+            </section>
 
+            <!-- 04 Fun & Experiments -->
+            <section class="cat-section" data-cat="fun" aria-labelledby="fun-h">
+                <p class="eyebrow"><span>&sect; 04</span> Fun &amp; Experiments</p>
+                <h2 class="section-title" id="fun-h">Games &amp; creative builds</h2>
+                <ul class="work">
                     <!-- PenguinUI Arena -->
                     <li>
                         <a class="card" href="https://github.com/theunwindfront" target="_blank"
@@ -1045,7 +1203,6 @@
                             <span class="card-cta">Go to case study <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
                     <!-- Snake Reborn -->
                     <li>
                         <a class="card" href="https://play.google.com/store/apps/details?id=com.snakereborn.app"
@@ -1074,7 +1231,6 @@
                             <span class="card-cta">View case study <span class="arr">&rarr;</span></span>
                         </a>
                     </li>
-
                     <!-- Unwind 2048 -->
                     <li>
                         <a class="card" href="/showcase/2048/">
@@ -1105,7 +1261,7 @@
 
             <!-- Open source -->
             <section aria-labelledby="os-h">
-                <p class="eyebrow"><span>&sect; 02</span> Open Source</p>
+                <p class="eyebrow"><span>&sect; 05</span> Open Source</p>
                 <h2 class="section-title" id="os-h">Built in the open</h2>
                 <p class="os-note">
                     Most of the work above ships as open source across the
@@ -1133,7 +1289,7 @@
                         I help brands and startups build high-performance, reliable digital products
                         that scale with their ambitions.
                     </p>
-                    <a class="btn primary" href="/#contact">Let's build together</a>
+                    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;"><a class="btn primary" href="/tools/ai-use-case-finder/">Run AI Use-Case Finder &rarr;</a><a class="btn" href="/services/">Scope Your Product</a></div>
                 </div>
             </section>
         </main>
@@ -1190,6 +1346,20 @@
   });
   document.addEventListener('click',function(e){document.querySelectorAll('.nav-drop.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-drop.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
+})();
+</script>
+<script id="showcase-filter-js">
+(function(){
+  var tabs=document.querySelectorAll('.cat-tab');
+  var secs=document.querySelectorAll('.cat-section');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tabs.forEach(function(t){t.classList.remove('active');});
+      btn.classList.add('active');
+      var cat=btn.dataset.cat;
+      secs.forEach(function(s){s.hidden=(cat!=='all'&&s.dataset.cat!==cat);});
+    });
+  });
 })();
 </script>
 </body>
