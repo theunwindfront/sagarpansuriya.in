@@ -15,7 +15,7 @@
   <rect x="48" y="48" width="170" height="30" rx="15" fill="#f43f5e" fill-opacity="0.18" stroke="#f43f5e" stroke-opacity="0.55"/>
   <text x="133" y="68" text-anchor="middle" font-family="monospace" font-size="13" font-weight="600" fill="#f43f5e" letter-spacing="1.5">SANDBOX</text>
   <text x="48" y="235" font-family="Georgia, serif" font-size="46" font-weight="500" fill="#f5f4f0">NativePHP Lab</text>
-  <text x="48" y="282" font-family="monospace" font-size="16" fill="#a1a1aa" letter-spacing="2">DESKTOP & MOBILE PLAYGROUND</text>
+  <text x="48" y="282" font-family="monospace" font-size="16" fill="#a1a1aa" letter-spacing="2">DESKTOP &amp; MOBILE PLAYGROUND</text>
   <rect x="48" y="334" width="140" height="4" rx="2" fill="#f43f5e"/>
   <rect x="198" y="334" width="60" height="4" rx="2" fill="#f43f5e" fill-opacity="0.35"/>
 </svg>

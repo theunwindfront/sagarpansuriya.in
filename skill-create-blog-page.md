@@ -84,6 +84,10 @@ Use plain semantic HTML — the `.prose` CSS styles it automatically:
 ### Update footer links (share + back)
 - `.post-footer` share links: set the real canonical URL + title in the X and LinkedIn hrefs.
 
+### Shared layout & container width
+- Keep `.wrap { max-width: 74rem; margin-inline: auto; }` so the post matches the homepage container width.
+- Include `<link rel="stylesheet" href="/assets/site-nav.css?v=4">` before `</head>` and `<script src="/assets/site-nav.js?v=1" defer></script>` before `</body>` for the shared header, footer, typography scale, and mobile/tablet slide-out sidebar drawer.
+
 ### Comments
 - Keep the `<section class="comments">` + the utterances loader script. It targets
   `repo="theunwindfront/sagarpansuriya.in"`, `issue-term="pathname"`, and themes itself

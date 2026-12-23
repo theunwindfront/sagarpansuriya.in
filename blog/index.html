@@ -125,7 +125,7 @@
             --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-            --measure: 60rem;
+            --measure: 74rem;
             accent-color: var(--accent);
         }
 
@@ -723,6 +723,133 @@
 .nav-drop-sep{display:none;}
 @media (max-width:640px){.nav-drop-menu{right:0;width:min(90vw,20rem);grid-template-columns:1fr;}}
 </style>
+    <link rel="stylesheet" href="/assets/site-nav.css?v=4">
+<style id="blog-grid-css">
+ul.index {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 0 !important;
+}
+ul.index > li {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+}
+ul.index > li[hidden] {
+    display: none !important;
+}
+ul.index > li > a {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    gap: 0 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 12px !important;
+    background: var(--panel) !important;
+    overflow: hidden;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+ul.index > li > a:hover {
+    border-color: var(--accent) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+.post-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+}
+.post-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+ul.index > li > a:hover .post-thumb img {
+    transform: scale(1.03);
+}
+.post-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 1.05rem 1.1rem;
+    flex: 1;
+}
+.post-body .cat {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.post-body .title {
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    line-height: 1.28;
+    font-weight: 500;
+    color: var(--ink);
+}
+.post-body .desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.48;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.post-body .meta {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--muted);
+}
+.load-more-wrap {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+.load-more-btn {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--paper);
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.load-more-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+@media (max-width: 960px) {
+    ul.index {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 640px) {
+    ul.index {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -738,10 +865,12 @@
                 
                 <a href="/showcase/">Work</a>
                 <div class="nav-drop">
-                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><path d="m6 9 6 6 6-6"/></svg></button>
                     <div class="nav-drop-menu" role="menu">
                         <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
                         <div class="nav-drop-sep"></div>
+                        <a href="/tools/link-builder-tool/"><strong>Link Builder Tool</strong><span>Relevant, LLM-rankable link placement</span></a>
+                        <a href="/tools/llm-site-checker/"><strong>LLM Site Checker</strong><span>Score &amp; page counts across 5 LLMs</span></a>
                         <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
                         <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
                         <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
@@ -787,6 +916,9 @@
                 <h2 class="section-title" id="articles-h">Every piece, most recent first</h2>
                 <p class="result-count" id="resultCount" aria-live="polite"></p>
                 <ul class="index" id="postList"></ul>
+                <div class="load-more-wrap" id="loadMoreWrap" hidden>
+                    <button type="button" class="load-more-btn" id="loadMoreBtn">Load More Articles</button>
+                </div>
                 <div class="empty" id="emptyState" hidden>
                     <h3>No articles found</h3>
                     <p>Try adjusting your search or clearing the active filter.</p>
@@ -1682,19 +1814,39 @@
             (post.publishDate && Date.parse(post.publishDate) <= Date.now())
         );
 
+        const PAGE_SIZE = 12;
+        let visibleLimit = PAGE_SIZE;
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+        function postCoverUrl(post) {
+            if (post.image) return post.image;
+            const slugUrl = String(post.url || '').replace(/\/?$/, '/');
+            return slugUrl + 'cover.png';
+        }
+
         function renderPosts() {
-            postList.innerHTML = livePosts.map(post => `
+            postList.innerHTML = livePosts.map(post => {
+                const imgSrc = postCoverUrl(post);
+                return `
                 <li data-category="${escapeHtml(post.category)}"
                     data-title="${escapeHtml(post.title.toLowerCase())}"
                     data-excerpt="${escapeHtml(post.excerpt.toLowerCase())}">
                     <a href="${escapeHtml(post.url)}">
-                        <span class="title">${escapeHtml(post.title)}</span>
-                        <span class="cat">${escapeHtml(post.category)}</span>
-                        <p class="desc">${escapeHtml(post.excerpt)}</p>
-                        <span class="meta"><time>${escapeHtml(post.date)}</time><span class="sep">·</span>${escapeHtml(post.readTime)}</span>
+                        <div class="post-thumb">
+                            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(post.title)}" loading="lazy"
+                                onerror="if(!this.dataset.t){this.dataset.t='1';this.src=this.src.replace(/cover\.png$/,'cover.jpg');}else if(this.dataset.t==='1'){this.dataset.t='2';this.src=this.src.replace(/cover\.jpg$/,'cover.svg');}else{this.onerror=null;this.src='/og-image.jpg';}">
+                        </div>
+                        <div class="post-body">
+                            <span class="cat">${escapeHtml(post.category)}</span>
+                            <span class="title">${escapeHtml(post.title)}</span>
+                            <p class="desc">${escapeHtml(post.excerpt)}</p>
+                            <span class="meta"><time>${escapeHtml(post.date)}</time><span class="sep">·</span>${escapeHtml(post.readTime)}</span>
+                        </div>
                     </a>
                 </li>
-            `).join('');
+            `;
+            }).join('');
         }
 
         // ---- Render category filter buttons ----
@@ -1705,24 +1857,46 @@
             `).join('');
         }
 
-        // ---- Apply filters (show/hide) ----
+        // ---- Apply filters (show/hide with Load More pagination) ----
         function applyFilters() {
             const q = searchQuery.trim().toLowerCase();
-            let visible = 0;
+            let matchedTotal = 0;
+            let shownCount = 0;
             postList.querySelectorAll('li').forEach(li => {
                 const matchCat = activeCategory === 'All' || li.dataset.category === activeCategory;
                 const matchSearch = !q ||
                     li.dataset.title.includes(q) ||
                     li.dataset.excerpt.includes(q);
-                const show = matchCat && matchSearch;
-                li.hidden = !show;
-                if (show) visible++;
+                const matches = matchCat && matchSearch;
+                if (matches) {
+                    matchedTotal++;
+                    if (matchedTotal <= visibleLimit) {
+                        li.hidden = false;
+                        shownCount++;
+                    } else {
+                        li.hidden = true;
+                    }
+                } else {
+                    li.hidden = true;
+                }
             });
 
-            emptyState.hidden = visible !== 0;
-            resultCount.textContent = visible === 1
-                ? '1 article'
-                : visible + ' articles';
+            emptyState.hidden = matchedTotal !== 0;
+            if (matchedTotal === 0) {
+                resultCount.textContent = '0 articles';
+            } else if (shownCount < matchedTotal) {
+                resultCount.textContent = `Showing ${shownCount} of ${matchedTotal} articles`;
+            } else {
+                resultCount.textContent = matchedTotal === 1 ? '1 article' : `${matchedTotal} articles`;
+            }
+
+            if (loadMoreWrap && loadMoreBtn) {
+                const remaining = matchedTotal - shownCount;
+                loadMoreWrap.hidden = remaining <= 0;
+                if (remaining > 0) {
+                    loadMoreBtn.textContent = `Load More (${Math.min(PAGE_SIZE, remaining)} of ${remaining} remaining)`;
+                }
+            }
 
             filtersEl.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.setAttribute('aria-pressed', btn.dataset.filter === activeCategory ? 'true' : 'false');
@@ -1750,12 +1924,14 @@
             const btn = e.target.closest('.filter-btn');
             if (!btn) return;
             activeCategory = btn.dataset.filter;
+            visibleLimit = PAGE_SIZE;
             applyFilters();
             syncUrl();
         });
 
         searchInput.addEventListener('input', () => {
             searchQuery = searchInput.value;
+            visibleLimit = PAGE_SIZE;
             applyFilters();
             syncUrl();
         });
@@ -1764,9 +1940,17 @@
             activeCategory = 'All';
             searchQuery = '';
             searchInput.value = '';
+            visibleLimit = PAGE_SIZE;
             applyFilters();
             syncUrl();
         });
+
+        if (loadMoreBtn) {
+            loadMoreBtn.addEventListener('click', () => {
+                visibleLimit += PAGE_SIZE;
+                applyFilters();
+            });
+        }
 
         // ---- Init: read ?category= and ?q= params ----
         (function init() {
@@ -1816,9 +2000,10 @@
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
   });
   document.addEventListener('click',function(e){document.querySelectorAll('.nav-drop.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-drop.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-drop.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');});}});
 })();
 </script>
+    <script src="/assets/site-nav.js?v=1" defer></script>
 </body>
 
 </html>

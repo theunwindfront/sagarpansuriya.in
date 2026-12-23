@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /apps/link-builder-extension/
 
 User-agent: PerplexityBot
 Allow: /

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Link Builder</title>
+    <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+    <div class="ext-wrap">
+        <header class="ext-head">
+            <div class="ext-brand-wrap">
+                <img src="./icons/icon32.png" alt="Link Builder icon" class="ext-logo">
+                <div class="ext-brand">Link<span>Builder</span></div>
+            </div>
+            <span id="pagePill" class="ext-page-pill">Current Tab</span>
+        </header>
+
+        <!-- Single-line AI Bar -->
+        <div class="ai-bar" id="aiBar">
+            <div class="ai-row">
+                <div class="ai-left">
+                    <span>✦ AI</span>
+                    <span id="aiStatus" class="pill warn">Off</span>
+                </div>
+                <div class="ai-actions">
+                    <button type="button" id="aiInfoBtn" class="btn sm">▸ Info</button>
+                    <button type="button" id="aiOnBtn" class="btn sm">Turn On</button>
+                    <button type="button" id="aiOffBtn" class="btn sm hidden">Turn Off</button>
+                </div>
+            </div>
+            <p id="aiInfo" class="ai-info hidden">
+                • Finds the most relevant body paragraph on this page.<br>
+                • Skips first paragraphs, quick summaries, intros, FAQs &amp; conclusions.<br>
+                • Suggests natural placements without changing existing brand names.
+            </p>
+        </div>
+
+        <form id="scanForm" autocomplete="off" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="field">
+                <label for="anchorInput">1 · Anchor Text</label>
+                <input id="anchorInput" type="text" placeholder="e.g. CRM software" required>
+            </div>
+            <div class="field">
+                <label for="linkToInput">2 · Link To (Target URL)</label>
+                <input id="linkToInput" type="url" placeholder="https://www.hubspot.com/products/crm" required>
+            </div>
+            <details class="opt-details">
+                <summary>Optional: Target search query</summary>
+                <div class="field">
+                    <input id="queryInput" type="text" placeholder="e.g. best CRM software for sales teams">
+                </div>
+            </details>
+            <div class="scan-row">
+                <button type="submit" id="scanBtn" class="btn primary">Scan This Page →</button>
+                <button type="button" id="clearBtn" class="btn" title="Clear highlights">Clear</button>
+            </div>
+        </form>
+
+        <div id="errBox" class="err-box hidden"></div>
+
+        <div id="resultWrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+            <div id="rulesRow" class="rules-row"></div>
+            <div id="top3Row" class="top3-row"></div>
+            <div id="resultCard" class="result-card"></div>
+        </div>
+    </div>
+
+    <script src="./engine.min.js"></script>
+    <script src="./popup.js"></script>
+</body>
+</html>

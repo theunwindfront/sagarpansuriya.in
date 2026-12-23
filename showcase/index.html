@@ -118,7 +118,7 @@
             --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-            --measure: 60rem;
+            --measure: 74rem;
             accent-color: var(--accent);
         }
 
@@ -305,67 +305,37 @@
             border-color: currentColor;
         }
 
-        /* ---- Project cards (2-column grid with thumbnails) ---- */
+        /* ---- Project cards ---- */
         .work {
             list-style: none;
             margin: 0;
             padding: 0;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.25rem;
-        }
-
-        @media (max-width: 48rem) {
-            .work {
-                grid-template-columns: 1fr;
-            }
+            border-top: 1px solid var(--line);
         }
 
         .work>li {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            overflow: hidden;
-            display: flex;
-            transition: border-color 0.18s ease, transform 0.18s ease;
-        }
-
-        .work>li:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
+            border-bottom: 1px solid var(--line);
         }
 
         .card {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
+            display: block;
             text-decoration: none;
             color: inherit;
-            padding: 1.25rem;
+            padding: 1.9rem 0.5rem;
+            transition: background 0.18s ease, padding-inline 0.18s ease;
         }
 
-        .card-thumb {
-            aspect-ratio: 16 / 9;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            margin-bottom: 1rem;
-            background: #0e0e0f;
-        }
-
-        .card-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .card:hover {
+            background: var(--panel);
+            padding-inline: 1rem;
         }
 
         .card-head {
             display: flex;
             flex-wrap: wrap;
             align-items: baseline;
-            gap: 0.45rem 0.75rem;
-            margin-bottom: 0.9rem;
+            gap: 0.6rem 1rem;
+            margin-bottom: 1.1rem;
         }
 
         .card-num {
@@ -377,7 +347,7 @@
         .card-title {
             font-family: var(--serif);
             font-weight: 500;
-            font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem);
+            font-size: clamp(1.35rem, 1.1rem + 1vw, 1.7rem);
             line-height: 1.15;
             letter-spacing: -0.01em;
             margin: 0;
@@ -390,21 +360,28 @@
 
         .card-tag {
             font-family: var(--mono);
-            font-size: 0.64rem;
+            font-size: 0.66rem;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             color: var(--muted);
             border: 1px solid var(--line);
             border-radius: 999px;
-            padding: 0.22rem 0.6rem;
+            padding: 0.25rem 0.7rem;
             white-space: nowrap;
         }
 
         .card-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.7rem;
-            margin-bottom: 1rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem 1.75rem;
+            margin-bottom: 1.1rem;
+        }
+
+        @media (max-width: 40rem) {
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
         }
 
         .card-grid dt {
@@ -413,14 +390,14 @@
             text-transform: uppercase;
             letter-spacing: 0.14em;
             color: var(--accent);
-            margin: 0 0 0.2rem;
+            margin: 0 0 0.35rem;
         }
 
         .card-grid dd {
             margin: 0;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             color: var(--muted);
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         .card-grid dd.impact {
@@ -429,8 +406,6 @@
         }
 
         .card-cta {
-            margin-top: auto;
-            padding-top: 0.4rem;
             font-family: var(--mono);
             font-size: 0.72rem;
             text-transform: uppercase;
@@ -740,6 +715,140 @@
 .cat-tab:hover,.cat-tab.active{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,var(--panel));}
 .cat-section[hidden]{display:none;}
 </style>
+    <link rel="stylesheet" href="/assets/site-nav.css?v=4">
+<style id="showcase-grid-thumbs-css">
+/* Match homepage .feat-card aesthetic in a crisp 3-column grid */
+ul.work {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+}
+ul.work > li {
+    display: flex !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+ul.work > li > a.card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    padding: 1.15rem !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 14px !important;
+    background: var(--panel) !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    overflow: hidden !important;
+    transition: border-color 0.18s ease, transform 0.18s ease !important;
+}
+ul.work > li > a.card:hover {
+    border-color: var(--accent) !important;
+    transform: translateY(-2px);
+}
+ul.work .card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-bottom: 0.9rem;
+    background: #0e0e0f;
+}
+ul.work .card-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+ul.work > li > a.card:hover .card-thumb img {
+    transform: scale(1.03);
+}
+ul.work .card-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.45rem !important;
+    padding: 0 !important;
+    margin: 0 0 0.55rem !important;
+}
+ul.work .card-num {
+    display: none !important;
+}
+ul.work .card-tag {
+    order: -1;
+    font-family: var(--mono) !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--accent) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    white-space: normal !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.4 !important;
+}
+ul.work .card-title {
+    font-family: var(--serif) !important;
+    font-size: 1.3rem !important;
+    font-weight: 500 !important;
+    line-height: 1.24 !important;
+    color: var(--ink) !important;
+    margin: 0 !important;
+}
+ul.work .card-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.4rem !important;
+    padding: 0 !important;
+    margin: 0 0 0.85rem !important;
+    flex: 1;
+}
+ul.work .card-grid > div:nth-child(n+2) {
+    display: none !important;
+}
+ul.work .card-grid dt {
+    display: none !important;
+}
+ul.work .card-grid dd {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    color: var(--muted) !important;
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+ul.work .card-cta {
+    margin-top: auto !important;
+    padding: 0 !important;
+    font-family: var(--mono) !important;
+    font-size: 0.7rem !important;
+    color: var(--accent) !important;
+}
+@media (max-width: 960px) {
+    ul.work {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 640px) {
+    ul.work {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -752,13 +861,14 @@
             <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
             <nav class="top-nav" aria-label="Primary">
                 <a href="/blog/">Writing</a>
-                
                 <a href="/showcase/" aria-current="page">Work</a>
                 <div class="nav-drop">
-                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><path d="m6 9 6 6 6-6"/></svg></button>
                     <div class="nav-drop-menu" role="menu">
                         <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
                         <div class="nav-drop-sep"></div>
+                        <a href="/tools/link-builder-tool/"><strong>Link Builder Tool</strong><span>Relevant, LLM-rankable link placement</span></a>
+                        <a href="/tools/llm-site-checker/"><strong>LLM Site Checker</strong><span>Score &amp; page counts across 5 LLMs</span></a>
                         <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
                         <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
                         <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
@@ -785,8 +895,9 @@
                 </p>
 
                 <div class="cat-tabs" role="tablist" aria-label="Showcase categories">
-                    <button type="button" class="cat-tab active" data-cat="all">All (14)</button>
+                    <button type="button" class="cat-tab active" data-cat="all">All (18)</button>
                     <button type="button" class="cat-tab" data-cat="projects">Projects (7)</button>
+                    <button type="button" class="cat-tab" data-cat="tools">AI &amp; Business Tools (4)</button>
                     <button type="button" class="cat-tab" data-cat="utilities">Developer Utilities (4)</button>
                     <button type="button" class="cat-tab" data-cat="fun">Fun &amp; Experiments (3)</button>
                 </div>
@@ -801,7 +912,7 @@
                     <!-- Parevda Group -->
                     <li>
                         <a class="card" href="https://parevdagroup.org/" target="_blank" rel="noopener">
-                            <div class="card-thumb"><img src="/showcase/thumbs/parevdagroup.svg" alt="Parevda Group Laravel Statamic NGO website preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/parevdagroup.svg" alt="Parevda Group preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">00</span>
                                 <h3 class="card-title">Parevda Group</h3>
@@ -827,7 +938,7 @@
                     <!-- Virat Gold Palaces -->
                     <li>
                         <a class="card" href="https://viratgoldpalaces.com/" target="_blank" rel="noopener">
-                            <div class="card-thumb"><img src="/showcase/thumbs/viratgoldpalaces.svg" alt="Virat Gold Palaces WordPress WooCommerce e-commerce store preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/viratgoldpalaces.svg" alt="Virat Gold Palaces preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">00</span>
                                 <h3 class="card-title">Virat Gold Palaces</h3>
@@ -853,7 +964,7 @@
                     <!-- Indus-5M Industry Chatbot -->
                     <li>
                         <a class="card" href="/showcase/industry-chatbot/">
-                            <div class="card-thumb"><img src="/showcase/thumbs/industry-chatbot.svg" alt="Indus-5M Industry Chatbot preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/industry-chatbot.svg" alt="Indus-5M Industry Chatbot preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">01</span>
                                 <h3 class="card-title">Indus-5M Industry Chatbot</h3>
@@ -879,7 +990,7 @@
                     <!-- Aushadhi -->
                     <li>
                         <a class="card" href="/showcase/aushadhi/">
-                            <div class="card-thumb"><img src="/showcase/thumbs/aushadhi.svg" alt="Aushadhi offline AI PWA preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/aushadhi.svg" alt="Aushadhi (ઔષધિ) preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">02</span>
                                 <h3 class="card-title">Aushadhi (ઔષધિ)</h3>
@@ -906,6 +1017,7 @@
                     <li>
                         <a class="card" href="https://wordpress.org/plugins/navcrate-menu-manager/" target="_blank"
                             rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/navcrate.svg" alt="Navcrate Menu Manager preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">04</span>
                                 <h3 class="card-title">Navcrate Menu Manager</h3>
@@ -935,7 +1047,7 @@
                     <li>
                         <a class="card" href="https://nativephp.com/plugins/theunwindfront/nativephp-audio"
                             target="_blank" rel="noopener">
-                            <div class="card-thumb"><img src="/showcase/thumbs/nativephp-audio.svg" alt="NativePHP Audio plugin preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/nativephp-audio.svg" alt="NativePHP Audio preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">05</span>
                                 <h3 class="card-title">NativePHP Audio</h3>
@@ -964,7 +1076,7 @@
                     <!-- NativePHP Lab -->
                     <li>
                         <a class="card" href="/nativephp-lab/">
-                            <div class="card-thumb"><img src="/showcase/thumbs/nativephp-lab.svg" alt="NativePHP Lab playground preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/nativephp-lab.svg" alt="NativePHP Lab preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">06</span>
                                 <h3 class="card-title">NativePHP Lab</h3>
@@ -992,16 +1104,132 @@
                 </ul>
             </section>
 
+            <!-- 02 Interactive Business & AI Tools -->
+            <section class="cat-section" data-cat="tools" aria-labelledby="tools-h">
+                <p class="eyebrow"><span>&sect; 02</span> Interactive Diagnostics &amp; ROI Tools</p>
+                <h2 class="section-title" id="tools-h">Tools to scope your next build</h2>
+                <ul class="work">
+                    
+                    <!-- AI Use-Case Finder -->
+                    <li>
+                        <a class="card" href="/tools/ai-use-case-finder/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/ai-use-case-finder.svg" alt="AI Use-Case Finder preview" loading="lazy"></div>
+                            <div class="card-head">
+                                <span class="card-num">01</span>
+                                <h3 class="card-title">AI Use-Case Finder</h3>
+                                <span class="card-tag">Interactive Tool · Workflow Diagram · Lead Capture</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Founders know AI could help their product or ops, but struggle to pinpoint which slow workflow has the highest ROI.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Client-side diagnostic that maps industry, tech stack, and bottleneck into 3 ranked use cases with a 4-step workflow diagram.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Gives prospects an actionable 7-day first step and sends scoped leads directly into my inbox.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Try AI Use-Case Finder <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- AI Readiness Assessment -->
+                    <li>
+                        <a class="card" href="/tools/ai-readiness-assessment/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/ai-readiness-assessment.svg" alt="AI Readiness Assessment preview" loading="lazy"></div>
+                            <div class="card-head">
+                                <span class="card-num">02</span>
+                                <h3 class="card-title">AI Readiness Assessment</h3>
+                                <span class="card-tag">6-Pillar Scorecard · 90-Day Plan</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Teams jump into LLM features without checking data cleanliness, APIs, governance, or human-in-the-loop guardrails.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>12-question weighted scorecard across Strategy, Data, Tech Stack, Process, People, and Governance.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Surfaces the #1 bottleneck and generates a phased 90-day roadmap before discovery calls begin.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Start 2-min assessment <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- AI Savings Calculator -->
+                    <li>
+                        <a class="card" href="/tools/ai-savings-calculator/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/ai-savings-calculator.svg" alt="AI Savings Calculator preview" loading="lazy"></div>
+                            <div class="card-head">
+                                <span class="card-num">03</span>
+                                <h3 class="card-title">AI Savings Calculator</h3>
+                                <span class="card-tag">ROI &amp; Capacity · USD / INR</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Leadership needs hard numbers on hours and payroll lost to repetitive triage, CSV sync, and weekly reporting.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Real-time slider calculator with USD/INR currency switching, breakdown bars, and FTE capacity recovery math.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Turns vague operational pain into concrete annual savings and payback timelines.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Calculate AI savings <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+
+                    <!-- Build vs. Buy Calculator -->
+                    <li>
+                        <a class="card" href="/tools/build-vs-buy-calculator/">
+                            <div class="card-thumb"><img src="/showcase/thumbs/build-vs-buy-calculator.svg" alt="Build vs. Buy & SaaS Sprawl preview" loading="lazy"></div>
+                            <div class="card-head">
+                                <span class="card-num">04</span>
+                                <h3 class="card-title">Build vs. Buy &amp; SaaS Sprawl</h3>
+                                <span class="card-tag">3-Year TCO · Break-Even</span>
+                            </div>
+                            <dl class="card-grid">
+                                <div>
+                                    <dt>Challenge</dt>
+                                    <dd>Growing teams bleed budget on per-seat SaaS renewals without knowing when a focused custom build pays off.</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Multi-year Total Cost of Ownership model factoring seat count, annual SaaS price hikes, MVP build, and maintenance.</dd>
+                                </div>
+                                <div>
+                                    <dt>Impact</dt>
+                                    <dd class="impact">Identifies the exact break-even month and qualifies custom product &amp; internal tool builds.</dd>
+                                </div>
+                            </dl>
+                            <span class="card-cta">Compare Build vs. Buy <span class="arr">&rarr;</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
             <!-- 03 Developer Utilities -->
             <section class="cat-section" data-cat="utilities" aria-labelledby="utils-h">
-                <p class="eyebrow"><span>&sect; 02</span> Developer Utilities</p>
+                <p class="eyebrow"><span>&sect; 03</span> Developer Utilities</p>
                 <h2 class="section-title" id="utils-h">Browser &amp; framework tools</h2>
                 <ul class="work">
                     <!-- SafePaste AI Extension -->
                     <li>
                         <a class="card" href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank"
                             rel="noopener">
-                            <div class="card-thumb"><img src="/showcase/thumbs/safepaste.svg" alt="SafePaste privacy scrubber preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/safepaste.svg" alt="SafePaste preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">03</span>
                                 <h3 class="card-title">SafePaste</h3>
@@ -1030,7 +1258,7 @@
                     <!-- Tailwind CSS Contrast Checker Plugin -->
                     <li>
                         <a class="card" href="/showcase/tailwindcss-contrast-checker/">
-                            <div class="card-thumb"><img src="/showcase/thumbs/contrast-checker.svg" alt="Tailwind CSS Contrast Checker preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/contrast-checker.svg" alt="Contrast Checker preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">07</span>
                                 <h3 class="card-title">Contrast Checker</h3>
@@ -1060,7 +1288,7 @@
                     <li>
                         <a class="card" href="https://github.com/theunwindfront/laravel-blade-variants" target="_blank"
                             rel="noopener">
-                            <div class="card-thumb"><img src="/showcase/thumbs/blade-variants.svg" alt="Laravel Blade Variants plugin preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/blade-variants.svg" alt="Blade Variants preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">08</span>
                                 <h3 class="card-title">Blade Variants</h3>
@@ -1087,7 +1315,7 @@
                     <li>
                         <a class="card" href="https://github.com/theunwindfront/tailwindcss-fluid-scale" target="_blank"
                             rel="noopener">
-                            <div class="card-thumb"><img src="/showcase/thumbs/fluid-scale.svg" alt="Tailwind CSS Fluid Scale plugin preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/fluid-scale.svg" alt="Fluid Scale preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">09</span>
                                 <h3 class="card-title">Fluid Scale</h3>
@@ -1117,13 +1345,14 @@
 
             <!-- 04 Fun & Experiments -->
             <section class="cat-section" data-cat="fun" aria-labelledby="fun-h">
-                <p class="eyebrow"><span>&sect; 03</span> Fun &amp; Experiments</p>
+                <p class="eyebrow"><span>&sect; 04</span> Fun &amp; Experiments</p>
                 <h2 class="section-title" id="fun-h">Games &amp; creative builds</h2>
                 <ul class="work">
                     <!-- PenguinUI Arena -->
                     <li>
                         <a class="card" href="https://github.com/theunwindfront" target="_blank"
                             rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/penguinui-arena.svg" alt="PenguinUI Arena preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">10</span>
                                 <h3 class="card-title">PenguinUI Arena</h3>
@@ -1153,6 +1382,7 @@
                     <li>
                         <a class="card" href="https://play.google.com/store/apps/details?id=com.snakereborn.app"
                             target="_blank" rel="noopener">
+                            <div class="card-thumb"><img src="/showcase/thumbs/snake-reborn.svg" alt="Snake Reborn preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">11</span>
                                 <h3 class="card-title">Snake Reborn</h3>
@@ -1180,7 +1410,7 @@
                     <!-- Unwind 2048 -->
                     <li>
                         <a class="card" href="/showcase/2048/">
-                            <div class="card-thumb"><img src="/showcase/thumbs/unwind-2048.svg" alt="Unwind 2048 game preview" width="800" height="450" loading="lazy"></div>
+                            <div class="card-thumb"><img src="/showcase/thumbs/unwind-2048.svg" alt="Unwind 2048 preview" loading="lazy"></div>
                             <div class="card-head">
                                 <span class="card-num">12</span>
                                 <h3 class="card-title">Unwind 2048</h3>
@@ -1208,7 +1438,7 @@
 
             <!-- Open source -->
             <section aria-labelledby="os-h">
-                <p class="eyebrow"><span>&sect; 04</span> Open Source</p>
+                <p class="eyebrow"><span>&sect; 05</span> Open Source</p>
                 <h2 class="section-title" id="os-h">Built in the open</h2>
                 <p class="os-note">
                     Most of the work above ships as open source across the
@@ -1309,6 +1539,7 @@
   });
 })();
 </script>
+    <script src="/assets/site-nav.js?v=1" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,46 @@
+/* Non-intrusive in-page highlight styles for Link Builder Extension */
+
+.lbe-highlight {
+    outline: 2.5px solid #2563eb !important;
+    outline-offset: 6px !important;
+    border-radius: 6px !important;
+    background-color: rgba(37, 99, 235, 0.06) !important;
+    transition: background-color 0.25s ease, outline-color 0.25s ease !important;
+    position: relative !important;
+    scroll-margin-top: 110px !important;
+}
+
+.lbe-highlight-badge {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    z-index: 2147483646;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.lbe-live-mark {
+    background: #dbeafe !important;
+    color: #0f172a !important;
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+.lbe-live-mark a {
+    color: #1d4ed8 !important;
+    text-decoration: underline !important;
+    font-weight: 700 !important;
+}

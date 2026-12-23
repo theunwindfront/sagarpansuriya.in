@@ -110,7 +110,7 @@
             --serif: "Newsreader", Georgia, serif;
             --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-            --measure: 60rem;
+            --measure: 74rem;
             accent-color: var(--accent);
         }
 
@@ -517,6 +517,7 @@
 .nav-drop-sep{display:none;}
 @media (max-width:640px){.nav-drop-menu{right:0;width:min(90vw,20rem);grid-template-columns:1fr;}}
 </style>
+    <link rel="stylesheet" href="/assets/site-nav.css?v=4">
 </head>
 
 <body>
@@ -533,10 +534,12 @@
                 
                 <a href="/showcase/">Work</a>
                 <div class="nav-drop">
-                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><path d="m6 9 6 6 6-6"/></svg></button>
                     <div class="nav-drop-menu" role="menu">
                         <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
                         <div class="nav-drop-sep"></div>
+                        <a href="/tools/link-builder-tool/"><strong>Link Builder Tool</strong><span>Relevant, LLM-rankable link placement</span></a>
+                        <a href="/tools/llm-site-checker/"><strong>LLM Site Checker</strong><span>Score &amp; page counts across 5 LLMs</span></a>
                         <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
                         <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
                         <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
@@ -677,6 +680,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-drop.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
 })();
 </script>
+    <script src="/assets/site-nav.js?v=1" defer></script>
 </body>
 
 </html>

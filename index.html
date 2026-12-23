@@ -267,7 +267,7 @@
             --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-            --measure: 46rem;
+            --measure: 74rem;
             accent-color: var(--accent);
         }
 
@@ -295,7 +295,7 @@
             background: var(--paper);
             color: var(--ink);
             font-family: var(--sans);
-            font-size: clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+            font-size: clamp(1.06rem, 1rem + 0.25vw, 1.15rem);
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
@@ -730,8 +730,13 @@
         /* ---- Links grid ---- */
         .links {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-            gap: 0.5rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+        @media (max-width: 640px) {
+            .links {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .links a {
@@ -1253,6 +1258,65 @@
 .nav-drop-sep{display:none;}
 @media (max-width:640px){.nav-drop-menu{right:0;width:min(90vw,20rem);grid-template-columns:1fr;}}
 </style>
+<style id="home-upgrade-css">
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;}
+.hero .lede{font-size:clamp(1.15rem,1.9vw,1.38rem);line-height:1.6;}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,0.9fr);gap:clamp(1.5rem,4vw,2.75rem);align-items:center;}
+@media (max-width:54rem){.hero-grid{grid-template-columns:1fr;}}
+.hero-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:1.15rem;}
+.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.85rem;}
+.hero-stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0.95rem 1rem;}
+.hero-stat .n{display:block;font-family:var(--serif);font-size:1.95rem;line-height:1.1;color:var(--ink);}
+.hero-stat .l{display:block;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:0.25rem;}
+.hero-meta{font-size:1.02rem;color:var(--muted);border-top:1px solid var(--line);padding-top:0.95rem;line-height:1.6;}
+.hero-meta strong{color:var(--ink);}
+.hero-sublinks{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.1rem;font-family:var(--mono);font-size:0.84rem;letter-spacing:0.06em;text-transform:uppercase;}
+.hero-sublinks a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;}
+.hero-sublinks a:hover{color:var(--ink);border-color:var(--accent);}
+.eyebrow{font-size:0.8rem;}
+.top-nav{font-size:0.82rem;}
+.feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;}
+@media (max-width:46rem){.feat-grid{grid-template-columns:1fr;}}
+.feat-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.3rem;text-decoration:none;color:inherit;transition:border-color .18s ease,transform .18s ease;}
+.feat-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.feat-thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-bottom:0.95rem;background:#0e0e0f;}
+.feat-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.feat-tag{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;}
+.feat-card h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.2;margin:0 0 0.5rem;}
+.feat-card p{margin:0;font-size:1.04rem;color:var(--muted);line-height:1.6;}
+.home-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;}
+@media (max-width:46rem){.home-tools-grid{grid-template-columns:1fr;}}
+.home-tool{display:flex;flex-direction:column;gap:0.45rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.35rem;text-decoration:none;color:inherit;transition:border-color .18s ease,transform .18s ease;}
+.home-tool:hover{border-color:var(--accent);transform:translateY(-2px);}
+.home-tool .k{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);}
+.home-tool h3{font-family:var(--serif);font-weight:500;font-size:1.38rem;margin:0;}
+.home-tool p{margin:0;font-size:1.02rem;color:var(--muted);line-height:1.6;}
+.srv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;}
+@media (max-width:52rem){.srv-grid{grid-template-columns:1fr;}}
+.srv-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.4rem;display:flex;flex-direction:column;gap:0.55rem;}
+.srv-card .k{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);}
+.srv-card h3{font-family:var(--serif);font-weight:500;font-size:1.38rem;margin:0;}
+.srv-card p{margin:0;font-size:1.02rem;color:var(--muted);line-height:1.6;}
+.index .title{font-size:1.18rem;}
+.index .meta{font-size:0.82rem;}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;}
+.sec-head .section-title{margin:0;}
+.sec-link{font-family:var(--mono);font-size:0.82rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+.sec-link:hover{border-color:currentColor;}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;}
+@media (max-width:54rem){.quotes{grid-template-columns:1fr;}}
+.endorse{position:relative;background:color-mix(in srgb,var(--accent) 5%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));border-radius:14px;padding:1.65rem 1.5rem 1.45rem;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:1.15rem;box-shadow:0 10px 28px rgba(0,0,0,0.04);transition:border-color .18s ease,transform .18s ease;}
+.endorse:hover{border-color:var(--accent);transform:translateY(-2px);}
+.endorse::before{content:"“";font-family:var(--serif);font-size:3.2rem;line-height:0.6;color:var(--accent);opacity:0.65;display:block;margin-bottom:0.2rem;}
+.endorse p{margin:0;font-family:var(--serif);font-size:1.16rem;line-height:1.6;color:var(--ink);font-style:italic;}
+.endorse cite{font-style:normal;font-family:var(--mono);font-size:0.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:0.85rem;display:block;}
+.endorse cite strong{display:block;color:var(--ink);font-family:var(--sans);font-size:0.96rem;font-weight:600;margin-bottom:0.15rem;}
+.links a{font-size:0.92rem;padding:0.75rem 1.05rem;}
+.refresh-spotlight p{font-size:1.04rem;line-height:1.6;}
+.refresh-pill{font-size:0.76rem;}
+footer{font-size:0.84rem;}
+</style>
+    <link rel="stylesheet" href="/assets/site-nav.css?v=4">
 </head>
 
 <body>
@@ -1268,10 +1332,12 @@
                 
                 <a href="/showcase/">Work</a>
                 <div class="nav-drop">
-                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools ▾</button>
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><path d="m6 9 6 6 6-6"/></svg></button>
                     <div class="nav-drop-menu" role="menu">
                         <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
                         <div class="nav-drop-sep"></div>
+                        <a href="/tools/link-builder-tool/"><strong>Link Builder Tool</strong><span>Relevant, LLM-rankable link placement</span></a>
+                        <a href="/tools/llm-site-checker/"><strong>LLM Site Checker</strong><span>Score &amp; page counts across 5 LLMs</span></a>
                         <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
                         <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
                         <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
@@ -1289,182 +1355,142 @@
         <main>
             <!-- Hero -->
             <section class="hero reveal" aria-labelledby="hero-title">
-                <span class="status"><span class="dot"></span> Available for architecture &amp; strategy</span>
-                <h1 id="hero-title">Sagar Pansuriya<br><span class="accent">architects systems that scale.</span></h1>
-                <p class="lede">
-                    Technical Architect with <strong>10+ years</strong> of experience. I specialize in scaling
-                    <strong>SaaS &amp; enterprise content platforms</strong> using <a href="https://laravel.com"
-                        target="_blank" rel="noopener" class="techlink">Laravel</a>, <a href="https://wordpress.org"
-                        target="_blank" rel="noopener" class="techlink">WordPress</a>, and
-                    <a href="https://nativephp.com" target="_blank" rel="noopener"
-                        style="color:inherit;border-bottom:1px solid var(--accent)">NativePHP</a>.
-                    Proven results for products handling millions of users.
-                </p>
-                <div class="hero-actions">
-                    <button type="button" class="btn primary" id="openContact">Book a strategy call</button>
-                    <a class="btn" href="/showcase/">View work</a>
-                    <a class="btn" href="/cv/">Read CV</a>
-                    <a class="btn" href="/showcase/2048/">Take a break · 2048</a>
-                </div>
-            </section>
-
-            <!-- Open to work -->
-            <section class="reveal" aria-labelledby="open-work-h" style="margin-block: clamp(2rem, 5vw, 3.25rem);">
-                <p class="eyebrow"><span>&sect; Available</span> Open to work</p>
-                <h2 class="section-title" id="open-work-h">Available for your next build or leadership role</h2>
-                <div class="open-work-card">
+                <div class="hero-grid">
                     <div>
-                        <span class="open-work-pill"><span class="dot"></span> Open to work · 2026</span>
-                        <h3>Technical Lead, Forward Deployed Engineer, or Software Architect</h3>
-                        <p>
-                            Looking for full-time engineering leadership and dedicated client-facing FDE roles (remote worldwide or hybrid in Ahmedabad)
-                            as well as fractional architecture advisory and performance audits for SaaS and AI-powered teams.
+                        <span class="status"><span class="dot"></span> Available for architecture, FDE &amp; product builds</span>
+                        <h1 id="hero-title">Sagar Pansuriya<br><span class="accent">architects systems that scale.</span></h1>
+                        <p class="lede">
+                            Technical Lead &amp; Software Architect with <strong>10+ years</strong> shipping production platforms in
+                            <a href="https://laravel.com" target="_blank" rel="noopener" class="techlink">Laravel</a>,
+                            <a href="https://statamic.com" target="_blank" rel="noopener" class="techlink">Statamic</a>,
+                            <a href="https://wordpress.org" target="_blank" rel="noopener" class="techlink">WordPress</a>,
+                            <a href="https://nativephp.com" target="_blank" rel="noopener" class="techlink">NativePHP</a>, and applied AI.
                         </p>
-                        <div class="open-work-tags">
-                            <span>Full-time / FDE / Advisory</span>
-                            <span>Remote Worldwide</span>
-                            <span>Laravel · WordPress · Statamic · React</span>
-                            <span>AI &amp; Performance</span>
+                        <div class="hero-actions">
+                            <button type="button" class="btn primary" id="openContact">Book a strategy call</button>
+                            <a class="btn" href="/tools/ai-use-case-finder/">AI Use-Case Finder &rarr;</a>
+                        </div>
+                        <div class="hero-sublinks">
+                            <a href="/showcase/">Explore 14+ builds &rarr;</a>
+                            <a href="/services/">Consulting &amp; retainers &rarr;</a>
+                            <a href="/cv/">Read CV &rarr;</a>
                         </div>
                     </div>
-                    <div class="open-work-actions">
-                        <a class="btn primary" href="mailto:pansuriya.sagar94@gmail.com">Email me</a>
-                        <a class="btn" href="/cv/">Read CV &rarr;</a>
-                    </div>
+
+                    <aside class="hero-card" aria-label="Experience snapshot">
+                        <div class="hero-stats">
+                            <div class="hero-stat"><span class="n">10+</span><span class="l">Years in production</span></div>
+                            <div class="hero-stat"><span class="n">100+</span><span class="l">Web apps shipped</span></div>
+                            <div class="hero-stat"><span class="n">14+</span><span class="l">Showcase &amp; OSS builds</span></div>
+                            <div class="hero-stat"><span class="n"><!-- home-blog-count:start -->72<!-- home-blog-count:end --></span><span class="l">Published tech guides</span></div>
+                        </div>
+                        <div class="hero-meta">
+                            <strong>Technical Lead &amp; Forward Deployed Engineer</strong><br>
+                            5+ years as a dedicated client-facing architect for international teams. Based in Ahmedabad, India — working worldwide.
+                        </div>
+                    </aside>
                 </div>
             </section>
 
-            <!-- Profile ledger -->
-            <section aria-labelledby="profile-h">
-                <p class="eyebrow"><span>&sect; 01</span> Profile</p>
-                <h2 class="section-title" id="profile-h">A backend-leaning architect who ships</h2>
-                <div class="ledger">
-                    <div class="row"><span class="k">Role</span>
-                        <p class="v">Technical Lead &amp; Frontend Architect at <a href="https://acquaintsofttech.com"
-                                target="_blank" rel="noopener">Acquaint Softtech</a>. Spent 5 years as a Dedicated / Forward Deployed Engineer for a <strong>well-known Malta-based organization</strong>, while managing another similar dedicated client profile with team members.</p>
-                    </div>
-                    <div class="row"><span class="k">Focus</span>
-                        <p class="v">Software architecture, WordPress (Roots Sage / Trellis), Statamic, Laravel, React, Docker &amp; Lando, AI skill development (Claude, Antigravity), and scaling SaaS &amp; content platforms.</p>
-                    </div>
-                    <div class="row"><span class="k">Building</span>
-                        <p class="v"><a href="/nativephp-lab/">NativePHP Lab</a>, <a href="/showcase/industry-chatbot/">Indus-5M</a> (5.52M LLM), <a href="/showcase/aushadhi/">Aushadhi</a> (AI Vision PWA), and <a href="/showcase/safepaste/SafePaste-presentation.pdf" target="_blank" rel="noopener">SafePaste</a>.</p>
-                    </div>
-                    <div class="row"><span class="k">Writing</span>
-                        <p class="v">The <a href="/blog/">Architecture Journal</a> — deep dives on <a
-                                href="https://laravel.com" target="_blank" rel="noopener" class="techlink">Laravel</a>,
-                            performance, and modern frontend.</p>
-                    </div>
-                    <div class="row"><span class="k">Based in</span>
-                        <p class="v">Ahmedabad, India — working worldwide.</p>
-                    </div>
-                    <div class="row"><span class="k">Open to</span>
-                        <p class="v">Full-time Technical Lead / Architect roles, technical consulting &amp; open-source collaboration.</p>
-                    </div>
+            <!-- 01 Featured Work -->
+            <section aria-labelledby="work-h">
+                <p class="eyebrow"><span>&sect; 01</span> Featured Work</p>
+                <div class="sec-head">
+                    <h2 class="section-title" id="work-h">Recent production builds</h2>
+                    <a class="sec-link" href="/showcase/">View all 14+ projects &rarr;</a>
+                </div>
+                <div class="feat-grid">
+                    <a class="feat-card" href="https://parevdagroup.org/" target="_blank" rel="noopener">
+                        <div class="feat-thumb"><img src="/showcase/thumbs/parevdagroup.svg" alt="Parevda Group Laravel Statamic NGO website" width="800" height="450" loading="lazy"></div>
+                        <span class="feat-tag">NGO Platform · Laravel + Statamic</span>
+                        <h3>Parevda Group</h3>
+                        <p>Fast, flat-file Statamic CMS platform built on Laravel &amp; Tailwind CSS for publishing community initiatives and events.</p>
+                    </a>
+                    <a class="feat-card" href="https://viratgoldpalaces.com/" target="_blank" rel="noopener">
+                        <div class="feat-thumb"><img src="/showcase/thumbs/viratgoldpalaces.svg" alt="Virat Gold Palaces WordPress WooCommerce e-commerce store" width="800" height="450" loading="lazy"></div>
+                        <span class="feat-tag">E-Commerce · WordPress + WooCommerce</span>
+                        <h3>Virat Gold Palaces</h3>
+                        <p>High-trust jewelry &amp; gold e-commerce storefront engineered for mobile catalog browsing, SEO, and online orders.</p>
+                    </a>
+                    <a class="feat-card" href="https://wordpress.org/plugins/navcrate-menu-manager/" target="_blank" rel="noopener">
+                        <div class="feat-thumb"><img src="/showcase/thumbs/navcrate.svg" alt="Navcrate Menu Manager WordPress plugin" width="800" height="450" loading="lazy"></div>
+                        <span class="feat-tag">WordPress Plugin · Published on WP.org</span>
+                        <h3>Navcrate Menu Manager</h3>
+                        <p>Bulk WordPress navigation editor built to manage, reorder, and organize large multi-level menus cleanly without tedious drag-and-drop.</p>
+                    </a>
+                    <a class="feat-card" href="https://nativephp.com/plugins/theunwindfront/nativephp-audio" target="_blank" rel="noopener">
+                        <div class="feat-thumb"><img src="/showcase/thumbs/nativephp-audio.svg" alt="NativePHP Audio official plugin" width="800" height="450" loading="lazy"></div>
+                        <span class="feat-tag">Official Plugin · NativePHP Ecosystem</span>
+                        <h3>NativePHP Audio</h3>
+                        <p>Native iOS and Android audio playback controls exposed to Laravel &amp; NativePHP apps for smooth, reliable mobile media experiences.</p>
+                    </a>
                 </div>
             </section>
 
-            <!-- Metrics -->
-            <section aria-labelledby="impact-h">
-                <p class="eyebrow"><span>&sect; 02</span> Impact</p>
-                <h2 class="section-title" id="impact-h">By the numbers</h2>
-                <div class="metrics">
-                    <div><span class="n">10+</span><span class="l">Years in production</span></div>
-                    <div><span class="n">100+</span><span class="l">Web apps shipped</span></div>
-                    <div><span class="n">12</span><span class="l">Showcase &amp; OSS builds</span></div>
-                    <div><span class="n"><!-- home-blog-count:start -->72<!-- home-blog-count:end --></span><span class="l">Published tech guides</span></div>
+            <!-- 02 Interactive Tools -->
+            <section aria-labelledby="tools-h">
+                <p class="eyebrow"><span>&sect; 02</span> Interactive Diagnostics</p>
+                <div class="sec-head">
+                    <h2 class="section-title" id="tools-h">Scope your AI &amp; product roadmap</h2>
+                    <a class="sec-link" href="/tools/">Open Tools Hub &rarr;</a>
+                </div>
+                <div class="home-tools-grid">
+                    <a class="home-tool" href="/tools/ai-use-case-finder/">
+                        <span class="k">01 · Workflow Diagnostic</span>
+                        <h3>AI Use-Case Finder</h3>
+                        <p>Describe one slow workflow and get 3 ranked automation ideas with a visual workflow diagram and 7-day first step.</p>
+                    </a>
+                    <a class="home-tool" href="/tools/ai-readiness-assessment/">
+                        <span class="k">02 · 6-Pillar Scorecard</span>
+                        <h3>AI Readiness Assessment</h3>
+                        <p>Score Strategy, Data, Tech Stack, Process, People, and Governance in 2 minutes for a tailored 90-day plan.</p>
+                    </a>
+                    <a class="home-tool" href="/tools/ai-savings-calculator/">
+                        <span class="k">03 · ROI Calculator</span>
+                        <h3>AI Savings Calculator</h3>
+                        <p>Estimate annual hours, payroll capacity, and FTEs recovered by automating repetitive team workflows.</p>
+                    </a>
+                    <a class="home-tool" href="/tools/build-vs-buy-calculator/">
+                        <span class="k">04 · TCO &amp; SaaS Sprawl</span>
+                        <h3>Build vs. Buy Calculator</h3>
+                        <p>Compare multi-year per-seat SaaS renewals against building a focused custom product or internal tool.</p>
+                    </a>
                 </div>
             </section>
 
-            <!-- Specializations -->
+            <!-- 03 Services -->
             <section aria-labelledby="spec-h">
-                <p class="eyebrow"><span>&sect; 03</span> Specializations</p>
-                <h2 class="section-title" id="spec-h">What I'm hired to do</h2>
-                <ul class="index">
-                    <li><a href="/showcase/"><span class="num">01</span><span class="title">SaaS scalability
-                                audits</span><span class="meta">Architecture</span><span class="desc">Identify
-                                infrastructure bottlenecks and architect 10x growth paths for SaaS products.</span></a>
-                    </li>
-                    <li><a href="/showcase/"><span class="num">02</span><span class="title">Enterprise CMS
-                                platforms</span><span class="meta">WordPress</span><span class="desc">Modernize legacy
-                                content architectures into secure, decoupled, performant ecosystems.</span></a></li>
-                    <li><a href="/nativephp-lab/"><span class="num">03</span><span class="title">Custom ecosystem
-                                tools</span><span class="meta">NativePHP</span><span class="desc">Developer-first tools
-                                and cross-platform mobile &amp; desktop applications that remove business friction.</span></a></li>
-                    <li><a href="/showcase/"><span class="num">04</span><span class="title">System
-                                optimization</span><span class="meta">Performance</span><span class="desc">Quantifiable
-                                performance engineering for enterprise-grade digital experiences.</span></a></li>
-                    <li><a href="/showcase/"><span class="num">05</span><span class="title">Generative AI &amp;
-                                AI-powered web apps</span><span class="meta">AI / LLMs</span><span class="desc">AI-powered
-                                web applications, custom SLMs (PyTorch/Ollama), Gemini Vision OCR PWAs, AI tools, and MCP servers.</span></a></li>
-                </ul>
+                <p class="eyebrow"><span>&sect; 03</span> Services</p>
+                <div class="sec-head">
+                    <h2 class="section-title" id="spec-h">How we can work together</h2>
+                    <a class="sec-link" href="/services/">View engagement models &rarr;</a>
+                </div>
+                <div class="srv-grid">
+                    <div class="srv-card">
+                        <span class="k">01 · SaaS &amp; Laravel</span>
+                        <h3>Architecture &amp; Scaling Audits</h3>
+                        <p>Unblock database bottlenecks, clean up legacy codebases, and ship reliable Laravel + Livewire/React systems.</p>
+                    </div>
+                    <div class="srv-card">
+                        <span class="k">02 · CMS &amp; E-Commerce</span>
+                        <h3>WordPress, Statamic &amp; WooCommerce</h3>
+                        <p>Enterprise Roots Sage/Bedrock, Statamic flat-file builds, and Core Web Vitals optimization for high-traffic sites.</p>
+                    </div>
+                    <div class="srv-card">
+                        <span class="k">03 · Applied AI &amp; NativePHP</span>
+                        <h3>AI Workflows &amp; Cross-Platform Apps</h3>
+                        <p>Practical RAG pipelines, structured LLM automation, MCP integrations, and NativePHP desktop/mobile apps.</p>
+                    </div>
+                </div>
             </section>
 
-            <!-- Stack -->
-            <section aria-labelledby="stack-h">
-                <p class="eyebrow"><span>&sect; 04</span> Stack</p>
-                <h2 class="section-title" id="stack-h">Tools of the trade</h2>
-                <ul class="tags">
-                    <li><b><a href="https://wordpress.org" target="_blank" rel="noopener"
-                                class="techlink">WordPress</a></b> · Roots (<a href="https://roots.io/sage/" target="_blank" rel="noopener" class="techlink">Sage</a> / <a href="https://roots.io/bedrock/" target="_blank" rel="noopener" class="techlink">Bedrock</a> / <a href="https://roots.io/trellis/" target="_blank" rel="noopener" class="techlink">Trellis</a>)</li>
-                    <li><b><a href="https://statamic.com" target="_blank" rel="noopener"
-                                class="techlink">Statamic</a></b> · Laravel-powered CMS</li>
-                    <li><b><a href="https://laravel.com" target="_blank" rel="noopener" class="techlink">Laravel</a></b>
-                        · backend systems</li>
-                    <li><b><a href="https://nativephp.com" target="_blank" rel="noopener"
-                                class="techlink">NativePHP</a></b> · mobile &amp; desktop apps</li>
-                    <li><b>Frontend JavaScript (ES6+)</b> · DOM &amp; Web APIs</li>
-                    <li><b><a href="https://react.dev" target="_blank" rel="noopener" class="techlink">React</a></b> ·
-                        client side</li>
-                    <li><b><a href="https://nextjs.org" target="_blank" rel="noopener" class="techlink">Next.js</a></b>
-                        · SSR</li>
-                    <li><b><a href="https://www.typescriptlang.org" target="_blank" rel="noopener"
-                                class="techlink">TypeScript</a></b> · robust logic</li>
-                    <li><b><a href="https://tailwindcss.com" target="_blank" rel="noopener" class="techlink">Tailwind
-                                CSS</a></b> · design systems</li>
-                    <li><b><a href="https://alpinejs.dev" target="_blank" rel="noopener"
-                                class="techlink">Alpine.js</a></b> · UI logic</li>
-                    <li class="ai-highlight"><b><a href="/showcase/" class="techlink">Generative AI</a></b> · <a href="/showcase/industry-chatbot/" class="techlink">AI-powered web apps</a></li>
-                    <li class="ai-highlight"><b><a href="https://claude.ai" target="_blank" rel="noopener"
-                                class="techlink">Claude</a> &amp; AI Skill Development</b> · Claude Code &amp; agent workflows</li>
-                    <li><b><a href="https://www.docker.com" target="_blank" rel="noopener"
-                                class="techlink">Docker</a>, <a href="https://lando.dev" target="_blank" rel="noopener" class="techlink">Lando</a> &amp; <a href="https://roots.io/trellis/" target="_blank" rel="noopener" class="techlink">Trellis</a></b> · dev &amp; deploy</li>
-                    <li><b><a href="https://www.jetbrains.com/phpstorm/" target="_blank" rel="noopener"
-                                class="techlink">PhpStorm</a>, <a href="https://code.visualstudio.com" target="_blank" rel="noopener" class="techlink">VS Code</a> &amp; Antigravity</b> · IDEs</li>
-                    <li class="ai-highlight"><b><a href="https://ollama.com/theunwindfront/indus-5m" target="_blank" rel="noopener"
-                                class="techlink">Ollama</a></b> · local LLM inference</li>
-                    <li class="ai-highlight"><b><a href="https://ai.google.dev" target="_blank" rel="noopener"
-                                class="techlink">Gemini API</a></b> · vision OCR &amp; multimodal</li>
-                    <li class="ai-highlight"><b><a href="https://notebooklm.google.com" target="_blank" rel="noopener"
-                                class="techlink">NotebookLM</a></b> · AI research workflows</li>
-                    <li class="ai-highlight"><b><a href="https://cursor.com" target="_blank" rel="noopener"
-                                class="techlink">Cursor</a></b> &amp; <a href="https://openai.com" target="_blank" rel="noopener"
-                                class="techlink">OpenAI</a> · AI dev tools</li>
-                    <li class="ai-highlight"><b><a href="https://pytorch.org" target="_blank" rel="noopener"
-                                class="techlink">PyTorch</a></b> · custom SLMs &amp; GGUF</li>
-                    <li class="ai-highlight"><b><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener"
-                                class="techlink">MCP</a></b> · AI agent context</li>
-                    <li class="ai-highlight"><b><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener"
-                                class="techlink">pgvector</a></b> · RAG &amp; embeddings</li>
-                    <li class="ai-highlight"><b><a href="https://workers.cloudflare.com" target="_blank" rel="noopener"
-                                class="techlink">Cloudflare Workers</a></b> · edge AI proxy</li>
-                </ul>
-            </section>
-
-            <!-- Learning -->
-            <section aria-labelledby="learning-h">
-                <p class="eyebrow"><span>&sect; Learning</span> Currently Exploring</p>
-                <h2 class="section-title" id="learning-h">Sharpening the next edge</h2>
-                <ul class="tags">
-                    <li><b><a href="https://www.rust-lang.org" target="_blank" rel="noopener" class="techlink">Rust</a></b> · systems &amp; compiled tooling</li>
-                    <li><b><a href="https://go.dev" target="_blank" rel="noopener" class="techlink">Go</a></b> · backend services &amp; CLIs</li>
-                    <li class="ai-highlight"><b>AI Tools</b> · <a href="https://claude.ai" target="_blank" rel="noopener" class="techlink">Claude Code</a>, <a href="https://cursor.com" target="_blank" rel="noopener" class="techlink">Cursor</a>, <a href="https://ollama.com" target="_blank" rel="noopener" class="techlink">Ollama</a>, <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener" class="techlink">MCP</a>, <a href="https://pytorch.org" target="_blank" rel="noopener" class="techlink">PyTorch</a> &amp; <a href="https://notebooklm.google.com" target="_blank" rel="noopener" class="techlink">NotebookLM</a></li>
-                </ul>
-            </section>
-
-            <!-- Selected writing -->
+            <!-- 04 Selected writing -->
             <section aria-labelledby="writing-h">
-                <p class="eyebrow"><span>&sect; 05</span> Writing</p>
-                <h2 class="section-title" id="writing-h">From the Architecture Journal</h2>
+                <p class="eyebrow"><span>&sect; 04</span> Writing</p>
+                <div class="sec-head">
+                    <h2 class="section-title" id="writing-h">From the Architecture Journal</h2>
+                    <a class="sec-link" href="/blog/">Read all articles &rarr;</a>
+                </div>
                 <ul class="index">
                     <!-- home-writing:start -->
                     <li><a href="/blog/testing-alpinejs-components/"><span class="num">→</span><span
@@ -1481,41 +1507,31 @@
                     </li>
                     <!-- home-writing:end -->
                 </ul>
-                <p style="margin-top:1.25rem;font-family:var(--mono);font-size:0.78rem;">
-                    <a href="/blog/"
-                        style="color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;">Read all
-                        articles →</a>
-                </p>
             </section>
 
-            <!-- Endorsements -->
+            <!-- 05 Endorsements -->
             <section aria-labelledby="voices-h">
-                <p class="eyebrow"><span>&sect; 06</span> Endorsements</p>
-                <h2 class="section-title" id="voices-h">In others' words</h2>
+                <p class="eyebrow"><span>&sect; 05</span> Endorsements</p>
+                <h2 class="section-title" id="voices-h">In others&apos; words</h2>
                 <div class="quotes">
                     <blockquote class="endorse">
-                        <p>"Sagar brings a unique blend of creativity, technical expertise, and a deep understanding of
-                            user-centered design. His attention to detail ensures that no aspect of a project is
-                            overlooked."</p>
-                        <cite>Chirag Daxini — Technical Project Manager</cite>
+                        <p>Sagar brings a unique blend of creativity, technical expertise, and a deep understanding of user-centered design. His attention to detail ensures that no aspect of a project is overlooked.</p>
+                        <cite><strong>Chirag Daxini</strong>Technical Project Manager</cite>
                     </blockquote>
                     <blockquote class="endorse">
-                        <p>"Exceptionally good with frontend and SaaS CSS. Always ready to accept challenging work and
-                            mixes with the team quickly. A reliable professional who takes full responsibility."</p>
-                        <cite>Wama Sompura — Director, Saawahi IT Solution</cite>
+                        <p>Exceptionally good with frontend and SaaS CSS. Always ready to accept challenging work and mixes with the team quickly. A reliable professional who takes full responsibility.</p>
+                        <cite><strong>Wama Sompura</strong>Director, Saawahi IT Solution</cite>
                     </blockquote>
                     <blockquote class="endorse">
-                        <p>"Extremely talented in <a href="https://www.php.net" target="_blank" rel="noopener"
-                                class="techlink">PHP</a> and frameworks. It was surprising to see him training juniors
-                            so early in his career — a testament to his rapid growth and technical leadership."</p>
-                        <cite>Prof. (Dr) Sridaran Rajagopal — Executive Dean, Marwadi University</cite>
+                        <p>Extremely talented in <a href="https://www.php.net" target="_blank" rel="noopener" class="techlink">PHP</a> and frameworks. It was surprising to see him training juniors so early in his career — a testament to his rapid growth and technical leadership.</p>
+                        <cite><strong>Prof. (Dr) Sridaran Rajagopal</strong>Executive Dean, Marwadi University</cite>
                     </blockquote>
                 </div>
             </section>
 
             <!-- Links -->
             <section aria-labelledby="links-h">
-                <p class="eyebrow"><span>&sect; 07</span> Elsewhere</p>
+                <p class="eyebrow"><span>&sect; 06</span> Elsewhere</p>
                 <h2 class="section-title" id="links-h">Find me online</h2>
                 <div class="links">
                     <a href="https://github.com/theunwindfront" target="_blank" rel="noopener">
@@ -1537,7 +1553,7 @@
                             <path
                                 d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                         </svg>
-                        X / Twitter
+                        X
                     </a>
                     <a href="https://dev-null.sh/@theunwindfront" target="_blank" rel="noopener">
                         <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1723,6 +1739,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-drop.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false');}});});
 })();
 </script>
+    <script src="/assets/site-nav.js?v=1" defer></script>
 </body>
 
 </html>

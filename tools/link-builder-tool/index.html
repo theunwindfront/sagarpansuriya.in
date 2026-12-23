@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5ZMSCJFM');</script>
+    <meta charset="UTF-8">
+    <link rel="llms" href="/llms.txt">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Link Builder Tool — Contextual Placement &amp; LLM-Rankable Engine — Sagar Pansuriya</title>
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#5b5bd6">
+    <meta name="description"
+        content="Find the most relevant paragraph to place any internal or external link. Minified standalone engine avoids first paragraphs and intro sections while optimizing for natural fit and LLM query rankability.">
+    <link rel="canonical" href="https://sagarpansuriya.in/tools/link-builder-tool/">
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        {
+            const pref = localStorage.getItem("color-scheme");
+            if (pref === "light" || pref === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = pref;
+                document.documentElement.dataset.theme = pref;
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../tools.css?v=6">
+    <link rel="stylesheet" href="./link-builder.css">
+    <link rel="stylesheet" href="/assets/site-nav.css?v=4">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <div class="nav-drop is-active">
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
+                        <div class="nav-drop-sep"></div>
+                        <a href="/tools/link-builder-tool/" aria-current="page"><strong>Link Builder Tool</strong><span>Relevant, LLM-rankable link placement</span></a>
+                        <a href="/tools/llm-site-checker/"><strong>LLM Site Checker</strong><span>Score &amp; page counts across 5 LLMs</span></a>
+                        <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
+                        <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
+                        <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
+                        <a href="/tools/build-vs-buy-calculator/"><strong>Build vs. Buy Calculator</strong><span>Compare SaaS sprawl vs. custom build</span></a>
+                    </div>
+                </div>
+                <a href="/services/">Services</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="eyebrow"><span class="dot"></span> Placement &amp; LLM-Rankability Engine</div>
+                <h1>Place every link in the <span class="accent">most relevant paragraph</span>—never the intro.</h1>
+                <p class="lede" style="max-width:none;">
+                    Enter <strong>Link from</strong>, <strong>Anchor text</strong>, and <strong>Link to</strong> URLs.<br>
+                    AI skips intros &amp; duplicates to pick the most <strong>LLM-rankable</strong> spot.
+                </p>
+
+                <form id="lbForm" class="lb-form-card" autocomplete="off">
+                    <div class="lb-form-head">
+                        <h2 class="lb-form-title">Link Placement Finder</h2>
+                        <div class="lb-examples">
+                            <span class="lb-muted-sm">Quick demos:</span>
+                            <button type="button" class="lb-chip" data-preset="hubspot">HubSpot (USA)</button>
+                            <button type="button" class="lb-chip" data-preset="stripe">Stripe (USA)</button>
+                            <a href="./link-builder-extension.zip" download class="lb-chip" style="text-decoration:none;border-color:var(--accent);color:var(--accent);" title="Download Chrome Extension (.zip) — Unzip and load via chrome://extensions Developer mode">⬇ Browser Extension (.zip)</a>
+                        </div>
+                    </div>
+
+                    <div class="lb-ai-bar" id="chromeAiBar" style="margin-top:0; margin-bottom:1.25rem;">
+                        <div class="lb-ai-row">
+                            <div class="lb-ai-left">
+                                <span class="lb-ai-heading">✦ AI Enhancement</span>
+                                <span id="chromeAiStatus" class="lb-rule-pill warn">Off</span>
+                            </div>
+                            <div class="lb-ai-meta">
+                                <button type="button" id="chromeAiInfoBtn" class="lb-chip lb-ai-info-btn" aria-expanded="false" aria-controls="chromeAiNote">▸ Info</button>
+                                <button type="button" id="chromeAiAllowBtn" class="lb-chip lb-ai-allow-btn">Turn On</button>
+                                <button type="button" id="chromeAiDisableBtn" class="lb-chip hidden">Turn Off</button>
+                            </div>
+                        </div>
+                        <p id="chromeAiNote" class="lb-ai-note hidden">
+                            • Finds the most relevant body paragraph for your target link.<br>
+                            • Skips first paragraphs, intros, conclusions, and duplicate links.<br>
+                            • Optimizes natural anchor flow for readers and LLM search visibility.
+                        </p>
+                    </div>
+
+                    <div class="lb-steps-stack">
+                        <div class="field">
+                            <label for="linkFromInput">
+                                <span class="lb-step-num">1</span>
+                                <span>Link from (Source page URLs)</span>
+                            </label>
+                            <textarea id="linkFromInput" rows="2" placeholder="https://blog.hubspot.com/sales/sales-process-guide&#10;https://stripe.com/resources/more/saas-billing-architecture" required></textarea>
+                            <p class="lb-field-hint">Enter 1 URL, or multiple URLs (one per line) to generate a result for each page with the same anchor &amp; target.</p>
+                        </div>
+
+                        <div class="lb-two-col">
+                            <div class="field">
+                                <label for="anchorTextInput">
+                                    <span class="lb-step-num">2</span>
+                                    <span>Anchor text</span>
+                                </label>
+                                <input id="anchorTextInput" type="text" placeholder="e.g. CRM software" required>
+                                <p class="lb-field-hint">The clickable keyword or phrase you want to link.</p>
+                            </div>
+
+                            <div class="field">
+                                <label for="linkToInput">
+                                    <span class="lb-step-num">3</span>
+                                    <span>Link to (Target page URL)</span>
+                                </label>
+                                <input id="linkToInput" type="url" placeholder="https://www.hubspot.com/products/crm" required>
+                                <p class="lb-field-hint">The destination page you are pointing the link to.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="lb-details" id="seoTuningDetails">
+                        <summary>Optional: Target query &amp; page topic (improves LLM ranking score)</summary>
+                        <div class="lb-details-body">
+                            <div class="lb-two-col">
+                                <div class="field">
+                                    <label for="targetQueryInput">Target search query / intent</label>
+                                    <input id="targetQueryInput" type="text" placeholder="e.g. best CRM software for growing sales teams">
+                                </div>
+                                <div class="field">
+                                    <label for="targetTitleInput">Target page title / topic</label>
+                                    <input id="targetTitleInput" type="text" placeholder="e.g. Free CRM Software for Sales & Marketing">
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="lb-details" id="manualPasteDetails">
+                        <summary>Optional: Paste source HTML or article text manually</summary>
+                        <div class="lb-details-body">
+                            <div class="lb-manual-grid">
+                                <div class="field">
+                                    <label for="manualSourceInput">Source article HTML or plain text</label>
+                                    <textarea id="manualSourceInput" rows="6" placeholder="Leave blank to auto-fetch from the URL above. Or paste full article HTML / paragraphs separated by blank lines."></textarea>
+                                </div>
+                                <div class="field">
+                                    <label for="manualTargetMetaInput">Target page meta description / keywords</label>
+                                    <textarea id="manualTargetMetaInput" rows="6" placeholder="Optional summary or keywords of the destination page for stronger semantic matching."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="lb-submit-bar">
+                        <button type="button" id="resetBtn" class="lb-chip">Clear Form</button>
+                        <button type="submit" id="analyzeBtn" class="btn primary lb-submit-btn">
+                            <span class="lb-btn-label">Find Best Link Placement →</span>
+                            <span class="lb-spinner hidden" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="errorBanner" class="lb-error hidden" role="alert"></div>
+            </section>
+
+            <!-- Browser Extension Features & Clickable Showcase (collapsed by default) -->
+            <section class="section" id="extensionSection">
+                <details class="lb-ext-card lb-ext-collapse">
+                    <summary class="lb-ext-summary">
+                        <div class="lb-ext-title-row">
+                            <img src="./images/ext-icon.png" alt="Link Builder Extension Icon" class="lb-ext-icon">
+                            <div>
+                                <h2 class="section-title" style="margin:0;">Browser Extension — Scan Right on Any Open Page</h2>
+                                <p class="lb-muted-sm" style="margin:0.15rem 0 0;">Works directly inside your active Chrome tab with zero CORS or firewall blocks.</p>
+                            </div>
+                        </div>
+                        <div class="lb-ext-summary-actions">
+                            <a href="./link-builder-extension.zip" download class="btn primary" style="text-decoration:none;white-space:nowrap;" onclick="event.stopPropagation();">⬇ Download Extension (.zip)</a>
+                            <span class="lb-ext-toggle-label"></span>
+                        </div>
+                    </summary>
+
+                    <div class="lb-ext-collapse-body">
+                        <div class="lb-ext-features">
+                        <div class="lb-ext-feat"><strong>No CORS / Bot Blocks</strong><span>Reads the live article already loaded in your browser tab.</span></div>
+                        <div class="lb-ext-feat"><strong>Live In-Page Highlight</strong><span>Scrolls straight to the Top 3 best body paragraphs with a badge.</span></div>
+                        <div class="lb-ext-feat"><strong>Preview &amp; Undo</strong><span>Test the link right inside the article with 1-click Undo.</span></div>
+                        <div class="lb-ext-feat"><strong>3 Core Rules Enforced</strong><span>Skips first paragraph, quick summary, intro, FAQ &amp; conclusion.</span></div>
+                        <div class="lb-ext-feat"><strong>Smart Table View</strong><span>Detects HTML tables cleanly and adds a placement note.</span></div>
+                        <div class="lb-ext-feat"><strong>Unlimited Regenerate</strong><span>Cycle natural sentences without touching brand names.</span></div>
+                    </div>
+
+                    <div class="lb-shot-grid">
+                        <button type="button" class="lb-shot-btn" data-shot-src="./images/ext-highlight.png" data-shot-title="Live In-Page Highlight &amp; Light Extension UI">
+                            <img src="./images/ext-highlight.png" alt="Link Builder Chrome extension highlighting the best paragraph on a live webpage" loading="lazy">
+                            <div class="lb-shot-cap"><span>In-Page Highlight Preview</span><span>Click to enlarge ↗</span></div>
+                        </button>
+                        <button type="button" class="lb-shot-btn" data-shot-src="./images/ext-result.png" data-shot-title="Natural Contextual Suggestion (Before / After)">
+                            <img src="./images/ext-result.png" alt="Natural contextual link placement Before and After preview" loading="lazy">
+                            <div class="lb-shot-cap"><span>Before / After Placement</span><span>Click to enlarge ↗</span></div>
+                        </button>
+                    </div>
+
+                    <details class="lb-details lb-install-details">
+                        <summary>How to Install in Chrome (4 quick steps · 30 seconds)</summary>
+                        <div class="lb-details-body">
+                            <ol class="lb-install-steps">
+                                <li>Click <strong>Download Extension (.zip)</strong> above and <strong>unzip/extract</strong> the folder on your computer.</li>
+                                <li>Open a new tab and go to <code>chrome://extensions/</code> <button type="button" id="copyChromeExtUrlBtn" class="lb-chip" style="padding:0.18rem 0.5rem;font-size:0.68rem;">Copy URL</button></li>
+                                <li>Turn ON the <strong>Developer mode</strong> toggle in the top-right corner of Chrome.</li>
+                                <li>Click <strong>Load unpacked</strong> (top-left) and select the extracted <code>link-builder-extension</code> folder. Pin the icon for quick access!</li>
+                            </ol>
+                        </div>
+                    </details>
+                    </div>
+                </details>
+            </section>
+
+            <section id="loadingSection" class="section hidden">
+                <div class="lb-loading">
+                    <div class="lb-ring"></div>
+                    <div>
+                        <strong id="loadingTitle">Running Link Builder Engine…</strong>
+                        <p id="loadingStep" class="lb-muted-sm" style="margin:0.2rem 0 0;">Fetching source page and parsing candidate paragraphs…</p>
+                    </div>
+                </div>
+            </section>
+
+            <div id="resultsSection" class="hidden">
+                <!-- Multi-URL Switcher (shown only when 2+ Link from URLs are entered) -->
+                <div id="batchSwitcher" class="hidden" style="margin-bottom:1.15rem;display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;"></div>
+
+                <!-- Engine Rule Checks -->
+                <section class="section">
+                    <div class="section-head">
+                        <h2 class="section-title">01 / Engine Condition Checks</h2>
+                        <span id="fetchModeBadge" class="badge accent">Engine Verified</span>
+                    </div>
+                    <div id="rulesGrid" class="lb-rules-grid"></div>
+                </section>
+
+                <!-- Best Placement Recommendation -->
+                <section class="section" id="bestPickSection">
+                    <div class="section-head">
+                        <div>
+                            <h2 class="section-title">02 / Recommended Link Placement</h2>
+                            <p id="bestSubtitle" class="lb-muted-sm" style="margin:0.2rem 0 0;">Use Regenerate or Next Best Paragraph to explore other options.</p>
+                        </div>
+                        <span id="placementModeBadge" class="badge high">BEST PICK</span>
+                    </div>
+
+                    <div id="bestCard" class="lb-best-card"></div>
+                </section>
+
+                <section class="section">
+                    <div class="lead-cta">
+                        <h3>Want this engine integrated into your CMS or SEO backend?</h3>
+                        <p>I build custom internal-linking pipelines, WordPress/Laravel SEO automation, and LLM-visibility tooling tailored to your editorial workflow.</p>
+                        <form id="lbLeadForm">
+                            <div class="lead-form-grid">
+                                <div class="field">
+                                    <label for="lb-name">Your Name</label>
+                                    <input id="lb-name" name="name" type="text" required placeholder="Alex Morgan">
+                                </div>
+                                <div class="field">
+                                    <label for="lb-email">Work Email</label>
+                                    <input id="lb-email" name="email" type="email" required placeholder="alex@company.com">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="lb-msg">Tell me about your site or link-building workflow</label>
+                                <textarea id="lb-msg" name="message" required placeholder="E.g. We publish 40+ posts/month and want an automated internal link engine for WordPress or Laravel..."></textarea>
+                            </div>
+                            <button type="submit" class="btn primary">Discuss Custom Backend Integration</button>
+                            <p class="form-msg" id="lbLeadMsg" hidden></p>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <span>© 2026 Sagar Pansuriya</span>
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <a href="/services/">Services</a>
+                <a href="/cv/">CV</a>
+                <a href="/privacy-policy/snake-reborn/">Privacy</a>
+            </div>
+            <div class="footer-links">
+                <a href="https://smallcounter.com" target="_blank" rel="noopener" class="counter" title="Visitor Counter">
+                    <img src="https://smallcounter.com/count.php?c_style=87&id=1772562975" alt="Visitor count">
+                    <span>visitors</span>
+                </a>
+                <a href="https://github.com/sponsors/theunwindfront" target="_blank" rel="noopener" class="sponsor">❤ Sponsor</a>
+            </div>
+        </footer>
+    </div>
+
+    <div id="shotLightbox" class="lb-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="shotLightboxTitle">
+        <div class="lb-lightbox-inner">
+            <div class="lb-lightbox-bar">
+                <span id="shotLightboxTitle">Preview</span>
+                <button type="button" id="shotLightboxClose" class="lb-chip">Close ✕</button>
+            </div>
+            <img id="shotLightboxImg" class="lb-lightbox-img" src="" alt="Extension showcase preview">
+        </div>
+    </div>
+
+    <script src="../tools-ui.js"></script>
+    <script src="./engine.min.js"></script>
+    <script src="./app.js"></script>
+    <script>
+        window.bindToolLeadForm('lbLeadForm', 'lbLeadMsg', function () {
+            const from = document.getElementById('linkFromInput').value || 'N/A';
+            const anchor = document.getElementById('anchorTextInput').value || 'N/A';
+            const to = document.getElementById('linkToInput').value || 'N/A';
+            return 'Link Builder Tool — From: ' + from + ' | Anchor: ' + anchor + ' | To: ' + to;
+        });
+    </script>
+    <script src="/assets/site-nav.js?v=1" defer></script>
+</body>
+
+</html>

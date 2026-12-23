@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5ZMSCJFM');</script>
+    <meta charset="UTF-8">
+    <link rel="llms" href="/llms.txt">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>LLM Site Checker — AI Readiness Score &amp; Page Count by LLM — Sagar Pansuriya</title>
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#5b5bd6">
+    <meta name="description"
+        content="Check any website's LLM readiness score and existing eligible page count across ChatGPT, Grok, Perplexity, Claude, and Gemini. Inspect robots.txt, llms.txt, sitemap.xml, and structured data.">
+    <link rel="canonical" href="https://sagarpansuriya.in/tools/llm-site-checker/">
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        {
+            const pref = localStorage.getItem("color-scheme");
+            if (pref === "light" || pref === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = pref;
+                document.documentElement.dataset.theme = pref;
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/tools/tools.css?v=6">
+    <link rel="stylesheet" href="/tools/llm-site-checker/llm-checker.css">
+    <link rel="stylesheet" href="/assets/site-nav.css?v=4">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="/" class="brand">/ <b>sagar</b>_pansuriya</a>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <div class="nav-drop is-active">
+                    <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tools <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="nav-drop-menu" role="menu">
+                        <a href="/tools/"><strong>All Interactive Tools</strong><span>Diagnostics &amp; ROI calculators</span></a>
+                        <div class="nav-drop-sep"></div>
+                        <a href="/tools/link-builder-tool/"><strong>Link Builder Tool</strong><span>Relevant, LLM-rankable link placement</span></a>
+                        <a href="/tools/llm-site-checker/" aria-current="page"><strong>LLM Site Checker</strong><span>Score &amp; page counts across 5 LLMs</span></a>
+                        <a href="/tools/ai-use-case-finder/"><strong>AI Use-Case Finder</strong><span>Ranked automation ideas + workflow diagram</span></a>
+                        <a href="/tools/ai-readiness-assessment/"><strong>AI Readiness Assessment</strong><span>6-pillar score &amp; 90-day action plan</span></a>
+                        <a href="/tools/ai-savings-calculator/"><strong>AI Savings Calculator</strong><span>Estimate hours &amp; budget recovered</span></a>
+                        <a href="/tools/build-vs-buy-calculator/"><strong>Build vs. Buy Calculator</strong><span>Compare SaaS sprawl vs. custom build</span></a>
+                    </div>
+                </div>
+                <a href="/services/">Services</a>
+                <a href="/talks/">Talks</a>
+                <a href="/cv/">CV</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="eyebrow"><span class="dot"></span> LLM Visibility &amp; Crawler Diagnostic</div>
+                <h1>Find your site's <span class="accent">LLM score &amp; page count</span> across every AI.</h1>
+                <p class="lede">
+                    Inspired by <code>isitagentready.com</code> — scan any domain for its readiness score,
+                    <code>llms.txt</code>, <code>robots.txt</code>, structured data, and existing page count eligible
+                    for <strong>ChatGPT</strong>, <strong>Grok</strong>, <strong>Perplexity</strong>,
+                    <strong>Claude</strong>, and <strong>Gemini</strong>.
+                </p>
+
+                <form id="scanForm" class="lc-scan-form" autocomplete="off">
+                    <div class="lc-input-wrap">
+                        <input id="urlInput" type="text" placeholder="Enter a URL or domain (e.g. sagarpansuriya.in)" aria-label="Website URL to scan" required>
+                        <button type="submit" id="scanBtn" class="btn primary">
+                            <span class="lc-btn-label">Scan Site →</span>
+                            <span class="lc-spinner hidden" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="lc-toolbar-row">
+                    <div class="lc-examples">
+                        <span class="lc-muted-sm">Try:</span>
+                        <button type="button" class="lc-chip" data-url="sagarpansuriya.in">sagarpansuriya.in</button>
+                        <button type="button" class="lc-chip" data-url="cloudflare.com">cloudflare.com</button>
+                        <button type="button" class="lc-chip" data-url="openai.com">openai.com</button>
+                        <button type="button" class="lc-chip" data-url="docs.github.com">docs.github.com</button>
+                    </div>
+                    <div class="lc-util-btns">
+                        <button type="button" id="toggleManualBtn" class="lc-chip">Paste Manual Data</button>
+                        <button type="button" id="openKeysBtn" class="lc-chip">API Keys <span id="keysCountBadge" class="lc-mini-badge hidden">0</span></button>
+                    </div>
+                </div>
+
+                <!-- Optional manual paste mode for strict-CORS/WAF sites -->
+                <div id="manualBox" class="lc-manual-box hidden">
+                    <div class="lc-manual-grid">
+                        <div class="field">
+                            <label for="manualDomain">Domain</label>
+                            <input id="manualDomain" type="text" placeholder="example.com">
+                        </div>
+                        <div class="field">
+                            <label for="manualRobots">robots.txt content (optional)</label>
+                            <textarea id="manualRobots" rows="4" placeholder="User-agent: GPTBot&#10;Disallow: /admin/&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="manualSitemap">sitemap.xml content (optional)</label>
+                            <textarea id="manualSitemap" rows="4" placeholder="<urlset><url><loc>https://example.com/</loc></url></urlset>"></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="manualLlms">llms.txt content (optional)</label>
+                            <textarea id="manualLlms" rows="4" placeholder="# Site Title&#10;> Short description"></textarea>
+                        </div>
+                    </div>
+                    <div class="lc-manual-actions">
+                        <span class="lc-muted-sm">Use this when a target site blocks browser proxies or has a strict firewall.</span>
+                        <button type="button" id="runManualBtn" class="btn primary">Analyze Pasted Data</button>
+                    </div>
+                </div>
+
+                <div id="errorBanner" class="lc-error hidden" role="alert"></div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loadingSection" class="section hidden">
+                <div class="lc-loading">
+                    <div class="lc-ring"></div>
+                    <div>
+                        <strong id="loadingTitle">Scanning domain…</strong>
+                        <p id="loadingStep" class="lc-muted-sm">Fetching robots.txt, llms.txt, sitemap.xml, and homepage HTML…</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <div id="resultsSection" class="hidden">
+                <section class="section">
+                    <div class="lc-overview">
+                        <div class="card lc-score-card">
+                            <div class="lc-gauge-wrap">
+                                <svg class="lc-gauge" viewBox="0 0 120 120" aria-hidden="true">
+                                    <circle class="lc-gauge-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle id="gaugeProgress" class="lc-gauge-fill" cx="60" cy="60" r="50"></circle>
+                                </svg>
+                                <div class="lc-gauge-center">
+                                    <span id="overallScoreValue" class="lc-gauge-num">0</span>
+                                    <span class="lc-gauge-max">/ 100</span>
+                                </div>
+                            </div>
+                            <div class="lc-score-meta">
+                                <div class="lc-score-head">
+                                    <span id="gradeBadge" class="lc-grade">A</span>
+                                    <div>
+                                        <div class="lc-score-label">Overall LLM Readiness Score</div>
+                                        <div id="scannedDomain" class="lc-domain-url">—</div>
+                                    </div>
+                                </div>
+                                <p id="siteTitleLine" class="lc-site-desc"></p>
+                                <div id="metaChips" class="lc-meta-chips"></div>
+                            </div>
+                        </div>
+
+                        <div class="lc-stats-grid">
+                            <div class="metric">
+                                <div class="m-label">Existing Pages Found</div>
+                                <div id="statTotalUrls" class="m-val">0</div>
+                                <div id="statCountSource" class="m-sub">from sitemap.xml</div>
+                            </div>
+                            <div class="metric">
+                                <div class="m-label">Evaluated URLs</div>
+                                <div id="statCheckedUrls" class="m-val">0</div>
+                                <div class="m-sub">checked per LLM bot</div>
+                            </div>
+                            <div class="metric">
+                                <div class="m-label">llms.txt</div>
+                                <div id="statLlmsTxt" class="m-val">—</div>
+                                <div class="m-sub">AI site directory</div>
+                            </div>
+                            <div class="metric">
+                                <div class="m-label">Fetch Mode</div>
+                                <div id="statFetchMode" class="m-val" style="font-size:1.15rem;">—</div>
+                                <div id="statTiming" class="m-sub">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-head">
+                        <h2 class="section-title">01 / LLM Score &amp; Existing Site Count</h2>
+                        <span class="badge accent">Click any LLM card to filter list</span>
+                    </div>
+                    <div id="llmCardsGrid" class="lc-llm-grid"></div>
+                </section>
+
+                <section class="section" id="urlListCard">
+                    <div class="section-head">
+                        <div>
+                            <h2 class="section-title">02 / Existing Site Pages List</h2>
+                            <p id="tableSubtitle" class="lc-muted-sm" style="margin:0.25rem 0 0;">Discovered URLs evaluated against each LLM crawler's robots.txt rules.</p>
+                        </div>
+                        <button type="button" id="exportCsvBtn" class="lc-chip">Export CSV</button>
+                    </div>
+
+                    <div class="lc-table-shell">
+                        <div id="llmTabs" class="lc-tabs" role="tablist" aria-label="Filter pages by LLM"></div>
+
+                        <div class="lc-table-toolbar">
+                            <input id="urlSearchInput" type="text" placeholder="Filter URLs or paths…">
+                            <select id="statusFilter" aria-label="Filter by status">
+                                <option value="all">All statuses</option>
+                                <option value="allowed">Allowed only</option>
+                                <option value="blocked">Blocked only</option>
+                                <option value="partial">Partial / Restricted</option>
+                            </select>
+                            <span id="filteredCountLabel" class="lc-muted-sm">0 URLs</span>
+                        </div>
+
+                        <div class="lc-table-scroll">
+                            <table class="lc-table">
+                                <thead id="urlTableHead"></thead>
+                                <tbody id="urlTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="paginationBar" class="lc-pagination"></div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-head">
+                        <h2 class="section-title">03 / Diagnostic Checks &amp; Fixes</h2>
+                        <span class="badge">Expand for recommendations</span>
+                    </div>
+                    <div id="checksList" class="lc-checks"></div>
+
+                    <p class="lc-transparency">
+                        <strong>Note on site counts:</strong> LLM providers do not publish free public APIs with exact private index counts.
+                        This tool measures <em>real</em> discoverable URLs from <code>sitemap.xml</code> (or homepage links) and checks every URL against each crawler's <code>robots.txt</code> rules.
+                        Add your own API keys via <strong>API Keys</strong> (browser <code>localStorage</code> only) to run optional live citation checks per platform.
+                    </p>
+                </section>
+
+                <section class="section">
+                    <div class="lead-cta">
+                        <h3>Want to improve your site's LLM visibility score?</h3>
+                        <p>Send your scan summary directly to me. I help teams fix crawler access, add <code>llms.txt</code>, clean up structured data, and build AI-friendly architectures.</p>
+                        <form id="lcLeadForm">
+                            <div class="lead-form-grid">
+                                <div class="field">
+                                    <label for="lcl-name">Your Name</label>
+                                    <input id="lcl-name" name="name" type="text" required placeholder="Alex Morgan">
+                                </div>
+                                <div class="field">
+                                    <label for="lcl-email">Work Email</label>
+                                    <input id="lcl-email" name="email" type="email" required placeholder="alex@company.com">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="lcl-goal">What would you like help improving?</label>
+                                <input id="lcl-goal" name="goal" type="text" placeholder="E.g. Increase ChatGPT/Perplexity citations, add llms.txt & JSON-LD...">
+                            </div>
+                            <button type="submit" class="btn primary">Send LLM Audit Summary →</button>
+                            <p class="form-msg" id="lcLeadMsg" hidden></p>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <span>© 2026 Sagar Pansuriya</span>
+                <a href="/blog/">Writing</a>
+                <a href="/showcase/">Work</a>
+                <a href="/services/">Services</a>
+                <a href="/cv/">CV</a>
+                <a href="/privacy-policy/snake-reborn/">Privacy</a>
+            </div>
+            <div class="footer-links">
+                <a href="https://smallcounter.com" target="_blank" rel="noopener" class="counter" title="Visitor Counter">
+                    <img src="https://smallcounter.com/count.php?c_style=87&id=1772562975" alt="Visitor count">
+                    <span>visitors</span>
+                </a>
+                <a href="https://github.com/sponsors/theunwindfront" target="_blank" rel="noopener" class="sponsor">❤ Sponsor</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Optional API Keys Modal -->
+    <div id="keysModal" class="lc-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="keysModalTitle">
+        <div class="lc-modal">
+            <div class="lc-modal-head">
+                <div>
+                    <h3 id="keysModalTitle">Optional API Keys for Live Citation Checks</h3>
+                    <p class="lc-muted-sm">Stored locally in your browser (<code>localStorage</code>) and never saved to any server.</p>
+                </div>
+                <button type="button" id="closeKeysBtn" class="lc-close" aria-label="Close">×</button>
+            </div>
+            <form id="keysForm" class="lc-modal-body"></form>
+            <div class="lc-modal-foot">
+                <button type="button" id="clearKeysBtn" class="lc-chip">Clear All</button>
+                <div style="display:flex;gap:0.5rem;">
+                    <button type="button" id="cancelKeysBtn" class="lc-chip">Cancel</button>
+                    <button type="button" id="saveKeysBtn" class="btn primary">Save Keys</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/tools/tools-ui.js"></script>
+    <script src="/tools/llm-site-checker/scanner.js"></script>
+    <script src="/assets/site-nav.js?v=1" defer></script>
+</body>
+
+</html>
