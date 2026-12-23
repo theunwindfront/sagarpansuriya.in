@@ -608,7 +608,7 @@ h1 .accent { color: var(--accent); font-style: italic; }
 .form-msg.err { color: var(--danger); }
 
 /* Footer */
-.foot {
+footer {
     margin-top: 3rem;
     padding-block: 2rem 3rem;
     border-top: 1px solid var(--line);
@@ -622,8 +622,33 @@ h1 .accent { color: var(--accent); font-style: italic; }
     color: var(--muted);
 }
 
-.foot a {
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+}
+
+footer a {
     color: var(--muted);
     text-decoration: none;
 }
-.foot a:hover { color: var(--ink); }
+
+footer a:hover {
+    color: var(--ink);
+}
+
+.counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.counter img {
+    height: 15px;
+    border-radius: 3px;
+}
+
+.sponsor {
+    color: var(--accent);
+}
