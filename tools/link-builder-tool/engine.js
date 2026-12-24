@@ -820,6 +820,32 @@
             p.exclusion.code === 'FIRST_PARA' || p.exclusion.code === 'INTRO_SECTION'
         ).length;
 
+        // Collect all existing links on the page that already point to the target URL
+        const targetNorm = normalizeUrlForCompare(profile.linkTo);
+        const existingTargetLinks = [];
+        for (const p of paragraphs) {
+            if (!Array.isArray(p.existingLinks) || !p.existingLinks.length) continue;
+            for (const lnk of p.existingLinks) {
+                let resolvedHref = String(lnk.href || '').trim();
+                try {
+                    if (input.linkFrom && resolvedHref && !/^https?:\/\//i.test(resolvedHref)) {
+                        resolvedHref = new URL(resolvedHref, input.linkFrom).toString();
+                    }
+                } catch { /* keep raw href */ }
+                if (normalizeUrlForCompare(resolvedHref) === targetNorm || normalizeUrlForCompare(lnk.href) === targetNorm) {
+                    existingTargetLinks.push({
+                        paragraphIndex: p.index,
+                        heading: p.heading,
+                        isTable: Boolean(p.isTable),
+                        anchorText: String(lnk.text || '').trim() || resolvedHref,
+                        href: resolvedHref || lnk.href,
+                        snippet: p.text.length > 220 ? p.text.slice(0, 220) + '…' : p.text,
+                        fullText: p.text,
+                    });
+                }
+            }
+        }
+
         return {
             meta: {
                 linkFrom: String(input.linkFrom || '').trim(),
@@ -833,6 +859,8 @@
                 eligibleCount: eligible.length,
                 excludedCount: excluded.length,
                 introSkippedCount: introSkipped,
+                existingTargetLinkCount: existingTargetLinks.length,
+                alreadyLinked: existingTargetLinks.length > 0,
                 isGenericAnchor: profile.isGenericAnchor,
                 analyzedAt: new Date().toISOString(),
             },
@@ -841,6 +869,7 @@
                 avoidedFirstAndIntro: introSkipped > 0 || (bestPick ? bestPick.index > 1 : true),
                 naturalAndLlmFitPass: bestPick ? bestPick.score.fitScore >= 60 : false,
             },
+            existingTargetLinks,
             bestPick,
             rankedEligible: eligible,
             paragraphs,

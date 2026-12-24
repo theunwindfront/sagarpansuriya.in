@@ -32,6 +32,7 @@
         errBox: $('errBox'),
         resultWrap: $('resultWrap'),
         rulesRow: $('rulesRow'),
+        existingBox: $('existingBox'),
         top3Row: $('top3Row'),
         resultCard: $('resultCard'),
     };
@@ -226,6 +227,34 @@
             <div class="rule-mini"><div class="k">Rule 3</div><div class="v">✓ ${target.score.fitScore}/100 fit</div></div>
         `;
 
+        // Surface existing target links already on the page alongside suggestions
+        const existingLinks = Array.isArray(r.existingTargetLinks) ? r.existingTargetLinks : [];
+        if (els.existingBox) {
+            if (existingLinks.length) {
+                els.existingBox.classList.remove('hidden');
+                els.existingBox.innerHTML = `
+                    <div class="existing-box-head">⚠ Already Linked on Page (${existingLinks.length})</div>
+                    ${existingLinks.slice(0, 4).map((item, i) => `
+                        <div class="existing-row">
+                            <span class="existing-row-text"><strong>${item.isTable ? 'T' : 'P'}${item.paragraphIndex}</strong> · "${escapeHtml(item.anchorText)}"</span>
+                            <button type="button" class="btn sm" data-jump-existing="${i}">Jump</button>
+                        </div>
+                    `).join('')}
+                `;
+                els.existingBox.querySelectorAll('[data-jump-existing]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const item = existingLinks[Number(btn.dataset.jumpExisting)];
+                        if (item && state.tabId) {
+                            sendToTab(state.tabId, { type: 'LBE_SCROLL_EXISTING', item }).catch(() => {});
+                        }
+                    });
+                });
+            } else {
+                els.existingBox.classList.add('hidden');
+                els.existingBox.innerHTML = '';
+            }
+        }
+
         els.top3Row.innerHTML = state.top3.map((p, i) =>
             `<button type="button" class="btn sm${i === state.activeIdx ? ' active' : ''}" data-pick="${i}">Best #${i + 1} · P${p.index} (${p.score.totalScore})</button>`
         ).join('');
@@ -273,6 +302,12 @@
                 isTable,
                 label: `Link Builder · Best #${state.activeIdx + 1} (P${target.index})`,
             }).catch(() => {});
+            if (existingLinks.length) {
+                sendToTab(state.tabId, {
+                    type: 'LBE_HIGHLIGHT_EXISTING',
+                    items: existingLinks,
+                }).catch(() => {});
+            }
         }
 
         $('regenBtn').addEventListener('click', () => {

@@ -104,6 +104,7 @@
         loadingStep: $('loadingStep'),
         resultsSection: $('resultsSection'),
         batchSwitcher: $('batchSwitcher'),
+        existingLinksNotice: $('existingLinksNotice'),
         fetchModeBadge: $('fetchModeBadge'),
         rulesGrid: $('rulesGrid'),
         bestSubtitle: $('bestSubtitle'),
@@ -667,11 +668,13 @@
             if (rulesSec) rulesSec.classList.remove('hidden');
             if (bestSec) bestSec.classList.remove('hidden');
             renderRuleChecks(item.result);
+            renderExistingLinksNotice(item.result);
             renderSelectedPlacement();
             renderParagraphList();
         } else {
             if (rulesSec) rulesSec.classList.add('hidden');
             if (bestSec) bestSec.classList.add('hidden');
+            renderExistingLinksNotice(null);
         }
         els.resultsSection.classList.remove('hidden');
     }
@@ -855,12 +858,44 @@
         }
     }
 
+    function renderExistingLinksNotice(r) {
+        if (!els.existingLinksNotice) return;
+        const list = (r && Array.isArray(r.existingTargetLinks)) ? r.existingTargetLinks : [];
+        if (!list.length) {
+            els.existingLinksNotice.classList.add('hidden');
+            els.existingLinksNotice.innerHTML = '';
+            return;
+        }
+        els.existingLinksNotice.classList.remove('hidden');
+        els.existingLinksNotice.innerHTML = `
+            <div class="lb-existing-head">
+                <strong>⚠ Already Linked on This Page (${list.length} existing ${list.length === 1 ? 'link' : 'links'} found)</strong>
+                <span class="lb-rule-pill warn">Review before adding another</span>
+            </div>
+            <div class="lb-existing-list">
+                ${list.map((item) => `
+                    <div class="lb-existing-item">
+                        <div class="lb-existing-item-meta">
+                            <span>${item.isTable ? 'Table' : 'P'}${item.paragraphIndex}</span>
+                            <span>·</span>
+                            <span>§ ${escapeHtml(item.heading)}</span>
+                            <span>·</span>
+                            <span>Anchor: <span class="lb-existing-anchor">"${escapeHtml(item.anchorText)}"</span></span>
+                        </div>
+                        <div>${escapeHtml(item.snippet)}</div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
     function renderResults() {
         const r = state.result;
         if (!r) return;
 
         els.fetchModeBadge.textContent = state.fetchModeLabel;
         renderRuleChecks(r);
+        renderExistingLinksNotice(r);
         renderSelectedPlacement();
         renderParagraphList();
 

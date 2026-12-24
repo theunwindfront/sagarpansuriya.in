@@ -6,12 +6,25 @@
 
     const HIGHLIGHT_CLASS = 'lbe-highlight';
     const BADGE_CLASS = 'lbe-highlight-badge';
+    const EXISTING_CLASS = 'lbe-existing-highlight';
+    const EXISTING_BADGE_CLASS = 'lbe-existing-badge';
 
     let lastHighlightedEl = null;
     let lastOriginalHtml = null;
     let lastPreviewEl = null;
     let lastInsertedNode = null;
     let indexedElements = [];
+    let existingHighlightedEls = [];
+
+    function clearExistingHighlights() {
+        existingHighlightedEls.forEach((el) => {
+            el.classList.remove(EXISTING_CLASS);
+            const b = el.querySelector(`.${EXISTING_BADGE_CLASS}`);
+            if (b) b.remove();
+        });
+        existingHighlightedEls = [];
+        document.querySelectorAll(`.${EXISTING_BADGE_CLASS}`).forEach((b) => b.remove());
+    }
 
     function clearHighlight() {
         if (lastHighlightedEl) {
@@ -185,6 +198,31 @@
         return { ok: true, mode: 'inline' };
     }
 
+    function highlightExistingLinks(items) {
+        clearExistingHighlights();
+        if (!Array.isArray(items) || !items.length) return { count: 0 };
+        let count = 0;
+        for (const item of items) {
+            const el = findElementByText(item.fullText || item.snippet, Boolean(item.isTable));
+            if (!el || existingHighlightedEls.includes(el)) continue;
+            el.classList.add(EXISTING_CLASS);
+            const badge = document.createElement('span');
+            badge.className = EXISTING_BADGE_CLASS;
+            badge.textContent = `Already Linked · "${(item.anchorText || '').slice(0, 28)}"`;
+            el.appendChild(badge);
+            existingHighlightedEls.push(el);
+            count++;
+        }
+        return { count };
+    }
+
+    function scrollToExistingLink(item) {
+        const el = findElementByText(item.fullText || item.snippet, Boolean(item.isTable));
+        if (!el) return { found: false };
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return { found: true };
+    }
+
     chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         if (!msg || !msg.type) return;
         if (msg.type === 'LBE_EXTRACT_PAGE') {
@@ -193,6 +231,14 @@
         }
         if (msg.type === 'LBE_HIGHLIGHT') {
             sendResponse(highlightMatch(msg));
+            return true;
+        }
+        if (msg.type === 'LBE_HIGHLIGHT_EXISTING') {
+            sendResponse(highlightExistingLinks(msg.items || []));
+            return true;
+        }
+        if (msg.type === 'LBE_SCROLL_EXISTING') {
+            sendResponse(scrollToExistingLink(msg.item || {}));
             return true;
         }
         if (msg.type === 'LBE_PREVIEW_LIVE') {
@@ -208,6 +254,7 @@
         if (msg.type === 'LBE_CLEAR') {
             undoLivePreview();
             clearHighlight();
+            clearExistingHighlights();
             sendResponse({ ok: true });
             return true;
         }

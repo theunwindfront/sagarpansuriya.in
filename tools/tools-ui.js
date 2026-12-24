@@ -57,6 +57,14 @@
         const msg = document.getElementById(msgId);
         if (!form || !msg) return;
 
+        if (!form.querySelector('.topmate-inline')) {
+            const tm = document.createElement('p');
+            tm.className = 'topmate-inline';
+            tm.style.cssText = 'margin:0.75rem 0 0;font-family:var(--mono);font-size:0.76rem;color:var(--muted);';
+            tm.innerHTML = 'Prefer a live 1:1 architecture or career call? <a href="https://topmate.io/sagarpansuriya" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;">Book directly on Topmate &rarr;</a>';
+            form.appendChild(tm);
+        }
+
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
             msg.hidden = false;
