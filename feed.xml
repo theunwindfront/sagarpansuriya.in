@@ -5,8 +5,16 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Writing Technical Documentation Your Team Will Actually Read</title>
+      <link>https://sagarpansuriya.in/blog/technical-docs-your-team-reads/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/technical-docs-your-team-reads/</guid>
+      <pubDate>Fri, 25 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>Why team docs go unread, and how to fix it: docs next to the code, the four documentation types, architecture decision records, onboarding docs that stay tested, and AI drafts verified by humans.</description>
+    </item>
     <item>
       <title>ACF Blocks with Sage and Blade: Custom Gutenberg Blocks Without React</title>
       <link>https://sagarpansuriya.in/blog/acf-blocks-sage-blade/</link>
@@ -398,14 +406,6 @@
       <pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
       <category>WordPress</category>
       <description>Discover Navcrate Menu Manager, a WordPress plugin that adds a bulk-action toolbar to the native menu editor, allowing you to easily delete, move, or copy multiple items at once.</description>
-    </item>
-    <item>
-      <title>Why Frontend Architecture is Crucial (Even Without Design Skills)</title>
-      <link>https://sagarpansuriya.in/blog/frontend-tech-without-design-skills/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/frontend-tech-without-design-skills/</guid>
-      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
-      <category>Design Strategy</category>
-      <description>Frontend isn&apos;t just about making things look pretty. Discover why structural integrity, state management, and accessibility are the true pillars of web development.</description>
     </item>
   </channel>
 </rss>
