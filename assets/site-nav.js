@@ -6,8 +6,6 @@
 
     const TOOLS = [
         { href: '/tools/', title: 'All Interactive Tools', desc: 'Diagnostics & ROI calculators' },
-        { href: '/tools/link-builder-tool/', title: 'Link Builder Tool', desc: 'Relevant, LLM-rankable link placement' },
-        { href: '/tools/llm-site-checker/', title: 'LLM Site Checker', desc: 'Score & page counts across 5 LLMs' },
         { href: '/tools/ai-use-case-finder/', title: 'AI Use-Case Finder', desc: 'Ranked automation ideas + workflow diagram' },
         { href: '/tools/ai-readiness-assessment/', title: 'AI Readiness Assessment', desc: '6-pillar score & 90-day action plan' },
         { href: '/tools/ai-savings-calculator/', title: 'AI Savings Calculator', desc: 'Estimate hours & budget recovered' },
