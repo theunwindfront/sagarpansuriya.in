@@ -570,4 +570,10 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <url>
+        <loc>https://sagarpansuriya.in/blog/laravel-security-checklist-frontend-heavy-apps/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>

@@ -5,8 +5,16 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Security Checklist for Frontend-Heavy Laravel Apps</title>
+      <link>https://sagarpansuriya.in/blog/laravel-security-checklist-frontend-heavy-apps/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-security-checklist-frontend-heavy-apps/</guid>
+      <pubDate>Mon, 28 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Laravel</category>
+      <description>Blade, Livewire and Alpine add surfaces Laravel&apos;s defaults don&apos;t cover. A practical checklist for XSS, CSP nonces, CSRF, mass assignment, Livewire authorization, rate limits and uploads.</description>
+    </item>
     <item>
       <title>Writing Technical Documentation Your Team Will Actually Read</title>
       <link>https://sagarpansuriya.in/blog/technical-docs-your-team-reads/</link>
@@ -398,14 +406,6 @@
       <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
       <category>Artificial Intelligence</category>
       <description>A practical story about how applying AI to existing knowledge can create a smarter workflow without building custom software from scratch.</description>
-    </item>
-    <item>
-      <title>Navcrate Menu Manager: Bulk-Edit WordPress Menus Easily</title>
-      <link>https://sagarpansuriya.in/blog/navcrate-menu-manager/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/navcrate-menu-manager/</guid>
-      <pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
-      <category>WordPress</category>
-      <description>Discover Navcrate Menu Manager, a WordPress plugin that adds a bulk-action toolbar to the native menu editor, allowing you to easily delete, move, or copy multiple items at once.</description>
     </item>
   </channel>
 </rss>

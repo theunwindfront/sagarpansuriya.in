@@ -57,5 +57,11 @@
     "syndicatedAt": "2026-12-27T11:02:14.881Z",
     "devto": "https://dev.to/pansuriyasagar/the-wordpress-interactivity-api-for-alpinejs-developers-7f0",
     "wpcom": "https://sagarpansuriya.wordpress.com/2026/12/27/the-wordpress-interactivity-api-for-alpine-js-developers/"
+  },
+  "laravel-security-checklist-frontend-heavy-apps": {
+    "canonicalUrl": "https://sagarpansuriya.in/blog/laravel-security-checklist-frontend-heavy-apps/",
+    "syndicatedAt": "2026-12-28T12:55:56.259Z",
+    "devto": "https://dev.to/pansuriyasagar/a-security-checklist-for-frontend-heavy-laravel-apps-2mbf",
+    "wpcom": "https://sagarpansuriya.wordpress.com/2026/12/28/a-security-checklist-for-frontend-heavy-laravel-apps/"
   }
 }
