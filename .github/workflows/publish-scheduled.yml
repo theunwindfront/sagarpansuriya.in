@@ -2,8 +2,8 @@ name: Publish, syndicate & contribution snake
 
 on:
   schedule:
-    # Daily at 04:00 UTC (09:30 AM IST) — reduces runs from 720/mo to 30/mo
-    - cron: '0 4 * * *'
+    # Daily at 00:17 UTC (05:47 AM IST) — off-peak minute avoids GitHub queue delays to noon
+    - cron: '17 0 * * *'
   push:
     branches: [main]
     paths:
@@ -68,7 +68,7 @@ jobs:
             fi
             node scripts/syndicate.mjs $ARGS
           else
-            echo "Skipping syndication on push (runs daily at 04:00 UTC or manual Run workflow)."
+            echo "Skipping syndication on push (runs daily at 00:17 UTC or manual Run workflow)."
           fi
 
       - name: Commit and push
