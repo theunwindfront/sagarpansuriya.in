@@ -5,7 +5,7 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 18:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Where AI Actually Helps in Frontend Work (and Where It Doesn&apos;t)</title>
@@ -115,7 +115,7 @@
       <title>Laravel for Rust and Laravel for Go: Features, Benefits, and Setup Guide</title>
       <link>https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/laravel-rust-and-laravel-go-guide/</guid>
-      <pubDate>Thu, 03 Dec 2026 18:30:00 GMT</pubDate>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <category>Laravel</category>
       <description>An overview of Laravel for Rust and Laravel for Go: how both native framework ports bring Laravel&apos;s conventions to compiled binaries, their key features, benefits, and setup/learning links.</description>
     </item>
@@ -123,7 +123,7 @@
       <title>WordPress Studio: The Local WordPress Platform Built for AI Workflows</title>
       <link>https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/</link>
       <guid isPermaLink="true">https://sagarpansuriya.in/blog/wordpress-studio-ai-local-development/</guid>
-      <pubDate>Thu, 03 Dec 2026 18:30:00 GMT</pubDate>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <category>WordPress</category>
       <description>A practical look at WordPress Studio (wordpress.studio): Studio Desktop, Studio CLI, Studio Code, real block theme output, MCP integration, and live site previews.</description>
     </item>
