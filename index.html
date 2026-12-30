@@ -1285,6 +1285,12 @@
 .feat-tag{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;}
 .feat-card h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.2;margin:0 0 0.5rem;}
 .feat-card p{margin:0;font-size:1.04rem;color:var(--muted);line-height:1.6;}
+.feat-card-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1.6rem;align-items:center;padding:1.3rem;}
+.feat-card-wide .feat-thumb{margin-bottom:0;width:100%;}
+.feat-card-wide .feat-body{display:flex;flex-direction:column;justify-content:center;}
+.feat-card-wide h3{font-size:1.75rem;margin-bottom:0.65rem;}
+.feat-card-wide .feat-cta{display:inline-flex;align-items:center;gap:0.35rem;margin-top:1.1rem;font-family:var(--mono);font-size:0.82rem;font-weight:600;color:var(--accent);letter-spacing:0.04em;}
+@media (max-width:46rem){.feat-card-wide{grid-template-columns:1fr;gap:1rem;}.feat-card-wide h3{font-size:1.45rem;}}
 .home-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;}
 @media (max-width:46rem){.home-tools-grid{grid-template-columns:1fr;}}
 .home-tool{display:flex;flex-direction:column;gap:0.45rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.35rem;text-decoration:none;color:inherit;transition:border-color .18s ease,transform .18s ease;}
@@ -1400,11 +1406,14 @@ footer{font-size:0.84rem;}
                     <a class="sec-link" href="/showcase/">View all 14+ projects &rarr;</a>
                 </div>
                 <div class="feat-grid">
-                    <a class="feat-card" href="https://toolsbysazu.in/" target="_blank" rel="noopener" style="grid-column:1/-1;">
-                        <div class="feat-thumb" style="max-height:280px;"><img src="/showcase/thumbs/toolsbysazu.svg" alt="ToolsBySaZu 814+ free browser-based tools platform" width="800" height="450" loading="lazy" style="height:100%;object-fit:cover;"></div>
-                        <span class="feat-tag">Co-founder · Next.js + Cloudflare Pages + D1</span>
-                        <h3>ToolsBySaZu — 814+ Free Browser Tools</h3>
-                        <p>Privacy-first platform offering 814+ zero-upload browser utilities across PDF, Image, AI Writing, SEO, Finance, Document, Audio, Video, and Developer workflows — built with WebAssembly, local ONNX models, and AI Resume/Cover Letter Studio.</p>
+                    <a class="feat-card feat-card-wide" href="https://toolsbysazu.in/" target="_blank" rel="noopener">
+                        <div class="feat-thumb"><img src="/showcase/thumbs/toolsbysazu.svg" alt="ToolsBySaZu 814+ free browser-based tools platform" width="800" height="450" loading="lazy"></div>
+                        <div class="feat-body">
+                            <span class="feat-tag">Co-founder · Next.js + Cloudflare Pages + D1</span>
+                            <h3>ToolsBySaZu — 814+ Free Browser Tools</h3>
+                            <p>Privacy-first platform offering 814+ zero-upload browser utilities across PDF, Image, AI Writing, SEO, Finance, Document, Audio, Video, and Developer workflows — built with WebAssembly, local ONNX models, and AI Resume/Cover Letter Studio.</p>
+                            <span class="feat-cta">Visit toolsbysazu.in &rarr;</span>
+                        </div>
                     </a>
                     <a class="feat-card" href="https://parevdagroup.org/" target="_blank" rel="noopener">
                         <div class="feat-thumb"><img src="/showcase/thumbs/parevdagroup.svg" alt="Parevda Group Laravel Statamic NGO website" width="800" height="450" loading="lazy"></div>
