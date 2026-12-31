@@ -5,8 +5,16 @@
     <link>https://sagarpansuriya.in/blog/</link>
     <description>Deep-dive technical guides on Laravel, NativePHP, WordPress (Sage/Bedrock), Tailwind CSS, Core Web Vitals, and AI workflows.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://sagarpansuriya.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Frontend Developer&apos;s Learning Roadmap for 2027</title>
+      <link>https://sagarpansuriya.in/blog/frontend-learning-roadmap-2027/</link>
+      <guid isPermaLink="true">https://sagarpansuriya.in/blog/frontend-learning-roadmap-2027/</guid>
+      <pubDate>Thu, 31 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Design Strategy</category>
+      <description>A tech lead&apos;s opinionated 2027 roadmap for frontend developers: fundamentals that compound, platform features worth learning now, AI habits, soft skills, and a quarter-by-quarter plan.</description>
+    </item>
     <item>
       <title>Where AI Actually Helps in Frontend Work (and Where It Doesn&apos;t)</title>
       <link>https://sagarpansuriya.in/blog/where-ai-helps-frontend-work/</link>
@@ -398,14 +406,6 @@
       <pubDate>Mon, 28 Sep 2026 03:30:00 GMT</pubDate>
       <category>TailwindCSS</category>
       <description>How to structure primitive and semantic tokens with Tailwind CSS v4&apos;s CSS-first @theme so a new brand colour, dark mode or a second brand is an afternoon of work, not a find-and-replace.</description>
-    </item>
-    <item>
-      <title>INP for Laravel Apps: Fixing Slow Interactions Before Users Notice</title>
-      <link>https://sagarpansuriya.in/blog/inp-core-web-vitals-laravel/</link>
-      <guid isPermaLink="true">https://sagarpansuriya.in/blog/inp-core-web-vitals-laravel/</guid>
-      <pubDate>Sat, 26 Sep 2026 03:30:00 GMT</pubDate>
-      <category>Laravel</category>
-      <description>Interaction to Next Paint is the Core Web Vital most Laravel apps quietly fail. Here&apos;s how to measure INP in Blade, Livewire and Alpine apps, and the fixes that actually move the number.</description>
     </item>
   </channel>
 </rss>
